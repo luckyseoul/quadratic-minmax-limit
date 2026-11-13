@@ -2,6 +2,10 @@
 
 Read [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for the November 13
 software corrections and the limits of the unchanged historical results.
+The scoped external software check passed 10 tests; 2 optional language
+checks were skipped because PowerShell and Mono were unavailable. See the
+[raw receipt](integration_20261113/order16_tests.json) and
+[tested input hashes](integration_20261113/order16_inputs.json).
 
 ## Finite conditional arithmetic
 

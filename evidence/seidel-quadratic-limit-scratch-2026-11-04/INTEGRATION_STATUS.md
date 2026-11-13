@@ -53,3 +53,23 @@ Focused implementation checks are in
 scope, retained matrices, output preservation, import safety, and optional
 PowerShell/Mono checks. They launch no research hunt. A skipped language
 runtime check must be reported as unavailable rather than passed.
+
+## Scoped external verification
+
+On November 13, one external CPU worker ran the focused test file against
+commit `406e7f85523fffef36683046dfba7c7d695af8f2`. The result was
+**10 passed, 2 skipped**, exit 0, with pytest reporting 0.59 seconds.
+The skips were explicit: PowerShell and the Mono compiler/runtime were
+unavailable. Their source corrections have no executed PowerShell or C#
+runtime verification from this run. No research hunt was launched.
+
+The [raw receipt](integration_20261113/order16_tests.json) preserves the
+exact command, output, timing, source commit and manifest hash. The
+[receipt SHA-256](integration_20261113/order16_tests.json) is
+`b2ee0b11376246dabdd2533d08df345839a2e144735f6cbc6c72e790758346d2`.
+The
+[input manifest](integration_20261113/order16_inputs.json) has SHA-256
+`e95532460eea16193efabf4ba203fbb7fbb680dee5378c8cf3e6454f06f4af8f`.
+It records the tested commit's files, including the unchanged historical
+results. The later documentation-only update does not alter that tested
+snapshot or imply another test execution.
