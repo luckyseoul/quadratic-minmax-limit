@@ -1,5 +1,5 @@
-// Exact Phi of plus-I lift K=[[B,B+I],[B+I,-B]] on nuka RX 9070 XT (gfx1201).
-// Projective cube: x[0]=+1, |x|=m, |y|=m, n=2m. Q = Q_B(x)-Q_B(y)+x^T(B+I)y.
+// Exact Phi of K=[[B,B+dI],[B+dI,-B]], d=+1 or -1, on gfx1201.
+// Projective cube: x[0]=+1, |x|=m, |y|=m, n=2m. Q = Q_B(x)-Q_B(y)+x^T(B+dI)y.
 // hipBLAS GEMM + two-stage absmax. ROCm 10: hipcc --offload-arch=gfx1201.
 #include <hip/hip_runtime.h>
 #include <hipblas/hipblas.h>
@@ -10,6 +10,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <vector>
+#include "coherent_lift_input.hpp"
 
 #define HIP_CHECK(call)                                                        \
   do {                                                                         \
@@ -110,17 +111,25 @@ __global__ void absmax_coalesced(const float *Q, const float *QX, const float *Q
 }
 
 int main(int argc, char **argv) {
-  if (argc < 2) {
-    fprintf(stderr, "usage: k50_plusi_hip_phi B.txt [chunk]\n");
+  if (argc < 2 || argc > 5) {
+    fprintf(stderr, "usage: k50_plusi_hip_phi B.txt [Px] [Py] [dsign=-1|+1]\n");
     return 2;
   }
   std::ifstream in(argv[1]);
+  if (!in.is_open()) {
+    fprintf(stderr, "cannot open B input\n");
+    return 2;
+  }
   std::vector<float> Bh;
   float z;
   while (in >> z)
     Bh.push_back(z);
+  if (!in.eof()) {
+    fprintf(stderr, "B input contains a nonnumeric token\n");
+    return 2;
+  }
   int M = (int)std::lround(std::sqrt((double)Bh.size()));
-  if (M * M != (int)Bh.size() || M < 3 || (M % 2) == 0) {
+  if (M * M != (int)Bh.size() || M < 3 || M > 29 || (M % 2) == 0) {
     fprintf(stderr, "B must be odd-order square, got %zu entries\n", Bh.size());
     return 2;
   }
@@ -131,22 +140,31 @@ int main(int argc, char **argv) {
   if (PY < 1)
     PY = 1 << 20;
 
+  int dsign;
+  std::vector<float> Dcm;
+  try {
+    dsign = argc > 4 ? qml::lift_sign(argv[4]) : 1;
+    Dcm = qml::lift_cross_block(Bh, M, dsign);
+  } catch (const std::invalid_argument &error) {
+    fprintf(stderr, "%s\n", error.what());
+    return 2;
+  }
+
   const int NX = 1 << (M - 1);
   const int NY = 1 << M;
   if (PX > NX)
     PX = NX;
   if (PY > NY)
     PY = NY;
-  printf("{\"m\":%d,\"n\":%d,\"NX\":%d,\"NY\":%d,\"Px\":%d,\"Py\":%d}\n", M,
-         2 * M, NX, NY, PX, PY);
+  printf("{\"m\":%d,\"n\":%d,\"NX\":%d,\"NY\":%d,\"Px\":%d,\"Py\":%d,\"dsign\":%d}\n", M,
+         2 * M, NX, NY, PX, PY, dsign);
   fflush(stdout);
 
-  std::vector<float> Bcm(M * M), Dcm(M * M);
+  std::vector<float> Bcm(M * M);
   for (int i = 0; i < M; ++i)
     for (int j = 0; j < M; ++j) {
       float v = Bh[i * M + j];
       Bcm[i + j * M] = v;
-      Dcm[i + j * M] = v + (i == j ? 1.f : 0.f);
     }
 
   float *dB = nullptr, *dD = nullptr, *dX = nullptr, *dBX = nullptr;
@@ -227,8 +245,8 @@ int main(int argc, char **argv) {
   HIP_CHECK(hipEventSynchronize(t1));
   HIP_CHECK(hipEventElapsedTime(&ms, t0, t1));
   printf("{\"phi\":%.1f,\"paley50\":175,\"m\":%d,\"n\":%d,\"wall_s\":%.3f,"
-         "\"backend\":\"hipblas-gfx1201\"}\n",
-         best, M, 2 * M, ms / 1000.f);
+         "\"backend\":\"hipblas-gfx1201\",\"dsign\":%d}\n",
+         best, M, 2 * M, ms / 1000.f, dsign);
   fflush(stdout);
 
   hipblasDestroy(h);

@@ -1,3 +1,257 @@
+## 2026-11-11: conference parity ceiling; Phi(C54) = 189, Phi(C102) = 501, Phi(C62) = 229; no uniform Paley gap
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`. Draft; independent review pending. Parent
+checkpoint: `e6ab7bd`.
+
+**Proved** (`evidence/NOTE_2026-11-11_CONFERENCE_PARITY_CEILING.md`, sections 1, 2, 4):
+
+- *Parity lemma, all orders.* For every symmetric conference matrix `C` of
+  order `n = q+1` and Boolean `x`, the local fields `h_i = x_i (Cx)_i` are all
+  congruent mod 4. This is Proposition 15.762's switched degree-parity lemma;
+  its proof needs `4 | n-2`, not `8 | n-2`.
+- *Ceiling.* With `sum h_i^2 = q n`: `Phi(C) <= max_r min_{kappa = r (4)}
+  n (q + kappa^2 - 4) / (4 kappa)`, sharpened by integrality of
+  `(sum t, sum t^2)` for `h = c + 4t` and by the row identity `D h = q 1`.
+  It holds for every symmetric conference matrix of that order and satisfies
+  `1 - ceiling/S = O(1/q)`, so it cannot give a fixed gap.
+- *Torus witness.* For prime `q = a^2 + b^2`, `b` odd, an explicit state has
+  `x^T C x = (q+1) b` with fields in `{b-a, b+a}`. So
+  `rho(C_{q+1}) >= b / sqrt(q)`. Checked exactly on all 80 primes
+  `q = 1 (mod 4)` below 1000.
+
+**Exact values** (section 3):
+
+    order   spectral   ceiling   Phi(Paley)
+     42      134.47      129       129     (now also without the 2^41 run)
+     54      196.56      189       189     NEW: closes {189,191,193,195} below
+     62      242.12      235       229     NEW: first Paley off its ceiling
+    102      512.54      501       501     NEW
+
+At every Paley order up to 54 the Paley value IS the ceiling; that is why the
+Haar band of the ROM law failed there. Orders 54 and 102 are three-line
+arithmetic plus a witness. Order 62: admissible values from the top are
+`235, 229, ...` (231 and 233 are inadmissible); the six field patterns at 235
+are excluded by `scripts/parity_ceiling/defect.c`, a search over sparse defect
+vectors `e = (Cx - 7x)/4` (supports 12 and 15) instead of `2^61` states:
+224,280 + 520,107,727 nodes, 0 solutions. The solver agrees with brute force
+on all 245 admissible patterns at orders 14 and 18. Independent support: every
+state with a nontrivial stabiliser in `PSL(2,61)` has `|Q| <= 229` (exact
+quotients), and 1,030,000 annealing restarts stop at 229.
+
+Explicit upper bounds (draft, per order): `m_54 <= 189`, `m_62 <= 229`
+(`229 / 62^1.5 = 0.4691`), `m_102 <= 501`; from the ceiling alone
+`m_74 <= 305`, `m_90 <= 417`, `m_98 <= 473`, `m_110 <= 565`, `m_114 <= 599`.
+
+**Retired / retracted.**
+
+- The 08-29 target "`rho <= 1 - eta` uniformly on the ratio-dense prime
+  subfamily" is false for the full prime Paley family: `Phi(C174) >= 1131`
+  (`rho >= 0.9884`), and by Hecke equidistribution `limsup rho = 1`.
+- Statement (U) of the ROM note, in its prime-Paley form, is false (11 of the
+  80 primes below 1000 exceed `sqrt(15)/4`; first at `q = 173`). A correction
+  line was added to that note.
+
+**Witnesses only** (not exact): `Phi(C74) >= 297` (ceiling 305),
+`Phi(C90) >= 401` (417), `Phi(C98) >= 457` (473), `Phi(C110) >= 555` (565),
+`Phi(C114) >= 591` (599). The best states at 62, 74, 90, 98 have stabilisers
+of order 6, 2, 2, 2; the ceiling orders have stabilisers of order 14 to 60.
+Annealing is not a certificate at larger orders: at `q = 173` it stops at 1085
+and never finds the torus state.
+
+**Next unresolved target.** A uniform gap off resonance: for some explicit
+ratio-dense set of primes, every `+-1` sequence `f` of length `q` has
+`M_N(f) + (sum f -+ sqrt q)^2 / 2 >= eta q^2`, where `M_N` is the Fourier mass
+on the nonsquares (section 6 gives the exact identity
+`S - Q = (M_N + (s - x_inf sqrt q)^2 / 2) / sqrt q`). That would give
+`limsup alpha_n < 1/2`. Theorem 4 says the set must avoid small `a/b`, and
+the order-102 and order-114 states say it must avoid the sporadic
+large-stabiliser cases. Order 62 is the base case on file.
+
+Not a substitute for that: more annealing, or enumerating `C74`. `Phi(C74)`
+is in `{297, 303, 305}` with 26 patterns to exclude; `defect` does not finish
+those (loose supports of 14 to 26) and a faster solver would only add one
+more finite point.
+
+**For the reviewer.** (1) Lemma 1 and Theorem 2 are a page; check the
+`(mod 4)` step and the equality case. (2) `defect.c`: the reduction
+`(C + c) e = m x` and the three symmetry pins (inf, 0, then 1 or the least
+nonsquare). (3) Re-run the three order-62 commands in
+`scripts/parity_ceiling/README.md` on soulkiller (minutes). (4) The
+Momihara-Suda statements were read from the arXiv listing and a machine
+summary, not line by line.
+
+Files: `evidence/NOTE_2026-11-11_CONFERENCE_PARITY_CEILING.md`;
+`evidence/parity_ceiling_20261111/` (ceilings, torus, witnesses,
+small_maximisers, symmetric_states, stabilisers, c62_exclusion);
+`scripts/parity_ceiling/`; `tests/test_parity_ceiling_note.py` (9 tests, pass).
+
+## 2026-11-11: order-50 minus-I lift is 169; both signs exhausted
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The order-50 coherent lift `K = [[B, B+dI],[B+dI, -B]]` of the campaign's
+`B25` now has exact values on both signs over the full `2^49` cube:
+
+    d = +1 :  Phi = 169   (8311 s, September receipt)
+    d = -1 :  Phi = 169   (8246 s, this run)
+
+Both runs reached `1/1` completion on the same source (md5
+`4877cb1cb3ed29b09e91d1dcab1372fd`) and the same tiling. Prediction 4 of the
+ROM law ("some signing of order 50 has `Phi <= 167`") is therefore not met by
+this family: it is exhausted at 169, six above Paley `C50` (175) and two above
+the prediction.
+
+Receipt: `evidence/k50_lift_20261111/minus_i_result.json`; note:
+`evidence/NOTE_2026-11-11_K50_MINUS_I.md`.
+
+## 2026-11-11: Phi(C54) >= 189 refutes the law's order-54 prediction
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+Paley `C54` (q = 53; `C C^T = 53 I` checked exactly) has an explicit Boolean
+state with `(1/2) x^T C54 x = 189`, verified in exact integer arithmetic
+(bitmask `10774371055909017`). Hence `189 <= Phi(C54) <= 196`; the halved form
+is a sum of 1431 terms of `+-1`, so `Phi(C54)` is odd and lies in
+`{189, 191, 193, 195}`. The law predicted 187 or 185, and its own Haar mean
+was 188.5, so the prediction is refuted at the central estimate, not just at
+the parity step.
+
+Lower bound only: 2 signs x 16 rounds x 131072 restarts plus 12 kick rounds
+found 189 immediately and never improved it. Closing the remaining three
+candidates needs an exact `2^53` enumeration (~29 core-days) or a
+branch-and-bound; neither was run.
+
+Tool: `scripts/rom_law/c54_search.py`. Receipt:
+`evidence/c54_20261111/witness.json`. Note:
+`evidence/NOTE_2026-11-11_C54_LOWER_BOUND.md`.
+
+## 2026-11-11: order-36 lift plateau at 108 is a matching-frustration cost
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The coherent lift `K0 = [[A,A],[A,-A]]` of a Paley source has zeros in its
+cross-block diagonal (they are the diagonal of `A`), so it is a relaxation,
+not a signing. Exact full-cube values:
+
+     q   order   Phi(K0)   Phi(B=A+-I)   relax attained
+     5    12      18          18          yes
+     13   28      70          70          yes
+     17   36     102         108          NO
+
+At order 36 the relax value 102 is exactly what the ROM law predicted, but
+no completion reaches it: the 204 distinct matching patterns at the relax
+maximum are not co-orientable, the extremal set alone forces 106, and the
+wave-6 exhaustion of all `2^18` diagonals (32 sources, 8,388,608
+completions) gives 108. So the 108 plateau is the price of the sign alphabet
+on 18 entries, not a search failure. Prediction 2 (`Phi <= 104` at order 36)
+remains open and would have to come from outside this family.
+
+Tool: `scripts/rom_law/lift_frustration.py`. Receipt:
+`evidence/coherent_lift_frustration_20261111/result.json`. Note:
+`evidence/NOTE_2026-11-11_COHERENT_LIFT_FRUSTRATION.md`.
+
+## 2026-11-11: Phi(C42) = 129 falsifies the random-orthogonal law's first prediction
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The 2026-11-11 random-orthogonal-model law predicted
+`Phi(C42) in {127, 125}` and stated that `Phi(C42) >= 129` would count
+against it. The full `2^41` projective cube now gives exactly
+**`Phi(C42) = 129`** (`x^T C42 x = +-258`). An explicit state
+(bitmask `67778113536`, 18 negative spins, `x_41 = +1`) has
+`x^T C42 x = 258` in exact integer arithmetic, so the falsification does
+not rest on the enumeration; the enumeration shows no larger value and
+attainment on both signs. In alpha units the miss is small
+(`129/42^(3/2) = 0.47393`, Haar-law value about `0.4736`): the magnitude
+survives, the parity-step prediction does not.
+
+Harness: sharded Gray-code walker `scripts/rom_law/gs2s.c` (prefix-fixed
+slices of the branch's `gs2.c`), 4096 shards x `2^29`, 88 threads, 567 s;
+validated end-to-end against C14 = 21, C18 = 33 and C38 = 109 (256 shards,
+37 s). Branch builder equals the repo builder at q = 13, 41.
+
+Receipt: `evidence/rom_law_20261111/c42_result.json`; note:
+`evidence/NOTE_2026-11-11_C42_FALSIFIES_ROM_LAW.md`. The remaining
+predictions of the law are untouched; do not cite the law as a theorem or
+the C42 value as a bound on `m_42`.
+
+## 2026-11-11: flat-order minima sit on the random orthogonal model
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+Fable 5.2 (`claude-fable-5-2`) was asked for a route outside the list.
+It did not prove convergence and it did not bound \(m_N\) by \(m_n\).
+What it recorded is a comparison that is not in the September audits:
+the exact minima and records at flat-spectrum orders against exhaustive
+ground states of Haar-conjugated flat spectra
+\(J=O\,\mathrm{diag}(\pm1)\,O^T\), the random orthogonal model of
+Marinari, Parisi and Ritort. At orders 6, 8, 10, 12, 14, 16, 18, 20, 24,
+26, 28, 30 and 38 the value on file equals the Haar mean times the
+spectral ceiling \(S_n\), rounded down to the admissible parity, or one
+parity step lower. Every gap lies in \([0,2.7]\) and does not grow with
+\(n\). Table, Haar means and receipts:
+`evidence/NOTE_2026-11-11_RANDOM_ORTHOGONAL_MODEL_LAW.md`,
+`evidence/rom_law_20261111/`, `scripts/rom_law/`,
+`tests/test_rom_law_note.py`.
+
+Proved in the note: a first-moment lemma capping the Haar model at
+\(\sqrt{15}/8=0.48412\ldots\) in \(\alpha\) units, and the vector
+inequality \(V^+(A)V^-(A)\ge n^2(n-1)/4\) over the elliptope, with
+equality at conference matrices and at the all-negative signing. The
+lemma is about Haar conjugates, which are not sign matrices. The
+inequality is vector-side, and its Boolean analogue fails at order 10
+(\(13^2<225\)). Neither is a cross-order bound. Do not record the law as
+a theorem, do not cite the table as a bound on any \(m_n\), and do not
+open a branch from the vector inequality.
+
+New exact evaluations, CPU, full projective cube: the trace-zero
+Hadamard lift \([[C,C-I],[C-I,-C]]\) of \(C_{18}\) has
+\(\Phi=108=S_{36}\) with both signs attained, \(C_{38}\) minus two
+points has \(\Phi=108\), and the same lift of \(C_{14}\) has
+\(\Phi=70\). So `m_36<=108` is unchanged and the order-36 lift is
+crystalline, like \(C_{10}\) and \(C_{26}\). These two order-36 numbers
+were single discriminators for the note's prediction 2. They are not a
+reopening of the Hadamard route.
+
+GPU suggestion. One job, with the answer written down first. Evaluate
+\(\Phi(C_{42})\), \(q=41\), over the \(2^{41}\) projective states with
+the complete-cube kernel of
+`evidence/NOTE_2026-09-12_CONFERENCE_EVALUATIONS.md`, on the V100, and
+replay on NUKA as was done for \(C_{38}\). The implication under test is
+the law, not the limit. The law predicts 127 or 125 against the spectral
+value 134.47; the Haar mean at order 42 is 0.9585 by annealing, so the
+product is 128.9. The \(C_{38}\) timings, 1243 s on the V100 and 1178 s
+on the RX 9070 XT, scale by \(2^4(42/38)^2\) to about six and a half
+hours per host. All energies are odd integers of size at most 861, so
+the float32 path stays exact. `scripts/rom_law/paley.py` builds the
+matrix for prime \(q\) and reproduces \(C_{14}\to21\) and
+\(C_{18}\to33\). Reading of the outcome:
+
+- 127 or 125: the law survives one more order and `m_42` gets an
+  explicit bound. Record it and stop.
+- 129 or more: the law is dead. Record that and stop.
+- 123 or less: sign matrices beat the Haar model by a growing margin and
+  \(\sqrt{15}/8\) is too high as a candidate value. Record that and stop.
+
+No outcome settles the limit, and one hit does not license other \(q\).
+If the 13 September correction is read as covering this evaluation, skip
+it; nothing else in this entry depends on it.
+
+Only if a GPU is then idle: order 36, where the law expects a signing at
+104 or below, most likely 102. This is a search, so fix the budget
+before starting. Do not seed it from the Hadamard lift; no single-edge
+move leaves its maximiser set. A capped search that floors at 106 or 108
+is evidence against the law and should be recorded as such.
+
+The live target is unchanged: an all-future upper comparison for the
+actual minima, or an equivalent cross-order construction.
+
 ## 2026-11-10: Fable's "novel" routes are September objects
 
 The original MO limit is still OPEN. Nothing below was entered in

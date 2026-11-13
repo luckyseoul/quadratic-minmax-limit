@@ -1,0 +1,19 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/venv/bin/python",
+    "-B",
+    "evidence/explicit_original_lower_20260915/check_constants.py"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": "evidence/quarantined_branch_work/speculative_conditional_notes",
+  "elapsed_seconds": 0.023779290029779077,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "conditional_scalar",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:47.244989+00:00",
+  "stderr": "",
+  "stdout": "{\n  \"all_passed\": true,\n  \"checks\": {\n    \"defect_linear_coefficient\": true,\n    \"defect_sqrt_coefficient\": true,\n    \"defect_sqrt_upper\": true,\n    \"flat_gain_lower\": true,\n    \"nuclear_defect_factor\": true,\n    \"sqrt_kappa_lower\": true,\n    \"sqrt_kappa_upper\": true,\n    \"strict_contradiction_margin\": true,\n    \"update_alpha_coefficient\": true,\n    \"update_baseline_coefficient\": true,\n    \"update_field_coefficient\": true\n  },\n  \"classification\": \"exact scalar corroboration; analytic theorem not formalized\",\n  \"convergence_proved\": false,\n  \"epsilon\": \"1/1000000\",\n  \"margin\": \"88577/250000\",\n  \"python\": \"3.14.4\",\n  \"script_sha256\": \"8a7d23b8620762f12a6da2bc80755269f541e9bda7dd1f06a99dca18f9fe4c29\"\n}\n",
+  "timeout_seconds": 120,
+  "worker_budget": 1
+}

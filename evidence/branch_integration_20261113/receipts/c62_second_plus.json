@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/defect",
+    "61",
+    "7",
+    "-1",
+    "3",
+    "1",
+    "12"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": ".",
+  "elapsed_seconds": 22.38353004702367,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "c62_second_plus",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:47.383167+00:00",
+  "stderr": "",
+  "stdout": "q=61 c=7 m=3 support=15 weight=15 nodes=31000721 solutions_found=0\n",
+  "timeout_seconds": 1200,
+  "worker_budget": 1
+}

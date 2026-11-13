@@ -1,0 +1,23 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/venv/bin/python",
+    "-B",
+    "scripts/coherent_lift_sign_equivalence.py",
+    "--matrix",
+    "evidence/coherent_BI_lift_20260919/B25.txt",
+    "--output",
+    "evidence/branch_integration_20261113/b25_sign_equivalence.json"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": ".",
+  "elapsed_seconds": 0.14999379101209342,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "b25_equivalence",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:41.428856+00:00",
+  "stderr": "",
+  "stdout": "{\"conclusion\": \"Phi(K_plus(B)) = Phi(K_minus(B))\", \"convergence_proved\": false, \"cube_enumeration\": false, \"matrix_sha256\": \"a89bbe278c662a41b56c620c8b2f2e424888f76fa1fde4fcb7525b57ad930bf4\", \"n\": 25, \"permutation\": [0, 2, 7, 12, 17, 22, 4, 9, 14, 19, 24, 1, 6, 11, 16, 21, 3, 8, 13, 18, 23, 5, 10, 15, 20], \"schema\": \"coherent_lift_sign_equivalence_v1\", \"signs\": [1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1], \"verified_identity\": \"S B S^T = -B\"}\n",
+  "timeout_seconds": 120,
+  "worker_budget": 1
+}
