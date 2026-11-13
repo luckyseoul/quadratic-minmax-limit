@@ -1,5 +1,9 @@
 # Experiment 3 — exact doubling vs neutral composition
 
+Historical finite motivation only: deciding order 16 would not establish
+the all-orders comparison. This card does not authorize another hunt.
+See [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
+
 ## Question
 
 Same open limit for \(\alpha_n=F(n)/n^{3/2}\).

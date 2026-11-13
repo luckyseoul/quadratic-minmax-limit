@@ -15,7 +15,8 @@ def analytic_lower_ln(n: int) -> float:
     return math.sqrt(1.0 - 1.0 / n) / math.pi
 
 
-def analytic_upper_ln() -> float:
+def asymptotic_half_reference() -> float:
+    """A limsup reference level, not a finite-order upper bound."""
     return 0.5
 
 
@@ -33,7 +34,7 @@ def exact_series(max_n: int = 15) -> list[dict[str, float | int]]:
                 "F": f,
                 "L_n": ln_from_f(n, f),
                 "lower_bound_Ln": analytic_lower_ln(n),
-                "upper_bound_Ln": analytic_upper_ln(),
+                "half_reference": asymptotic_half_reference(),
             }
         )
     return rows
@@ -47,8 +48,11 @@ def test_h1_predictions(
     """
     H1 predictions:
       (1) exact L_n nondecreasing for n >= monotone_from
-      (2) constructive upper L-bar_n in (L_15, 0.5] for reported n
-      (3) constructive gap to analytic lower does not widen vs n=16 baseline
+      (2) candidate norm estimates in (L_15, 0.5] for reported n
+      (3) estimated-score gap to the analytic lower does not widen
+
+    These are descriptive predicates. Candidate estimates are not bounds on
+    m_n, and 0.5 is an asymptotic reference rather than a finite ceiling.
     """
     by_n = {int(r["n"]): r for r in exact_rows}
     diffs = []
@@ -65,9 +69,9 @@ def test_h1_predictions(
     pred2_ok = True
     for c in constructive:
         n = int(c["n"])
-        ub = float(c["normalized"])
+        ub = float(c["normalized_estimate"])
         ok = (l15 is None or ub + 1e-12 >= l15) and ub <= 0.5 + 1e-12
-        pred2.append({"n": n, "upper_Ln": ub, "ok": ok})
+        pred2.append({"n": n, "normalized_estimate": ub, "ok": ok})
         if not ok:
             pred2_ok = False
 
@@ -77,7 +81,7 @@ def test_h1_predictions(
         base = None
         for c in sorted(constructive, key=lambda r: int(r["n"])):
             n = int(c["n"])
-            gap = float(c["normalized"]) - analytic_lower_ln(n)
+            gap = float(c["normalized_estimate"]) - analytic_lower_ln(n)
             gaps.append({"n": n, "gap": gap})
             if base is None:
                 base = gap
@@ -90,12 +94,12 @@ def test_h1_predictions(
             "holds": monotone_ok,
             "deltas": diffs,
         },
-        "prediction_2_constructive_between_L15_and_half": {
+        "prediction_2_estimate_between_L15_and_half_reference": {
             "holds": pred2_ok,
             "L15": l15,
             "rows": pred2,
         },
-        "prediction_3_constructive_gap_not_widening": {
+        "prediction_3_estimated_gap_not_widening": {
             "holds": pred3_ok,
             "gaps": gaps,
         },

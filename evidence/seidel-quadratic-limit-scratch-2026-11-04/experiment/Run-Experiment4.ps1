@@ -1,9 +1,11 @@
 # Experiment 4: F(16) branches vs one-sided excess.
+[CmdletBinding()]
+param([string]$OutputDir)
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot "Exact.ps1")
-$ResultsDir = Join-Path $Root "results"
-New-Item -ItemType Directory -Force -Path $ResultsDir | Out-Null
+. (Join-Path $PSScriptRoot "Output.ps1")
+$ResultsDir = New-ExperimentRunDirectory -Root $Root -Label "experiment4-powershell" -OutputDir $OutputDir
 
 function Get-Alpha([int]$N, [int]$F) { $F / [math]::Pow($N, 1.5) }
 
@@ -67,5 +69,5 @@ $payload = [ordered]@{
     h4 = [ordered]@{ p1 = $p1; p2 = $p2; p3 = $p3; overall = $overall }
     implication = "Finite one-sided tests prefer 28 but do not rule out 30. Next bottleneck: certify F(16)."
 }
-($payload | ConvertTo-Json -Depth 8) | Set-Content (Join-Path $ResultsDir "experiment4.json") -Encoding UTF8
-Write-Host "Wrote results/experiment4.json"
+Write-NewTextFile -Path (Join-Path $ResultsDir "experiment4.json") -Text ($payload | ConvertTo-Json -Depth 8)
+Write-Host ("Wrote " + (Join-Path $ResultsDir "experiment4.json"))

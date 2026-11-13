@@ -1,4 +1,8 @@
-"""Constructive upper bounds on F(n) by local search on edge signs."""
+"""Candidate search using uncertified lower estimates of each candidate's norm.
+
+A greedy inner maximization cannot certify an upper bound on m_n. Each
+result therefore retains the actual matrix and labels the observed score.
+"""
 
 from __future__ import annotations
 
@@ -9,38 +13,36 @@ import numpy as np
 
 
 def _score_from_matrix(a: np.ndarray, x: np.ndarray) -> int:
-    # a is symmetric ±1 with zero diagonal; score = (1/2) x^T a x
-    return int((x @ (a @ x)) // 2)
+    # Promote BEFORE multiplication: int8 matrix products silently wrap.
+    wide_a = np.asarray(a, dtype=np.int64)
+    wide_x = np.asarray(x, dtype=np.int64)
+    return int(wide_x @ wide_a @ wide_x) // 2
 
 
-def maximize_abs_score(
-    a: np.ndarray,
-    rng: np.random.Generator,
-    n_restarts: int = 32,
-    max_passes: int = 40,
-) -> int:
-    """
-    Approximate max_x |x^T A x|/2 by multi-start greedy coordinate ascent.
-
-    For each restart, flip coordinates that increase |score| until a local peak.
-    """
-    n = a.shape[0]
-    best = 0
+def maximize_abs_score(a, rng, n_restarts=32, max_passes=40) -> int:
+    """Observed score <= Phi(a); this is not an exhaustive norm evaluation."""
+    a = np.asarray(a)
+    if (a.ndim != 2 or a.shape[0] != a.shape[1] or a.shape[0] < 2
+            or a.dtype.kind not in "iu" or np.any(np.diag(a))
+            or not np.array_equal(a, a.T)
+            or not np.all(np.isin(a[~np.eye(len(a), dtype=bool)], (-1, 1)))):
+        raise ValueError("expected a complete symmetric integral signing")
+    if n_restarts < 1 or max_passes < 0:
+        raise ValueError("need positive restarts and nonnegative passes")
+    a = a.astype(np.int64)
+    n, best = len(a), 0
     for _ in range(n_restarts):
-        x = rng.choice(np.array([-1, 1], dtype=np.int8), size=n)
-        # Keep a representative with x[-1] = +1
+        x = rng.choice(np.array([-1, 1], dtype=np.int64), size=n)
         if x[-1] == -1:
             x = -x
         cur = abs(_score_from_matrix(a, x))
-        for _pass in range(max_passes):
+        for _ in range(max_passes):
             improved = False
-            order = rng.permutation(n - 1)  # last coord fixed by switching
-            for i in order:
+            for i in rng.permutation(n - 1):
                 x[i] = -x[i]
-                val = abs(_score_from_matrix(a, x))
-                if val > cur:
-                    cur = val
-                    improved = True
+                value = abs(_score_from_matrix(a, x))
+                if value > cur:
+                    cur, improved = value, True
                 else:
                     x[i] = -x[i]
             if not improved:
@@ -49,17 +51,17 @@ def maximize_abs_score(
     return int(best)
 
 
-def random_seidel_matrix(n: int, rng: np.random.Generator) -> np.ndarray:
+def random_seidel_matrix(n, rng):
+    if n < 2:
+        raise ValueError("need order at least two")
     a = np.zeros((n, n), dtype=np.int8)
     for i in range(n):
         for j in range(i + 1, n):
-            s = rng.choice([-1, 1])
-            a[i, j] = s
-            a[j, i] = s
+            a[i, j] = a[j, i] = rng.choice([-1, 1])
     return a
 
 
-def flip_edge(a: np.ndarray, i: int, j: int) -> None:
+def flip_edge(a, i, j):
     a[i, j] *= -1
     a[j, i] *= -1
 
@@ -67,101 +69,58 @@ def flip_edge(a: np.ndarray, i: int, j: int) -> None:
 @dataclass
 class ConstructiveResult:
     n: int
-    upper_f: int
-    normalized: float
+    estimated_phi: int
+    normalized_estimate: float
     method: str
     seed: int
     evals: int
+    candidate_matrix: list[list[int]]
+    scope: str = "heuristic_lower_estimate_of_candidate_norm; no bound on m_n"
 
 
-def local_search_upper(
-    n: int,
-    seed: int = 0,
-    n_outer: int = 200,
-    n_restarts: int = 16,
-    temperature0: float = 2.0,
-) -> ConstructiveResult:
-    """
-    Simulated-annealing style search for a signing with small max_|score|.
-
-    Returns an *upper bound* on F(n): any concrete a gives
-    F(n) <= max_x |score(a,x)|, and the inner max is itself approximated
-    from below, so the reported value can be slightly optimistic. We
-    mitigate by many restarts and a final dense re-evaluation.
-    """
+def local_search_candidate(n, seed=0, n_outer=200, n_restarts=16, temperature0=2.0):
+    """Return a matrix and its observed inner score, without a norm certificate."""
+    if n_outer < 0 or n_restarts < 1 or temperature0 < 0:
+        raise ValueError("invalid search budget")
     rng = np.random.default_rng(seed)
     a = random_seidel_matrix(n, rng)
     cur = maximize_abs_score(a, rng, n_restarts=n_restarts)
-    best_a = a.copy()
-    best = cur
-    evals = 1
-
+    best_a, best, evals = a.copy(), cur, 1
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
-
     for t in range(1, n_outer + 1):
-        temperature = temperature0 * (1.0 - t / (n_outer + 1))
+        temperature = temperature0 * (1 - t / (n_outer + 1))
         i, j = pairs[int(rng.integers(len(pairs)))]
         flip_edge(a, i, j)
-        val = maximize_abs_score(a, rng, n_restarts=max(4, n_restarts // 2))
+        value = maximize_abs_score(a, rng, n_restarts=max(4, n_restarts // 2))
         evals += 1
-        delta = val - cur
+        delta = value - cur
         if delta <= 0 or rng.random() < math.exp(-delta / max(temperature, 1e-9)):
-            cur = val
-            if val < best:
-                best = val
-                best_a = a.copy()
+            cur = value
+            if value < best:
+                best, best_a = value, a.copy()
         else:
-            flip_edge(a, i, j)  # revert
-
-    # Final denser evaluation of the best matrix found
-    final = maximize_abs_score(best_a, rng, n_restarts=max(64, 4 * n_restarts), max_passes=80)
-    evals += 1
-    upper = max(best, final)
-
-    return ConstructiveResult(
-        n=n,
-        upper_f=int(upper),
-        normalized=upper / (n ** 1.5),
-        method="sa_edge_flips+greedy_x",
-        seed=seed,
-        evals=evals,
-    )
+            flip_edge(a, i, j)
+    final = maximize_abs_score(best_a, rng, n_restarts=max(64, 4*n_restarts), max_passes=80)
+    estimate = max(best, final)
+    return ConstructiveResult(n, estimate, estimate/n**1.5, "sa_edges+greedy_spins",
+                              seed, evals+1, best_a.tolist())
 
 
-def conference_like_upper(n: int, seed: int = 0) -> ConstructiveResult | None:
-    """
-    Try a deterministic ±1 Seidel pattern from a cyclic tournament / Paley-like
-    quadratic residue construction when n ≡ 3 (mod 4) is prime, else skip.
-    """
+def residue_pattern_candidate(n, seed=0):
+    """Symmetrize an upper-triangle residue pattern; no conference claim."""
     if n % 4 != 3 or not _is_prime(n):
         return None
-    a = np.zeros((n, n), dtype=np.int8)
     residues = {pow(k, 2, n) for k in range(1, n)}
+    a = np.zeros((n, n), dtype=np.int8)
     for i in range(n):
         for j in range(i + 1, n):
-            d = (j - i) % n
-            s = 1 if d in residues else -1
-            a[i, j] = s
-            a[j, i] = s
-    rng = np.random.default_rng(seed)
-    upper = maximize_abs_score(a, rng, n_restarts=128, max_passes=100)
-    return ConstructiveResult(
-        n=n,
-        upper_f=int(upper),
-        normalized=upper / (n ** 1.5),
-        method="paley_seidel",
-        seed=seed,
-        evals=1,
-    )
+            a[i, j] = a[j, i] = 1 if (j-i) % n in residues else -1
+    estimate = maximize_abs_score(a, np.random.default_rng(seed), n_restarts=128, max_passes=100)
+    return ConstructiveResult(n, estimate, estimate/n**1.5,
+                              "symmetrized_residue_pattern", seed, 1, a.tolist())
 
 
-def _is_prime(n: int) -> bool:
-    if n < 2:
-        return False
-    if n % 2 == 0:
+def _is_prime(n):
+    if n < 2 or n % 2 == 0:
         return n == 2
-    r = int(math.isqrt(n))
-    for d in range(3, r + 1, 2):
-        if n % d == 0:
-            return False
-    return True
+    return all(n % d for d in range(3, math.isqrt(n)+1, 2))

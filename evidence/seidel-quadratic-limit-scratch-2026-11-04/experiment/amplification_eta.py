@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import json
+import argparse
 from pathlib import Path
+from experiment.output import new_run_directory, write_new_json
 
 F = [0, 1, 3, 4, 4, 5, 9, 10, 12, 13, 17, 18, 20, 21, 27]  # n=1..15
 
@@ -22,6 +24,10 @@ def eta_triple(n: int, f_n: int, f_3n: int) -> float:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", help="A new, nonexistent output directory")
+    args = parser.parse_args()
+    output = new_run_directory(args.output_dir, label="amplification-eta")
     rows = []
     for n in range(2, 8):
         if 2 * n <= 15:
@@ -62,8 +68,8 @@ def main() -> None:
         and payload["prediction"]["f28_eta8_zero"]
         and payload["prediction"]["f30_eta8_positive"]
     )
-    out = Path(__file__).resolve().parents[1] / "results" / "experiment6_amplification_eta.json"
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out = output / "experiment6_amplification_eta.json"
+    write_new_json(out, payload)
     print(json.dumps(payload["prediction"], indent=2))
     print("holds=", payload["holds"])
     print("f16 branches", json.dumps(branches, indent=2))

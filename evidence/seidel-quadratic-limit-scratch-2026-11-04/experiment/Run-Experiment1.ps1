@@ -1,16 +1,17 @@
 # Experiment 1: finite diagnostic for the one-sided all-future criterion.
 [CmdletBinding()]
 param(
-    [int]$MaxExact = 6,
-    [switch]$SkipExactVerify
+    [int]$MaxExact = 0,
+    [switch]$SkipExactVerify,
+    [string]$OutputDir
 )
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot "Exact.ps1")
+. (Join-Path $PSScriptRoot "Output.ps1")
 
-$ResultsDir = Join-Path $Root "results"
-New-Item -ItemType Directory -Force -Path $ResultsDir | Out-Null
+$ResultsDir = New-ExperimentRunDirectory -Root $Root -Label "experiment1-powershell" -OutputDir $OutputDir
 $t0 = Get-Date
 
 function Get-Alpha([int]$N, [int]$F) {
@@ -27,7 +28,8 @@ $UpperF = @{
 
 Write-Host "== Exact verification vs OEIS A399208 =="
 $verifiedForJson = [ordered]@{}
-if (-not $SkipExactVerify) {
+if ($MaxExact -lt 0 -or $MaxExact -gt 7) { throw "MaxExact must be 0..7" }
+if (-not $SkipExactVerify -and $MaxExact -gt 0) {
     $verifyNs = 1..([math]::Max(1, $MaxExact))
     $verified = Test-AgainstOeis -Ns $verifyNs
     foreach ($n in ($verified.Keys | Sort-Object)) {
@@ -79,7 +81,7 @@ for ($n = 1; $n -le 15; $n++) {
         E_n_over_eps     = if ($sched -gt 0) { $eExact / $sched } else { $null }
         E_bar_over_eps   = if ($sched -gt 0) { $eBar / $sched } else { $null }
         analytic_lower   = if ($n -le 1) { 0.0 } else { [math]::Sqrt(1.0 - 1.0 / $n) / [math]::PI }
-        analytic_upper   = 0.5
+        asymptotic_half_reference = 0.5
     }
     $rows += $row
     Write-Host ("  n={0,2}  F={1,3}  a={2:N6}  E_15={3:N6}  Ebar={4:N6}  1/sqrt(n)={5:N6}" -f `
@@ -134,7 +136,7 @@ $h1 = [ordered]@{
         from_n = 8
         holds  = $schedBarOk
         rows   = $schedBarRows
-        note   = "Uses F(16)<=30, F(17)<=32, and analytic ceiling 1/2."
+        note   = "Uses finite F(16)/F(17) upper bounds and a half reference; it is not an all-future majorant."
     }
     h1_overall_holds = [bool]($monoOk -and $schedExactOk -and $schedBarOk)
 }
@@ -146,7 +148,9 @@ Write-Host ("  H1 overall: holds={0}" -f $h1.h1_overall_holds)
 
 $elapsed = ((Get-Date) - $t0).TotalSeconds
 $payload = [ordered]@{
-    hypothesis = "Finite one-sided excess E_n(15) is eventually decreasing for n>=8 and dominated by n^{-1/2}; mixed excess with F(16)<=30, F(17)<=32, alpha<=1/2 likewise."
+    schema = "finite_powershell_diagnostic_v2"
+    half_is_finite_upper_bound = $false
+    hypothesis = "Finite E_n(15) and a reference excess combining F(16)<=30, F(17)<=32 and the asymptotic reference 1/2."
     open_problem = "existence of lim alpha_n (Ivanisvili, MathOverflow 413935)"
     attack_source = "luckyseoul/quadratic-minmax-limit HANDOFF 2026-11-04 one-sided all-future criterion"
     references = @(
@@ -160,30 +164,30 @@ $payload = [ordered]@{
     upper_envelopes = [ordered]@{
         "16" = [ordered]@{ F_upper = 30; alpha_upper = (30 / [math]::Pow(16, 1.5)) }
         "17" = [ordered]@{ F_upper = 32; alpha_upper = (32 / [math]::Pow(17, 1.5)) }
-        analytic_ceiling = 0.5
+        asymptotic_half_reference = 0.5
     }
     h1 = $h1
     A399208 = $script:A399208
     elapsed_sec = [math]::Round($elapsed, 3)
     limitations = @(
         "Finite N=15 cannot prove an all-future epsilon_n -> 0.",
-        "Mixed excess uses possibly loose upper envelopes.",
+        "The half reference is only a limsup level; mixed excess is not an all-future upper bound.",
         "Does not settle existence of lim alpha_n."
     )
 }
 
 $jsonPath = Join-Path $ResultsDir "experiment1.json"
-($payload | ConvertTo-Json -Depth 8) | Set-Content -Path $jsonPath -Encoding UTF8
+Write-NewTextFile -Path $jsonPath -Text ($payload | ConvertTo-Json -Depth 8)
 
 $csvPath = Join-Path $ResultsDir "experiment1_series.csv"
 $csv = New-Object System.Text.StringBuilder
-[void]$csv.AppendLine("n,F,alpha_n,suffix_max_alpha,E_n_15,E_bar_n,eps_inv_sqrt,E_n_over_eps,E_bar_over_eps,analytic_lower,analytic_upper")
+[void]$csv.AppendLine("n,F,alpha_n,suffix_max_alpha,E_n_15,E_bar_n,eps_inv_sqrt,E_n_over_eps,E_bar_over_eps,analytic_lower,asymptotic_half_reference")
 foreach ($r in $rows) {
     [void]$csv.AppendLine(("{0},{1},{2:R},{3:R},{4:R},{5:R},{6:R},{7:R},{8:R},{9:R},{10:R}" -f `
         $r.n, $r.F, $r.alpha_n, $r.suffix_max_alpha, $r.E_n_15, $r.E_bar_n, `
-        $r.eps_inv_sqrt, $r.E_n_over_eps, $r.E_bar_over_eps, $r.analytic_lower, $r.analytic_upper))
+        $r.eps_inv_sqrt, $r.E_n_over_eps, $r.E_bar_over_eps, $r.analytic_lower, $r.asymptotic_half_reference))
 }
-Set-Content -Path $csvPath -Value $csv.ToString() -Encoding UTF8
+Write-NewTextFile -Path $csvPath -Text $csv.ToString()
 
 Write-Host ""
 Write-Host "Wrote $jsonPath"

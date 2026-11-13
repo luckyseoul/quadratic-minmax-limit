@@ -1,5 +1,8 @@
 # Result: elementary knife-edge certificate for the order-16 doubling straddle
 
+The saved machine outputs are historical. Their integration and certification
+limits are recorded in [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md).
+
 ## Prior art (not claimed as new)
 
 The research archive
@@ -38,8 +41,8 @@ F(16)=28.
 
 ### Proof
 
-\(H(16)\le 2H(8)\) is exactly \(F(16)\le 2^{3/2}F(8)\). Cubing the comparison
-\(H(28)<2H(8)<H(30)\) gives the integer inequalities
+\(H(16)\le 2H(8)\) is exactly \(F(16)\le 2^{3/2}F(8)\). Since all values are
+nonnegative, squaring the candidate comparison gives the integer inequalities
 
 \[
 28^2 < 8\cdot10^2 < 30^2
@@ -47,7 +50,8 @@ F(16)=28.
 784 < 800 < 900,
 \]
 
-which are immediate. Hence \(H(28)<2H(8)<H(30)\), and the dichotomy follows. □
+which are immediate. Thus \(28^{2/3}<2\,10^{2/3}<30^{2/3}\), and the dichotomy
+follows. □
 
 ### Defect if \(F(16)=30\)
 

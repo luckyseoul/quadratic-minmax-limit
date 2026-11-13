@@ -13,8 +13,8 @@ a uniform all-future bound. CORE.md already has:
 
 - \(F(n+1)\le F(n)+n-2\) for \(n\ge5\),
 - \(\alpha_n\le 1/2\) in the limsup sense (and every finite upper construction
-  used here is at most \(1/2\) after normalization only asymptotically;
-  we use the analytic ceiling \(1/2\) as the best uniform majorant on \(\alpha\)).
+  used here need not be at most \(1/2\) at finite order; the number \(1/2\)
+  below is a reference level, not a uniform finite-order majorant).
 
 ## Working hypothesis (H2)
 

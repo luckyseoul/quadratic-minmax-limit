@@ -1,13 +1,13 @@
 # Experiment 2: existing majorants vs vanishing one-sided modulus.
 [CmdletBinding()]
-param()
+param([string]$OutputDir)
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot "Exact.ps1")
+. (Join-Path $PSScriptRoot "Output.ps1")
 
-$ResultsDir = Join-Path $Root "results"
-New-Item -ItemType Directory -Force -Path $ResultsDir | Out-Null
+$ResultsDir = New-ExperimentRunDirectory -Root $Root -Label "experiment2-powershell" -OutputDir $OutputDir
 $t0 = Get-Date
 
 function Get-Alpha([int]$N, [int]$F) {
@@ -141,7 +141,9 @@ Write-Host ("  H2 overall: holds={0}" -f $h2.h2_overall_holds)
 
 $elapsed = ((Get-Date) - $t0).TotalSeconds
 $payload = [ordered]@{
-    hypothesis = "Iterated sharp-step padding and the conference ceiling 1/2 do not supply a vanishing one-sided all-future modulus on the exact F(1..15) table; several super-neutral one-step increments reopen local excess."
+    schema = "finite_padding_diagnostic_v2"
+    half_is_finite_upper_bound = $false
+    hypothesis = "Finite padding and half-reference diagnostics only; no all-future comparison is established."
     open_problem = "existence of lim alpha_n (Ivanisvili, MathOverflow 413935)"
     attack_source = "HANDOFF 2026-11-04 + CORE.md one-step bound n-2"
     prior_experiment = "experiment1 (finite E_n under n^{-1/2})"
@@ -157,7 +159,7 @@ $payload = [ordered]@{
 }
 
 $jsonPath = Join-Path $ResultsDir "experiment2.json"
-($payload | ConvertTo-Json -Depth 8) | Set-Content -Path $jsonPath -Encoding UTF8
+Write-NewTextFile -Path $jsonPath -Text ($payload | ConvertTo-Json -Depth 8)
 
 $csvPath = Join-Path $ResultsDir "experiment2_series.csv"
 $csv = New-Object System.Text.StringBuilder
@@ -173,7 +175,7 @@ foreach ($r in $series) {
         $(if ($null -eq $r.padding_excess_max_d500) { "" } else { [string]$r.padding_excess_max_d500 }),
         $(if ($null -eq $r.padding_excess_argmax_d) { "" } else { $r.padding_excess_argmax_d })))
 }
-Set-Content -Path $csvPath -Value $csv.ToString() -Encoding UTF8
+Write-NewTextFile -Path $csvPath -Text $csv.ToString()
 
 Write-Host ""
 Write-Host "Wrote $jsonPath"

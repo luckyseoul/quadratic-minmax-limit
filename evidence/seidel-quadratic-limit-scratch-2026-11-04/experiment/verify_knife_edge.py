@@ -3,10 +3,16 @@
 from __future__ import annotations
 
 import json
+import argparse
 from pathlib import Path
+from experiment.output import new_run_directory, write_new_json
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", help="A new, nonexistent output directory")
+    args = parser.parse_args()
+    output = new_run_directory(args.output_dir, label="knife-edge")
     # Cubed form of H(28) < 2 H(8) < H(30) with H(n)=F(n)^{2/3}, F(8)=10.
     assert 28**2 < 8 * 10**2 < 30**2
     assert 784 < 800 < 900
@@ -33,8 +39,9 @@ def main() -> None:
         "eta8_if_F16_30": eta30,
         "verified": True,
     }
-    out = Path(__file__).resolve().parents[1] / "results" / "experiment7_knife_edge.json"
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    payload["scope"] = "conditional finite arithmetic; m_16 and convergence remain open"
+    out = output / "experiment7_knife_edge.json"
+    write_new_json(out, payload)
     print("KNIFE_EDGE_VERIFIED", json.dumps(payload, indent=2))
 
 

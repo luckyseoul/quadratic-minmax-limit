@@ -4,6 +4,9 @@ $script:A399208 = @(0, 1, 3, 4, 4, 5, 9, 10, 12, 13, 17, 18, 20, 21, 27)
 
 function Get-ExactF {
     param([int]$N)
+    if ($N -lt 1 -or $N -gt 7) {
+        throw "This exhaustive scratch verifier supports orders 1..7 only."
+    }
     if ($N -le 1) { return 0 }
     if ($N -eq 2) { return 1 }
 

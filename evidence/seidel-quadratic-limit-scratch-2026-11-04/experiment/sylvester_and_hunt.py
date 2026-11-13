@@ -1,82 +1,98 @@
 #!/usr/bin/env python3
-import json
-from pathlib import Path
+"""Legacy finite Sylvester/candidate diagnostic; importing never starts a hunt."""
 
+from __future__ import annotations
+import argparse
+from functools import lru_cache
 import numpy as np
-
-n = 16
-proj = 1 << (n - 1)
+from experiment.output import new_run_directory, write_new_json
 
 
-def sylvester(k: int) -> np.ndarray:
-    H = np.array([[1]], dtype=np.int8)
+def sylvester(k):
+    if not isinstance(k, int) or k < 0:
+        raise ValueError("need a nonnegative integer level")
+    h = np.array([[1]], dtype=np.int8)
     for _ in range(k):
-        H = np.block([[H, H], [H, -H]]).astype(np.int8)
-    return H
+        h = np.block([[h, h], [h, -h]]).astype(np.int8)
+    return h
 
 
-def phi_matrix(A: np.ndarray) -> int:
-    best = 0
-    for m in range(proj):
-        x = np.ones(n, dtype=np.int8)
-        for i in range(1, n):
-            x[i] = 1 if ((m >> (i - 1)) & 1) == 0 else -1
-        q = int(x @ A @ x) // 2
-        best = max(best, abs(q))
-    return best
+@lru_cache(maxsize=4)
+def _spins(n):
+    masks = np.arange(1 << (n-1))
+    x = np.ones((len(masks), n), dtype=np.int64)
+    for i in range(1, n):
+        x[:, i] = np.where(masks & (1 << (i-1)), -1, 1)
+    return x
 
 
-H = sylvester(4)
-A = H.copy()
-np.fill_diagonal(A, 0)
-print("Sylvester-Seidel Phi", phi_matrix(A), flush=True)
-
-EDGES = [(i, j) for i in range(n) for j in range(i + 1, n)]
-E = len(EDGES)
-X = np.ones((proj, n), dtype=np.int8)
-for i in range(1, n):
-    bit = 1 << (i - 1)
-    X[:, i] = np.where((np.arange(proj) & bit) == 0, 1, -1).astype(np.int8)
-U = np.array([e[0] for e in EDGES])
-V = np.array([e[1] for e in EDGES])
-XP = (X[:, U] * X[:, V]).astype(np.int8)
-
-
-def phi_edges(edges: np.ndarray) -> int:
-    return int(np.max(np.abs(XP @ edges.astype(np.int32))))
+def phi_matrix(a, *, max_states=1 << 15):
+    a = np.asarray(a)
+    if a.ndim != 2:
+        raise ValueError("expected a symmetric complete integral signing")
+    n = len(a)
+    if (a.ndim != 2 or a.shape != (n, n) or n < 2
+            or a.dtype.kind not in "iu" or np.any(np.diag(a))
+            or not np.array_equal(a, a.T)
+            or not np.all(np.isin(a[~np.eye(n, dtype=bool)], (-1, 1)))):
+        raise ValueError("expected a symmetric complete integral signing")
+    if 1 << (n-1) > max_states:
+        raise ValueError("projective state budget exceeded")
+    wide = a.astype(np.int64)
+    x = _spins(n)
+    scores = np.sum((x @ wide)*x, axis=1, dtype=np.int64)//2
+    return int(np.max(np.abs(scores)))
 
 
-rng = np.random.default_rng(42)
-best = 10**9
-best_edges = None
-for trial in range(400):
-    edges = rng.choice(np.array([-1, 1], dtype=np.int8), size=E)
-    cur = phi_edges(edges)
-    for _pass in range(6):
-        improved = False
-        for e in rng.permutation(E):
-            edges[e] *= -1
-            v = phi_edges(edges)
-            if v < cur:
-                cur = v
-                improved = True
-            else:
-                edges[e] *= -1
-        if not improved:
-            break
-    if cur < best:
-        best = cur
-        best_edges = edges.copy()
-        print("best", best, "trial", trial, flush=True)
-        if best <= 28:
-            break
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--trials", type=int, default=0, help="Opt-in random search trials")
+    parser.add_argument("--passes", type=int, default=6)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--output-dir")
+    args = parser.parse_args(argv)
+    if min(args.trials, args.passes) < 0:
+        parser.error("search budgets must be nonnegative")
+    output = new_run_directory(args.output_dir, label="sylvester-finite")
+    n = 16
+    a = sylvester(4)
+    np.fill_diagonal(a, 0)
+    source_phi = phi_matrix(a)
+    best, best_matrix = None, None
+    rng = np.random.default_rng(args.seed)
+    edges = [(u, v) for u in range(n) for v in range(u+1, n)]
+    # Full candidate evaluation; this loop is only entered by an explicit budget.
+    for _ in range(args.trials):
+        candidate = np.zeros((n, n), dtype=np.int8)
+        for i in range(n):
+            for j in range(i+1, n):
+                candidate[i, j] = candidate[j, i] = rng.choice((-1, 1))
+        current = phi_matrix(candidate)
+        for _ in range(args.passes):
+            improved = False
+            for edge in rng.permutation(n*(n-1)//2):
+                i, j = edges[int(edge)]
+                candidate[i, j] *= -1
+                candidate[j, i] *= -1
+                value = phi_matrix(candidate)
+                if value < current:
+                    current, improved = value, True
+                else:
+                    candidate[i, j] *= -1
+                    candidate[j, i] *= -1
+            if not improved:
+                break
+        if best is None or current < best:
+            best, best_matrix = current, candidate.copy()
+    write_new_json(output/"experiment5_sylvester_hunt.json", {
+        "sylvester_phi": source_phi, "random_greedy_best": best,
+        "candidate_matrix": None if best_matrix is None else best_matrix.tolist(),
+        "target_28": best is not None and best <= 28,
+        "trials": args.trials, "seed": args.seed,
+        "scope": "finite candidate norms only; m_16 and convergence unresolved",
+    })
+    print(output)
 
-print("final random-greedy best", best, flush=True)
-out = {
-    "sylvester_phi": phi_matrix(A),
-    "random_greedy_best": int(best),
-    "target_28": best <= 28,
-}
-Path(__file__).resolve().parents[1].joinpath("results", "experiment5_sylvester_hunt.json").write_text(
-    json.dumps(out, indent=2), encoding="utf-8"
-)
+
+if __name__ == "__main__":
+    main()

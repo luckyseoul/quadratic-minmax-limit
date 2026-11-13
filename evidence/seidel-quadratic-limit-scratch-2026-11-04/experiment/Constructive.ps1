@@ -1,4 +1,4 @@
-# Constructive upper bounds on F(n) by local search on edge signs.
+# Heuristic candidate scores; these do not certify upper bounds on F(n).
 
 function New-Rng {
     param([int]$Seed)
@@ -21,7 +21,7 @@ function New-SeidelMatrix {
 function Get-Score {
     param([int[,]]$A, [int[]]$X)
     $n = $X.Length
-    $total = 0
+    [long]$total = 0
     for ($i = 0; $i -lt $n; $i++) {
         for ($j = $i + 1; $j -lt $n; $j++) {
             $total += $A[$i, $j] * $X[$i] * $X[$j]
@@ -68,7 +68,7 @@ function Get-MaxAbsScoreApprox {
     return [int]$best
 }
 
-function Invoke-LocalSearchUpper {
+function Invoke-LocalSearchCandidate {
     param(
         [int]$N,
         [int]$Seed = 0,
@@ -120,10 +120,18 @@ function Invoke-LocalSearchUpper {
     $final = Get-MaxAbsScoreApprox -A $bestA -Rng $rng -NRestarts ([math]::Max(48, 4 * $NRestarts)) -MaxPasses 80
     $evals++
     $upper = [math]::Max($best, $final)
+    $matrixRows = @()
+    for ($r = 0; $r -lt $N; $r++) {
+        $row = @()
+        for ($c = 0; $c -lt $N; $c++) { $row += [int]$bestA[$r, $c] }
+        $matrixRows += , $row
+    }
     return [ordered]@{
         n          = $N
-        upper_f    = [int]$upper
-        normalized = $upper / [math]::Pow($N, 1.5)
+        estimated_phi = [int]$upper
+        normalized_estimate = $upper / [math]::Pow($N, 1.5)
+        candidate_matrix = $matrixRows
+        scope = "heuristic_lower_estimate_of_candidate_norm; no bound on m_n"
         method     = "sa_edge_flips+greedy_x"
         seed       = $Seed
         evals      = $evals
@@ -141,7 +149,7 @@ function Test-IsPrime {
     return $true
 }
 
-function Get-PaleyUpper {
+function Get-ResiduePatternCandidate {
     param([int]$N, [int]$Seed = 0)
     if (($N % 4) -ne 3) { return $null }
     if (-not (Test-IsPrime -N $N)) { return $null }
@@ -160,11 +168,19 @@ function Get-PaleyUpper {
     }
     $rng = New-Rng -Seed $Seed
     $upper = Get-MaxAbsScoreApprox -A $a -Rng $rng -NRestarts 96 -MaxPasses 100
+    $matrixRows = @()
+    for ($r = 0; $r -lt $N; $r++) {
+        $row = @()
+        for ($c = 0; $c -lt $N; $c++) { $row += [int]$a[$r, $c] }
+        $matrixRows += , $row
+    }
     return [ordered]@{
         n          = $N
-        upper_f    = [int]$upper
-        normalized = $upper / [math]::Pow($N, 1.5)
-        method     = "paley_seidel"
+        estimated_phi = [int]$upper
+        normalized_estimate = $upper / [math]::Pow($N, 1.5)
+        candidate_matrix = $matrixRows
+        scope = "heuristic_lower_estimate_of_candidate_norm; no bound on m_n"
+        method     = "symmetrized_residue_pattern"
         seed       = $Seed
         evals      = 1
     }

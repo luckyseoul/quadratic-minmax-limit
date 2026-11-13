@@ -1,162 +1,139 @@
 #!/usr/bin/env python3
-"""Aggressive hunt for an order-16 signing with Phi <= 28."""
+"""Opt-in finite candidate hunt with exact candidate scoring; no minimum proof."""
+
 from __future__ import annotations
-
+import argparse
+from functools import lru_cache
 import json
-import time
 from pathlib import Path
-
+import time
 import numpy as np
+from experiment.output import new_run_directory, write_new_json
 
 N = 16
-PROJ = 1 << (N - 1)
-OUT = Path(__file__).resolve().parents[1] / "results"
-
-
-def edge_list():
-    return [(i, j) for i in range(N) for j in range(i + 1, N)]
-
-
-EDGES = edge_list()
+PROJ = 1 << (N-1)
+EDGES = [(i, j) for i in range(N) for j in range(i+1, N)]
 E = len(EDGES)
 
 
-def spins_table() -> np.ndarray:
+@lru_cache(maxsize=1)
+def _products():
     x = np.ones((PROJ, N), dtype=np.int8)
+    masks = np.arange(PROJ)
     for i in range(1, N):
-        bit = 1 << (i - 1)
-        x[:, i] = np.where((np.arange(PROJ) & bit) == 0, 1, -1).astype(np.int8)
-    return x
+        x[:, i] = np.where(masks & (1 << (i-1)), -1, 1)
+    return np.ascontiguousarray(np.array([x[:, i]*x[:, j] for i, j in EDGES]).T)
 
 
-X = spins_table()
-U = np.array([e[0] for e in EDGES], dtype=np.int16)
-V = np.array([e[1] for e in EDGES], dtype=np.int16)
-# products X[:,u]*X[:,v] for each edge: shape (E, PROJ)
-XV = np.ascontiguousarray((X[:, U] * X[:, V]).T)  # (E, PROJ) wait -> make (PROJ, E)
-XP = (X[:, U] * X[:, V]).astype(np.int8)  # (PROJ, E)
+def scores_from_edges(edges):
+    edges = np.asarray(edges)
+    if edges.shape != (E,) or edges.dtype.kind not in "iu" or not np.all(np.isin(edges, (-1, 1))):
+        raise ValueError("expected 120 integral edge signs")
+    return _products() @ edges.astype(np.int32)
 
 
-def scores_from_edges(edges: np.ndarray) -> np.ndarray:
-    # edges shape (E,), values ±1
-    return XP @ edges.astype(np.int32)
-
-
-def phi_from_scores(scores: np.ndarray) -> int:
+def phi_from_scores(scores):
     return int(np.max(np.abs(scores)))
 
 
-def flip(edges: np.ndarray, scores: np.ndarray, e: int) -> None:
-    old = int(edges[e])
-    edges[e] = -old
-    scores -= (2 * old) * XP[:, e].astype(np.int32)
+def flip(edges, scores, edge):
+    old = int(edges[edge])
+    edges[edge] = -old
+    scores -= 2*old*_products()[:, edge].astype(np.int32)
 
 
-def greedy(edges: np.ndarray, scores: np.ndarray) -> int:
-    cur = phi_from_scores(scores)
-    improved = True
-    while improved:
+def greedy(edges, scores, rng, deadline=None):
+    current = phi_from_scores(scores)
+    while True:
         improved = False
-        order = np.random.permutation(E)
-        for e in order:
-            flip(edges, scores, int(e))
-            v = phi_from_scores(scores)
-            if v < cur:
-                cur = v
-                improved = True
-                if cur <= 28:
-                    return cur
+        for edge in rng.permutation(E):
+            if deadline is not None and time.monotonic() >= deadline:
+                return current
+            flip(edges, scores, int(edge))
+            value = phi_from_scores(scores)
+            if value < current:
+                current, improved = value, True
+                if current <= 28:
+                    return current
             else:
-                flip(edges, scores, int(e))
-    return cur
+                flip(edges, scores, int(edge))
+        if not improved:
+            return current
 
 
-def load_witness(path: Path) -> np.ndarray:
-    data = json.loads(path.read_text(encoding="utf-8"))
-    a = np.array(data["A"], dtype=np.int8)
-    edges = np.array([a[i, j] for i, j in EDGES], dtype=np.int8)
-    return edges
+def load_witness(path):
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    a = np.asarray(data["A"])
+    if (a.shape != (N, N) or a.dtype.kind not in "iu"
+            or np.any(np.diag(a)) or not np.array_equal(a, a.T)
+            or not np.all(np.isin(a[~np.eye(N, dtype=bool)], (-1, 1)))):
+        raise ValueError("witness must be an integral order-16 complete signing")
+    return np.array([a[i, j] for i, j in EDGES], dtype=np.int8)
 
 
-def main() -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
-    wit_path = Path(
-        r"C:\Users\nicho\seidel-quadratic-limit\_ref\quadratic-minmax-limit\evidence\m16_phi30_witness_20260911.json"
-    )
-    wit = load_witness(wit_path)
-    scores = scores_from_edges(wit)
-    assert phi_from_scores(scores) == 30
-
-    best_edges = wit.copy()
-    best = 30
-    t0 = time.time()
-    budget = 600.0
-    evals = 0
-    rng = np.random.default_rng(7)
-
-    print("numpy hunt start", flush=True)
-    # Phase 1: many greeds
-    for trial in range(200):
-        edges = best_edges.copy() if trial % 5 == 0 else rng.choice(np.array([-1, 1], dtype=np.int8), size=E)
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--witness", type=Path, required=True)
+    parser.add_argument("--seconds", type=float, default=0, help="Opt-in total search seconds")
+    parser.add_argument("--trials", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=7)
+    parser.add_argument("--output-dir")
+    args = parser.parse_args(argv)
+    if not np.isfinite(args.seconds) or args.seconds < 0 or args.trials < 0:
+        parser.error("budgets must be nonnegative")
+    witness = load_witness(args.witness)
+    scores = scores_from_edges(witness)
+    if phi_from_scores(scores) != 30:
+        parser.error("the supplied seed does not have the expected norm 30")
+    output = new_run_directory(args.output_dir, label="order16-numpy")
+    rng = np.random.default_rng(args.seed)
+    best, best_edges, evaluations = 30, witness.copy(), 1
+    started = time.monotonic()
+    for trial in range(args.trials):
+        if time.monotonic()-started >= args.seconds:
+            break
+        edges = best_edges.copy() if trial % 5 == 0 else rng.choice(
+            np.array([-1, 1], dtype=np.int8), size=E)
         if trial % 5 == 0:
-            # scramble k edges from best
-            k = int(rng.integers(2, 15))
-            idx = rng.choice(E, size=k, replace=False)
-            edges[idx] *= -1
-        sc = scores_from_edges(edges)
-        g = greedy(edges, sc)
-        evals += 1
-        if g < best:
-            best = g
-            best_edges = edges.copy()
-            print(f"[GREEDY] Phi={best} trial={trial} t={time.time()-t0:.1f}s", flush=True)
-            if best <= 28:
-                break
-
-    # Phase 2: SA
+            edges[rng.choice(E, size=int(rng.integers(2, 15)), replace=False)] *= -1
+        value = greedy(edges, scores_from_edges(edges), rng, started+args.seconds)
+        evaluations += 1
+        if value < best:
+            best, best_edges = value, edges.copy()
+        if best <= 28:
+            break
     edges = best_edges.copy()
     scores = scores_from_edges(edges)
-    cur = phi_from_scores(scores)
-    T = 5.0
-    while time.time() - t0 < budget and best > 28:
-        e = int(rng.integers(0, E))
-        flip(edges, scores, e)
-        v = phi_from_scores(scores)
-        evals += 1
-        d = v - cur
-        if d <= 0 or rng.random() < np.exp(-d / max(T, 1e-9)):
-            cur = v
-            if v < best:
-                best = v
-                best_edges = edges.copy()
-                print(f"[SA] Phi={best} evals={evals} t={time.time()-t0:.1f}s", flush=True)
-                if best <= 28:
-                    break
+    current, temperature = phi_from_scores(scores), 5.0
+    while time.monotonic()-started < args.seconds and best > 28:
+        edge = int(rng.integers(E))
+        flip(edges, scores, edge)
+        value = phi_from_scores(scores)
+        evaluations += 1
+        delta = value-current
+        if delta <= 0 or rng.random() < np.exp(-delta/max(temperature, 1e-9)):
+            current = value
+            if value < best:
+                best, best_edges = value, edges.copy()
         else:
-            flip(edges, scores, e)
-        T *= 0.99999
-        if T < 0.03:
-            T = 4.0
+            flip(edges, scores, edge)
+        temperature *= 0.99999
+        if temperature < 0.03:
+            temperature = 4.0
             edges = best_edges.copy()
             scores = scores_from_edges(edges)
-            cur = best
-
-    # Assemble matrix
+            current = best
     a = np.zeros((N, N), dtype=np.int8)
-    for s, (i, j) in zip(best_edges, EDGES):
-        a[i, j] = a[j, i] = s
-
-    payload = {
-        "best_Phi": best,
-        "target_reached": best <= 28,
-        "evals": evals,
-        "seconds": round(time.time() - t0, 2),
-        "A": a.tolist(),
-        "claim": "F(16)<=28 hence F(16)=28 by monotonicity+parity" if best <= 28 else None,
-    }
-    out = OUT / "experiment5_numpy_hunt.json"
-    out.write_text(json.dumps(payload), encoding="utf-8")
-    print(f"FINAL Phi={best} target={best<=28} wrote {out}", flush=True)
+    for value, (i, j) in zip(best_edges, EDGES):
+        a[i, j] = a[j, i] = value
+    write_new_json(output/"experiment5_numpy_hunt.json", {
+        "best_Phi": best, "target_reached": best <= 28,
+        "evals": evaluations, "seconds": time.monotonic()-started,
+        "seed": args.seed, "A": a.tolist(),
+        "scope": "exact norm of this candidate only; no lower bound on m_16",
+        "convergence_proved": False,
+    })
+    print(output)
 
 
 if __name__ == "__main__":

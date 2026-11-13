@@ -1,13 +1,13 @@
 # Experiment 3: exact doubling vs constant-alpha neutral composition.
 [CmdletBinding()]
-param()
+param([string]$OutputDir)
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot "Exact.ps1")
+. (Join-Path $PSScriptRoot "Output.ps1")
 
-$ResultsDir = Join-Path $Root "results"
-New-Item -ItemType Directory -Force -Path $ResultsDir | Out-Null
+$ResultsDir = New-ExperimentRunDirectory -Root $Root -Label "experiment3-powershell" -OutputDir $OutputDir
 $t0 = Get-Date
 
 function Get-Alpha([int]$N, [int]$F) {
@@ -162,7 +162,7 @@ $payload = [ordered]@{
 }
 
 $jsonPath = Join-Path $ResultsDir "experiment3.json"
-($payload | ConvertTo-Json -Depth 8) | Set-Content -Path $jsonPath -Encoding UTF8
+Write-NewTextFile -Path $jsonPath -Text ($payload | ConvertTo-Json -Depth 8)
 
 $csvPath = Join-Path $ResultsDir "experiment3_doublings.csv"
 $csv = New-Object System.Text.StringBuilder
@@ -171,7 +171,7 @@ foreach ($r in $doublings) {
     [void]$csv.AppendLine(("{0},{1},{2},{3},{4:R},{5:R},{6:R},{7:R},{8:R},{9}" -f `
         $r.n, $r.m, $r.F_n, $r.F_m, $r.neutral_2n, $r.slack_F, $r.alpha_n, $r.alpha_m, $r.eta, $r.sub_neutral))
 }
-Set-Content -Path $csvPath -Value $csv.ToString() -Encoding UTF8
+Write-NewTextFile -Path $csvPath -Text $csv.ToString()
 
 Write-Host ""
 Write-Host "Wrote $jsonPath"

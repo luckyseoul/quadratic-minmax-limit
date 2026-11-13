@@ -120,16 +120,37 @@ public static class Block8Hunt {
         return bestA;
     }
 
+
+    static string NewOutputDirectory(string requested, string label) {
+        string path = Path.GetFullPath(requested ?? Path.Combine(
+            Directory.GetCurrentDirectory(), "runs", label + "-" + Guid.NewGuid().ToString("N")));
+        if (Directory.Exists(path) || File.Exists(path))
+            throw new IOException("Refusing existing output directory: " + path);
+        Directory.CreateDirectory(path);
+        return path;
+    }
+
+    static StreamWriter NewTextWriter(string path) {
+        return new StreamWriter(File.Open(path, FileMode.CreateNew, FileAccess.Write));
+    }
+
     public static int Main(string[] args) {
+        if (args.Length == 0 || args[0] == "--help") {
+            Console.WriteLine("Usage: Block8Hunt seconds [seed=2] [new-output-dir]");
+            return 0;
+        }
         Init();
         int seconds = args.Length > 0 ? int.Parse(args[0]) : 300;
         int seed = args.Length > 1 ? int.Parse(args[1]) : 2;
+        if (seconds < 0) throw new ArgumentException("seconds must be nonnegative");
+        string outDir = NewOutputDirectory(args.Length > 2 ? args[2] : null, "block8-csharp");
         Random rng = new Random(seed);
 
         Console.WriteLine("Finding order-8 source A with Phi<=10...");
         sbyte[,] A = FindA(rng);
         int pa = Phi8(A);
         Console.WriteLine("Using A with Phi8=" + pa);
+        if (pa != 10) { Console.Error.WriteLine("No norm-10 source found; stopping."); return 2; }
         PrepA(A);
 
         sbyte[,] B = new sbyte[N, N];
@@ -177,9 +198,7 @@ public static class Block8Hunt {
         Console.WriteLine(string.Format(CultureInfo.InvariantCulture,
             "DONE best={0} evals={1} t={2:F1}s", best, evals, sw.Elapsed.TotalSeconds));
 
-        string outDir = @"C:\Users\nicho\seidel-quadratic-limit\results";
-        Directory.CreateDirectory(outDir);
-        using (var w = new StreamWriter(Path.Combine(outDir, "experiment5_block8_hunt.txt"))) {
+        using (var w = NewTextWriter(Path.Combine(outDir, "experiment5_block8_hunt.txt"))) {
             w.WriteLine("best_block_Phi=" + best);
             w.WriteLine("A_Phi8=" + pa);
             w.WriteLine("target_reached=" + (best <= 28));
@@ -188,7 +207,7 @@ public static class Block8Hunt {
         }
         if (best <= 28) {
             // assemble 16x16
-            using (var w = new StreamWriter(Path.Combine(outDir, "experiment5_f16_eq28_witness.json"))) {
+            using (var w = NewTextWriter(Path.Combine(outDir, "experiment5_f16_eq28_witness.json"))) {
                 w.Write("{\"Phi\":" + best + ",\"form\":\"[[A,B],[B^T,-A]]\",\"A\":[");
                 for (int i = 0; i < N; i++) {
                     if (i > 0) w.Write(",");

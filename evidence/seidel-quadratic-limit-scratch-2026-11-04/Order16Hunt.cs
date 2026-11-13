@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.IO;
+using System.Text.RegularExpressions;
 
 public static class Order16Hunt {
     const int N = 16;
@@ -79,27 +80,25 @@ public static class Order16Hunt {
 
     static sbyte[,] ParseWitnessJson(string path) {
         string text = File.ReadAllText(path);
-        int start = text.IndexOf("[[");
-        int end = text.IndexOf("]]", start) + 2;
-        string body = text.Substring(start, end - start);
-        var nums = new List<sbyte>();
-        int i = 0;
-        while (i < body.Length) {
-            char c = body[i];
-            if (c == '-' || (c >= '0' && c <= '9')) {
-                int j = i + 1;
-                while (j < body.Length && body[j] >= '0' && body[j] <= '9') j++;
-                nums.Add(sbyte.Parse(body.Substring(i, j - i), CultureInfo.InvariantCulture));
-                i = j;
-            } else i++;
+        var key = Regex.Match(text, "\"A\"\\s*:\\s*\\[");
+        if (!key.Success) throw new FormatException("missing matrix A");
+        int start = key.Index + key.Length - 1, end = -1, depth = 0;
+        for (int p = start; p < text.Length; p++) {
+            if (text[p] == '[') depth++;
+            if (text[p] == ']' && --depth == 0) { end = p + 1; break; }
         }
-        if (nums.Count != N * N)
-            throw new Exception("expected " + (N * N) + " entries, got " + nums.Count);
+        if (end < 0) throw new FormatException("unterminated matrix A");
+        var matches = Regex.Matches(text.Substring(start, end-start), @"-?\d+");
+        if (matches.Count != N*N) throw new FormatException("expected 256 matrix entries");
         sbyte[,] a = new sbyte[N, N];
-        int k = 0;
-        for (int r = 0; r < N; r++)
-            for (int c = 0; c < N; c++)
-                a[r, c] = nums[k++];
+        for (int p = 0; p < matches.Count; p++)
+            a[p/N, p%N] = sbyte.Parse(matches[p].Value, CultureInfo.InvariantCulture);
+        for (int i = 0; i < N; i++) {
+            if (a[i,i] != 0) throw new FormatException("matrix diagonal must be zero");
+            for (int j = i+1; j < N; j++)
+                if ((a[i,j] != 1 && a[i,j] != -1) || a[i,j] != a[j,i])
+                    throw new FormatException("expected a complete symmetric signing");
+        }
         return a;
     }
 
@@ -174,12 +173,31 @@ public static class Order16Hunt {
         return bestPhi;
     }
 
+
+    static string NewOutputDirectory(string requested, string label) {
+        string path = Path.GetFullPath(requested ?? Path.Combine(
+            Directory.GetCurrentDirectory(), "runs", label + "-" + Guid.NewGuid().ToString("N")));
+        if (Directory.Exists(path) || File.Exists(path))
+            throw new IOException("Refusing existing output directory: " + path);
+        Directory.CreateDirectory(path);
+        return path;
+    }
+
+    static StreamWriter NewTextWriter(string path) {
+        return new StreamWriter(File.Open(path, FileMode.CreateNew, FileAccess.Write));
+    }
+
     public static int Main(string[] args) {
+        if (args.Length == 0 || args[0] == "--help") {
+            Console.WriteLine("Usage: Order16Hunt WITNESS.json [seconds=180] [seed=1] [new-output-dir]");
+            return 0;
+        }
         InitSpins();
-        string witness = args.Length > 0 ? args[0]
-            : @"C:\Users\nicho\seidel-quadratic-limit\_ref\quadratic-minmax-limit\evidence\m16_phi30_witness_20260911.json";
+        string witness = args[0];
         int seconds = args.Length > 1 ? int.Parse(args[1]) : 180;
         int seed = args.Length > 2 ? int.Parse(args[2]) : 1;
+        if (seconds < 0) throw new ArgumentException("seconds must be nonnegative");
+        string outDir = NewOutputDirectory(args.Length > 3 ? args[3] : null, "order16-csharp");
 
         int[] scores = new int[Proj];
         Console.WriteLine("Verifying Phi=30 witness...");
@@ -231,9 +249,7 @@ public static class Order16Hunt {
             best = RunSA(bestEdges, best, rng, seconds, scores);
         }
 
-        string outDir = @"C:\Users\nicho\seidel-quadratic-limit\results";
-        Directory.CreateDirectory(outDir);
-        using (var sw = new StreamWriter(Path.Combine(outDir, "experiment5_order16_hunt.txt"))) {
+        using (var sw = NewTextWriter(Path.Combine(outDir, "experiment5_order16_hunt.txt"))) {
             sw.WriteLine("best_Phi=" + best);
             sw.WriteLine("witness_Phi=" + wphi);
             sw.WriteLine("one_flip_best=" + neighBest);
@@ -250,7 +266,7 @@ public static class Order16Hunt {
         // Also dump matrix JSON if target hit
         if (best <= 28) {
             var a = EdgesToMatrix(bestEdges);
-            using (var sw = new StreamWriter(Path.Combine(outDir, "experiment5_f16_eq28_witness.json"))) {
+            using (var sw = NewTextWriter(Path.Combine(outDir, "experiment5_f16_eq28_witness.json"))) {
                 sw.Write("{\"Phi\":" + best + ",\"A\":[");
                 for (int i = 0; i < N; i++) {
                     if (i > 0) sw.Write(",");

@@ -6,6 +6,7 @@ from itertools import combinations
 from typing import Iterable
 
 import numpy as np
+from operator import index
 
 # OEIS A399208, n = 1..15
 A399208: list[int] = [0, 1, 3, 4, 4, 5, 9, 10, 12, 13, 17, 18, 20, 21, 27]
@@ -19,7 +20,10 @@ def exact_f(n: int) -> int:
     only edge signs among {1,...,n-1}. Then for x in {±1}^{n-1},
         score = sum_i x_i + sum_{i<j<n} a_ij x_i x_j.
     """
-    if n <= 1:
+    n = index(n)
+    if not 1 <= n <= 7:
+        raise ValueError("this exhaustive scratch verifier is restricted to orders 1..7")
+    if n == 1:
         return 0
     if n == 2:
         return 1

@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import json
 import math
+import argparse
 from pathlib import Path
+from experiment.output import new_run_directory, write_new_json
 
 import numpy as np
 
@@ -87,17 +89,15 @@ def grid_max_B2(nt=80, nu=80, nv=80):
 
 
 def ladder_step(x: float, G: float) -> float:
-    """Sharp deficit closure root given mean bound x and field floor G>0.
-    From [c L - A][L + G/2] = G^2/8 with c=1,A=x? Closure:
-    D >= g^2/(8 alpha + 4 g), alpha - e >= ..., positive root form from notes:
-    new = (x - G/2 + sqrt((x+G/2)^2 + G^2/2))/2   when mean bound starts at x?
-    From NOTE: applying closure to mean bound B_2 with G_2>0 gives root > B_2.
-    Use formula (16) style: L = (A - G/2 + sqrt((A+G/2)^2 + G^2/2))/2 with A=x, c=1.
-    """
+    """Illustrative scalar map; no actual successor-law propagation is certified."""
     return (x - G / 2.0 + math.sqrt((x + G / 2.0) ** 2 + G * G / 2.0)) / 2.0
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir", help="A new, nonexistent output directory")
+    args = parser.parse_args()
+    output = new_run_directory(args.output_dir, label="scalar-locator")
     Bopt_grid = -1.0
     argL = None
     for t in np.linspace(0.99, 1.0, 120):
@@ -124,7 +124,7 @@ def main() -> None:
             break
         x = ladder_step(x, G)
         xs.append(x)
-        # decay G like v * (previous mass)^{3/2}; elementary under-estimate
+        # Arbitrary illustrative decay, not a proved bound for actual successors.
         G *= 0.5 * (v if v > 0 else 0.1)
 
     payload = {
@@ -136,20 +136,21 @@ def main() -> None:
         "B_2_published_locator": 0.3258669876,
         "B_2_locator_recomputed_T": locator,
         "B_2_beats_B_opt": B2 > Bopt_grid,
-        "ladder_xs": xs,
-        "B_infty_lower_estimate_from_crude_ladder": xs[-1],
+        "illustrative_ladder_xs": xs,
+        "illustrative_ladder_endpoint": xs[-1],
+        "illustrative_ladder_is_certified": False,
         "claims": [
             "Independent grid+polish maximization recovers T≈0.32586699 matching the published B_2 locator.",
             "Strict inequality B_2 > B_opt is observed numerically.",
-            "This does not prove convergence; it machine-checks the scalar envelope for liminf.",
+            "Floating locators and the arbitrary illustrative ladder do not certify B_infty or convergence.",
         ],
     }
-    out = Path(__file__).resolve().parents[1] / "results" / "experiment5_B2_ladder.json"
-    out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    out = output / "experiment5_B2_ladder.json"
+    write_new_json(out, payload)
     print(json.dumps({k: payload[k] for k in [
         "B_opt_numerical", "B_2_numerical", "B_2_published_locator",
         "B_2_locator_recomputed_T", "B_2_beats_B_opt",
-        "B_infty_lower_estimate_from_crude_ladder",
+        "illustrative_ladder_endpoint",
     ]}, indent=2))
     print("wrote", out)
 

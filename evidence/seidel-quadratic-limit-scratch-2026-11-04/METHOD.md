@@ -1,5 +1,9 @@
 # Experiment 1 — one-sided all-future modulus (finite diagnostic)
 
+Integration note: the half level used below is an asymptotic reference, not
+a certified finite-order or all-future ceiling. See
+[INTEGRATION_STATUS.md](INTEGRATION_STATUS.md); historical result bytes are retained.
+
 ## Question
 
 Does \(\alpha_n = F(n)/n^{3/2}\) converge? (Ivanisvili, MO 413935; still open.)
@@ -31,9 +35,9 @@ with \(N=15\) is eventually decreasing in \(n\) for \(n\ge 8\), and is
 dominated by the candidate schedule \(\varepsilon_n = n^{-1/2}\)
 (i.e. \(E_n(15)\le n^{-1/2}\) for all \(n\ge 8\)).
 
-Extending with published upper envelopes
-\(F(16)\le 30\), \(F(17)\le 32\), and the analytic ceiling \(\alpha_m\le 1/2\),
-the mixed excess
+Combining the published finite upper envelopes
+\(F(16)\le 30\), \(F(17)\le 32\), and the asymptotic reference level \(1/2\),
+define the reference excess (not an all-future bound)
 
 \[
 \overline E_n := \max\bigl(E_n(15),\;

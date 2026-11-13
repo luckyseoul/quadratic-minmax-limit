@@ -1,6 +1,9 @@
 ﻿# Seidel quadratic limit
 
-## Major result
+Read [INTEGRATION_STATUS.md](INTEGRATION_STATUS.md) for the November 13
+software corrections and the limits of the unchanged historical results.
+
+## Finite conditional arithmetic
 
 **Theorem:** given \(F(8)=10\) and \(F(16)\in\{28,30\}\), the CORE §7 doubling
 inequality \(H(16)\le 2H(8)\) holds if and only if \(F(16)=28\).
@@ -27,15 +30,19 @@ The limit itself remains open.
 ## Reproduce
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment1.ps1 -MaxExact 6
-powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment2.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment3.ps1
-powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment4.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment1.ps1 -OutputDir NEW-EXP1-DIRECTORY
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment2.ps1 -OutputDir NEW-EXP2-DIRECTORY
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment3.ps1 -OutputDir NEW-EXP3-DIRECTORY
+powershell -NoProfile -ExecutionPolicy Bypass -File experiment/Run-Experiment4.ps1 -OutputDir NEW-EXP4-DIRECTORY
 ```
 
-Outputs: `results/experiment{1,2,3}.*`.
+The output directories must not exist. Without an explicit output path, each
+runner reserves a fresh directory under `runs/`. The original `results/`
+record is preserved. These commands are finite diagnostics and do not
+authorize a new signing census or a hunt for order 16.
 
-Method cards: [METHOD.md](METHOD.md), [METHOD2.md](METHOD2.md), [METHOD3.md](METHOD3.md](METHOD3.md), [METHOD4.md](METHOD4.md).
+Method cards: [METHOD.md](METHOD.md), [METHOD2.md](METHOD2.md),
+[METHOD3.md](METHOD3.md), [METHOD4.md](METHOD4.md).
 
 ## Upstream research
 
