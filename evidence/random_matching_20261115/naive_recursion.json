@@ -1,0 +1,116 @@
+{
+ "note": "lower bounds from explicit states (annealing, 30 restarts x 400 sweeps per sign)",
+ "rows": [
+  {
+   "family": "naive symmetric recursion",
+   "n": 64,
+   "sample": 0,
+   "Phi_lower": 344,
+   "alpha_lower": 0.6719
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 64,
+   "sample": 1,
+   "Phi_lower": 332,
+   "alpha_lower": 0.6484
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 64,
+   "sample": 2,
+   "Phi_lower": 344,
+   "alpha_lower": 0.6719
+  },
+  {
+   "family": "uniform random signing",
+   "n": 64,
+   "sample": 0,
+   "Phi_lower": 362,
+   "alpha_lower": 0.707
+  },
+  {
+   "family": "uniform random signing",
+   "n": 64,
+   "sample": 1,
+   "Phi_lower": 380,
+   "alpha_lower": 0.7422
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 128,
+   "sample": 0,
+   "Phi_lower": 972,
+   "alpha_lower": 0.6712
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 128,
+   "sample": 1,
+   "Phi_lower": 972,
+   "alpha_lower": 0.6712
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 128,
+   "sample": 2,
+   "Phi_lower": 992,
+   "alpha_lower": 0.685
+  },
+  {
+   "family": "uniform random signing",
+   "n": 128,
+   "sample": 0,
+   "Phi_lower": 1068,
+   "alpha_lower": 0.7375
+  },
+  {
+   "family": "uniform random signing",
+   "n": 128,
+   "sample": 1,
+   "Phi_lower": 1080,
+   "alpha_lower": 0.7458
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 256,
+   "sample": 0,
+   "Phi_lower": 2780,
+   "alpha_lower": 0.6787
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 256,
+   "sample": 1,
+   "Phi_lower": 2782,
+   "alpha_lower": 0.6792
+  },
+  {
+   "family": "naive symmetric recursion",
+   "n": 256,
+   "sample": 2,
+   "Phi_lower": 2766,
+   "alpha_lower": 0.6753
+  },
+  {
+   "family": "uniform random signing",
+   "n": 256,
+   "sample": 0,
+   "Phi_lower": 3042,
+   "alpha_lower": 0.7427
+  },
+  {
+   "family": "uniform random signing",
+   "n": 256,
+   "sample": 1,
+   "Phi_lower": 3076,
+   "alpha_lower": 0.751
+  },
+  {
+   "family": "Paley C62 (exact value 229 on file)",
+   "n": 62,
+   "Phi_lower": 229,
+   "alpha_lower": 0.4691
+  }
+ ]
+}

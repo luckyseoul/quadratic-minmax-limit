@@ -1,3 +1,61 @@
+## 2026-11-15: random-matching Hadamard matrices lose their crystals; the flat symmetric gadget keeps them
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`. Draft; independent review pending. Parent
+checkpoint: `7063772`. Not an amplification route: no bound on `m_N` from
+`m_n` is claimed, and no gadget family was scanned (09-13 instruction).
+
+**Object.** The bilinear twin of the MO constant. For a Hadamard matrix `H`,
+`max x^T H y <= N^(3/2)`, with equality iff some `y` has a flat image (a
+crystal; for Sylvester, the bent functions). Whether the Gale-Berlekamp
+minimum is `(1+o(1)) N^(3/2)` is open (arXiv:2412.16994, section 5.3).
+Ensemble: `H_2N = [[A, PB], [A, -PB]]`, `A`, `B` iid, `P` a uniform
+permutation; Sylvester is the member with `P = I`.
+
+**Proved / exact** (`evidence/NOTE_2026-11-15_RANDOM_MATCHING_CRYSTALS.md`).
+
+- Proposition 1: exact first-moment recursion over image types, in
+  rationals; it matches exhaustive enumeration of the ensemble at orders 4
+  and 8.
+- Expected crystals: `8`, `896/5`, `17.534...`, `1.3802555e-19` at
+  `N = 4, 16, 64, 256`. The Sylvester member has 8, 896, 5425430528 and about
+  `2^106` (bent-function counts, OEIS A004491).
+- Corollary 2: `P(max x^T H_256 y = 256^(3/2)) <= 1.381e-19`.
+- Lemma 3 (identity): a near-crystal at `2N` with defect `delta` is a pair of
+  near-half-flat children with near-complementary supports, `l2` defect
+  exactly `4 delta N`.
+- Proposition 4 (quadrupling identity): for
+  `Q = [[A,A,B,B],[A,A,-B,-B],[B^T,-B^T,D,-D],[B^T,-B^T,-D,D]]`,
+  `x^T Q x = 4[p^T A p + s'^T D s' + 2 p'^T B s]`, and `Q^2 = 4qI` for
+  Hadamard blocks and every permutation of `B`.
+- Corollary 5 (inheritance): crystals of `A` and `D` lift to `Q(A, D, PB)`
+  for every `P`. The flat symmetric gadget cannot lose crystals.
+
+**Observed, not bounds.** Monte Carlo agrees with the recursion at orders 16,
+32 and 64 (order-64 crystal counts heavy-tailed: 89.9% of 2000 samples have
+none). The recursion `[[S, H], [H^T, S']]` without the gadget is a signing at
+every order `2^k` but not flat (`lambda_max / sqrt(n-1) = 1.74`, fourth
+moment `1.667`, the free-CLT value `5/3`, at `n = 2048`); explicit states give
+`alpha >= 0.648` at `n = 64, 128, 256`.
+
+**Reading.** E(1) needs every flat signing to be asymptotically crystalline.
+The bilinear form of that fails for exact crystals once symmetry is removed;
+the flat symmetric gadget carries crystals up without cooperation. Conjecture
+G (bilinear): `max x^T H_N y <= (sqrt(15)/4 + o(1)) N^(3/2)` w.h.p. in the
+ensemble. For the MO limit the open question is rigidity, not more data.
+
+**Next unresolved target.** (1) Near-crystal first moment for the ensemble,
+`E #{y : |H_N y|_1 >= (1 - delta) N^(3/2)} -> 0` for one `delta > 0`; this
+would answer the section 5.3 question negatively along `N = 2^k`. (2) A flat
+or nearly flat symmetric family whose top-level crystals need two halves to
+agree through a random permutation, or a proof that symmetric flatness
+excludes it.
+
+Files: the note; `evidence/random_matching_20261115/` (`exact_counts.json`,
+`monte_carlo.json`, `symmetric_checks.json`, `naive_recursion.json`);
+`scripts/random_matching/`; `tests/test_random_matching_note.py` (13 tests,
+pass). Order 1024 (`crystals.py 5`) did not finish in 25 minutes on 2 cores.
+
 ## 2026-11-13: Paley phase model; rho -> 1 along all prime Paley orders (modulo one citation review); Phi(Mathon C46) = 147
 
 The original MO limit is still OPEN. Nothing below was entered in

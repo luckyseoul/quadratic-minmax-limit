@@ -1,0 +1,111 @@
+{
+ "quadrupling_identity_random_blocks": {
+  "cases": 18,
+  "all_hold": true,
+  "orders": "4q, q = 1, 2, 3, exhaustive cube"
+ },
+ "inheritance": [
+  {
+   "q": 4,
+   "A_crystal_value": 8,
+   "D_crystal_value": 8,
+   "q^1.5": 8,
+   "M2_equals_4qI": true,
+   "lifted_value": 64,
+   "lambda_max(M)*|x|^2": 64,
+   "lifted_is_crystal": true
+  },
+  {
+   "q": 4,
+   "A_crystal_value": 8,
+   "D_crystal_value": 8,
+   "q^1.5": 8,
+   "M2_equals_4qI": true,
+   "lifted_value": 64,
+   "lambda_max(M)*|x|^2": 64,
+   "lifted_is_crystal": true
+  },
+  {
+   "q": 4,
+   "A_crystal_value": 8,
+   "D_crystal_value": 8,
+   "q^1.5": 8,
+   "M2_equals_4qI": true,
+   "lifted_value": 64,
+   "lambda_max(M)*|x|^2": 64,
+   "lifted_is_crystal": true
+  },
+  {
+   "q": 16,
+   "A_crystal_value": 64,
+   "D_crystal_value": 64,
+   "q^1.5": 64,
+   "M2_equals_4qI": true,
+   "lifted_value": 512,
+   "lambda_max(M)*|x|^2": 512,
+   "lifted_is_crystal": true
+  },
+  {
+   "q": 16,
+   "A_crystal_value": 64,
+   "D_crystal_value": 64,
+   "q^1.5": 64,
+   "M2_equals_4qI": true,
+   "lifted_value": 512,
+   "lambda_max(M)*|x|^2": 512,
+   "lifted_is_crystal": true
+  },
+  {
+   "q": 16,
+   "A_crystal_value": 64,
+   "D_crystal_value": 64,
+   "q^1.5": 64,
+   "M2_equals_4qI": true,
+   "lifted_value": 512,
+   "lambda_max(M)*|x|^2": 512,
+   "lifted_is_crystal": true
+  }
+ ],
+ "naive_symmetric_recursion_spectrum": {
+  "rows": [
+   {
+    "n": 64,
+    "lambda_max/sqrt(n-1)": 1.8099,
+    "lambda_min/sqrt(n-1)": -1.6524,
+    "fourth_moment": 1.71
+   },
+   {
+    "n": 128,
+    "lambda_max/sqrt(n-1)": 1.8223,
+    "lambda_min/sqrt(n-1)": -1.6862,
+    "fourth_moment": 1.6814
+   },
+   {
+    "n": 256,
+    "lambda_max/sqrt(n-1)": 1.7882,
+    "lambda_min/sqrt(n-1)": -1.6964,
+    "fourth_moment": 1.6808
+   },
+   {
+    "n": 512,
+    "lambda_max/sqrt(n-1)": 1.7655,
+    "lambda_min/sqrt(n-1)": -1.695,
+    "fourth_moment": 1.6704
+   },
+   {
+    "n": 1024,
+    "lambda_max/sqrt(n-1)": 1.7767,
+    "lambda_min/sqrt(n-1)": -1.7025,
+    "fourth_moment": 1.6664
+   },
+   {
+    "n": 2048,
+    "lambda_max/sqrt(n-1)": 1.7396,
+    "lambda_min/sqrt(n-1)": -1.7014,
+    "fourth_moment": 1.6675
+   }
+  ],
+  "reference": "flat (conference) spectrum: lambda_max/sqrt(n-1) = 1, fourth moment 1; semicircle: 2 and 2"
+ },
+ "seconds": 1.6
+}

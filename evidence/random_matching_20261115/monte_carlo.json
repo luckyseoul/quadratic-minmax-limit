@@ -1,0 +1,73 @@
+{
+ "seed": 20261115,
+ "order16": {
+  "samples": 600,
+  "seconds": 137.1,
+  "rows": [
+   {
+    "type": "[(0, 6), (4, 8), (8, 2)]",
+    "monte_carlo_mean": 22549.76,
+    "exact": 22579.2
+   },
+   {
+    "type": "[(2, 12), (6, 3), (10, 1)]",
+    "monte_carlo_mean": 17920.0,
+    "exact": 17920.0
+   },
+   {
+    "type": "[(2, 10), (6, 6)]",
+    "monte_carlo_mean": 14336.0,
+    "exact": 14336.0
+   },
+   {
+    "type": "[(0, 8), (4, 7), (12, 1)]",
+    "monte_carlo_mean": 3840.0,
+    "exact": 3840.0
+   },
+   {
+    "type": "[(0, 3), (4, 12), (8, 1)]",
+    "monte_carlo_mean": 2886.826666666667,
+    "exact": 2867.2
+   },
+   {
+    "type": "[(0, 9), (4, 4), (8, 3)]",
+    "monte_carlo_mean": 2886.826666666667,
+    "exact": 2867.2
+   },
+   {
+    "type": "[(2, 15), (14, 1)]",
+    "monte_carlo_mean": 512.0,
+    "exact": 512.0
+   },
+   {
+    "type": "[(0, 12), (8, 4)]",
+    "monte_carlo_mean": 398.29333333333335,
+    "exact": 403.2
+   },
+   {
+    "type": "[(4, 16)]",
+    "monte_carlo_mean": 174.29333333333332,
+    "exact": 179.2
+   },
+   {
+    "type": "[(0, 15), (16, 1)]",
+    "monte_carlo_mean": 32.0,
+    "exact": 32.0
+   }
+  ]
+ },
+ "order32_half_flat": {
+  "samples": 4000,
+  "mean": 101746.528,
+  "standard_error": 1622.9402776185213,
+  "exact": 102661.82033006992
+ },
+ "order64_crystals": {
+  "samples": 2000,
+  "mean": 14.592,
+  "standard_error": 2.2817475657874575,
+  "fraction_with_none": 0.8985,
+  "max": 2624,
+  "exact": 17.534176008442998
+ }
+}
