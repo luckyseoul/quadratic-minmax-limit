@@ -248,6 +248,19 @@ def neutral_one_step(level: float, order: int) -> float:
     return level * (order ** 1.5) * ((1.0 + 1.0 / order) ** 1.5 - 1.0)
 
 
+def step_ceiling_alpha_modulus(order: int, steps: int) -> float:
+    """Alpha increase allowed by m_{k+1}-m_k <= k-2 over `steps` orders.
+
+    For n>=5 and t>=1, m_{n+t} <= m_n + t(n-2) + t(t-1)/2. Dividing by
+    (n+t)^{3/2} and dropping the nonpositive change in m_n/n^{3/2} gives
+    alpha_{n+t} - alpha_n <= that sum over (n+t)^{3/2}.
+    """
+    if order < 5 or steps < 1:
+        raise ValueError("order>=5 and steps>=1 required")
+    growth = steps * (order - 2) + steps * (steps - 1) / 2.0
+    return growth / (order + steps) ** 1.5
+
+
 def deletion_shortfall_density(order: int, level: float) -> float:
     """Normalized gap between the neutral two-step increment and the floor."""
     if order < 4 or level < 0.0:

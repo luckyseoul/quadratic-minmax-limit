@@ -1,3 +1,17 @@
+## 2026-11-12: the step ceiling is already order 1 on a sqrt(n) window
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+CORE §2 gives \(m_{k+1}-m_k\le k-2\) for \(k\ge5\). Summing and dropping
+the nonpositive change in \(m_n/n^{3/2}\) produces
+\(\alpha_{n+t}-\alpha_n\le\bigl(t(n-2)+t(t-1)/2\bigr)/(n+t)^{3/2}\).
+Shipped `step_ceiling_alpha_modulus`. At \(t=\lfloor\sqrt n\rfloor\) the
+bound is already above the sandwich diameter \(1/2-1/\pi\) and climbs
+toward 1. At \(t=n\) it grows. The one-sided all-future comparison needs
+a modulus that tends to 0 for every \(t\ge1\). The step ceiling does not
+supply that modulus. `tests/test_step_ceiling_alpha_modulus.py`.
+
 ## 2026-11-12: Paley-core lift undercut is at most p-1 for every p; Phi(C198) = 1373; windows for all primes below 1000
 
 The original MO limit is still OPEN. Nothing below was entered in
