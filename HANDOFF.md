@@ -1,3 +1,24 @@
+## 2026-12-02: the rectangular Matrix Spencer shape stays above 1/2
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+Kathuria, arXiv:2609.18914 Theorem 1.1, bounds N symmetric contractions
+of size m by \(10^8\sqrt{N(1+\log(2m/N))}\) when \(m\ge N\). The
+degree-two encoding has \(N=\binom{n}{2}\) diagonal matrices of size
+\(2^{n-1}\). Shipped `rectangular_spencer_normalized_cap` drops the
+factor \(10^8\), which only lowers the cap, and divides by \(n^{3/2}\).
+On orders \(32,64,\ldots,4096\) the cap is strictly increasing, every
+term is above \(1/2\), and every term is below both \(\sqrt{\log 2/2}\)
+and the Chernoff constant \(\sqrt{\log 2}\). The remaining gap under
+\(\sqrt{\log 2/2}\) at the last order is smaller than that order's
+excess over \(1/2\). The shape tends to \(\sqrt{\log 2/2}>1/2\), so
+constant 1 is already weaker than the conference cap. The same numeral
+is the sign-change of the independent-skew first moment; this cap is
+the discrepancy shape, not that moment. It is not the square-root
+dimension radius and not the Akbas--Sra factor \((1+\log)^2\). It does
+not decide \(\lim\alpha_n\). `tests/test_rectangular_spencer_normalized_cap.py`.
+
 ## 2026-11-12: a vanishing n/log n window does not force convergence
 
 The original MO limit is still OPEN. Nothing below was entered in

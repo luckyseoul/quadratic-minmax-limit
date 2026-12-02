@@ -544,6 +544,24 @@ def matrix_spencer_over_sphere(order: int) -> float:
     return matrix_spencer_encoding_radius(order) / spherical_half_bound(order)
 
 
+def rectangular_spencer_normalized_cap(order: int) -> float:
+    """Constant-1 rectangular Matrix Spencer cap on the projective encoding.
+
+    Kathuria, arXiv:2609.18914 Theorem 1.1, bounds a signed sum of N
+    symmetric contractions of size m >= N by
+    sqrt(N * (1 + log(2m/N))), up to a published factor 10^8. The
+    degree-two encoding uses N = binom(n,2) diagonal matrices of size
+    2^{n-1}. Dividing by n^{3/2} is the cap on alpha. The factor 10^8
+    is omitted, which only lowers the cap. The logarithm is natural.
+    The shape tends to sqrt(log 2 / 2), above the conference cap 1/2.
+    """
+    if order < 4:
+        raise ValueError("order>=4 required")
+    edges = order * (order - 1) / 2.0
+    inside = 1.0 + order * math.log(2.0) - math.log(edges)
+    return math.sqrt(edges * inside) / order ** 1.5
+
+
 def bsc_reverse_normalized_slack(order: int, copies: int, beta: float) -> float:
     """Alpha-scale slack in the exact reverse-information identity.
 
