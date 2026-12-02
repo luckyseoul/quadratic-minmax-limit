@@ -1,3 +1,20 @@
+## 2026-11-12: Matrix Spencer on the projective encoding is exponential
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The degree-two Walsh encoding writes \(m_n\) as the minimum operator norm
+of a signed sum of \(\binom{n}{2}\) diagonal matrices of size \(2^{n-1}\).
+Matrix Spencer, applied in that dimension, returns a radius
+\(2^{(n-1)/2}\) once the implied constant is taken to be 1. Shipped
+`matrix_spencer_encoding_radius`. Divided by the conference scale
+\(\tfrac12 n\sqrt{n-1}\), the ratio on orders 10, 14, 18, 22 strictly
+increases and the last exceeds ten times the first. An exponential upper
+bound does not place \(\alpha_n\) inside the sandwich, so this encoding
+does not decide the limit. The hereditary form of the same encoding was
+already recorded and is not reused here.
+`tests/test_matrix_spencer_encoding_radius.py`.
+
 ## 2026-11-12: the fourth-moment cap on alpha vanishes
 
 The original MO limit is still OPEN. Nothing below was entered in

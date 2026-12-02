@@ -527,6 +527,23 @@ def walsh_discrepancy_radius(order: int) -> float:
     return math.sqrt(edges) * (1.0 + log_ratio) ** 2
 
 
+def matrix_spencer_encoding_radius(order: int) -> float:
+    """Square-root dimension bound for the projective encoding of m_n.
+
+    Each test matrix is diagonal of size 2^{n-1}. Matrix Spencer returns
+    O(sqrt(dimension)). The implied constant is taken to be 1, so the
+    radius is 2^{(n-1)/2}.
+    """
+    if order < 2:
+        raise ValueError("order>=2 required")
+    return math.exp(0.5 * (order - 1) * math.log(2.0))
+
+
+def matrix_spencer_over_sphere(order: int) -> float:
+    """Encoding radius divided by the conference scale (1/2) n sqrt(n-1)."""
+    return matrix_spencer_encoding_radius(order) / spherical_half_bound(order)
+
+
 def operator_alignment(order: int, height: float, op_norm: float) -> float:
     """Prop 15.7 ratio rho(A) * ||A||_op / sqrt(n-1).
 
