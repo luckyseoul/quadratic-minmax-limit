@@ -176,6 +176,22 @@ def fourth_moment_deletion_floor(deleted: int) -> float:
     return coefficient * math.sqrt(deleted * (deleted - 1) / 2.0)
 
 
+def fourth_moment_normalized_cap(order: int) -> float:
+    """Largest (E Q^4)^{1/4} / n^{3/2} the trace bound can force.
+
+    sum lambda_i^2 = n(n-1) and |lambda_i| <= n-1, so
+    tr(A^4) <= n(n-1)^3. The cube fourth moment is at most
+    3 e^2 + 3 (tr(A^4) - n(n-1)^2) with e = binom(n,2). The negative
+    terms in the exact formula are dropped, which only raises the cap.
+    """
+    if order < 2:
+        raise ValueError("order>=2 required")
+    edges = order * (order - 1) / 2.0
+    excess = order * (order - 1) ** 2 * (order - 2)
+    moment = 3.0 * edges * edges + 3.0 * excess
+    return moment ** 0.25 / order ** 1.5
+
+
 def half_vertex_deletion_floor(deleted: int) -> int:
     """Host-free deletion floor floor(t/2) on m_n - m_{n-t}."""
     if deleted < 2:

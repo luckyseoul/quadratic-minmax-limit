@@ -1,3 +1,19 @@
+## 2026-11-12: the fourth-moment cap on alpha vanishes
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+For every Seidel matrix, \(\sum\lambda_i^2=n(n-1)\) and \(|\lambda_i|\le n-1\),
+so \(\operatorname{tr}(A^4)\le n(n-1)^3\). The cube fourth moment is an
+affine function of that trace, and the resulting lower bound on \(\Phi\)
+is at most order \(n\). Shipped `fourth_moment_normalized_cap` divides
+the safe upper bound by \(n^{3/2}\). On orders 64, 256, 1024, 4096 the
+cap decreases and the last term is under one fifth of the first, and
+every term sits under the sandwich diameter \(1/2-1/\pi\). Conference
+matrices uniquely minimise the fourth moment, but that uniqueness does
+not force \(\alpha_n\) onto one cluster point.
+`tests/test_fourth_moment_normalized_cap.py`.
+
 ## 2026-11-12: the step ceiling is already order 1 on a sqrt(n) window
 
 The original MO limit is still OPEN. Nothing below was entered in
