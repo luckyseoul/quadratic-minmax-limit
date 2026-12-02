@@ -1,3 +1,20 @@
+## 2026-11-12: the reverse-information slack grows like sqrt(n)
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The exact same-center reverse-information identity adds
+\(\binom{n}{2}(\log\cosh(k\beta)-k\log\cosh\beta)\) to \(k\) times the
+shallow budget. The per-edge factor is positive and tends to
+\((k-1)\log 2\), so it does not tend to 0. Shipped
+`bsc_reverse_normalized_slack` divides the slack by \(n^{3/2}\). At
+\(k=2\) and \(\beta=1\), orders 32, 128, 512, 2048 give a strictly
+increasing sequence, the last term is more than twice the first, and
+every term exceeds the sandwich diameter \(1/2-1/\pi\). The identity
+is already synchronized, so the obstruction is the slack itself, not a
+missing identification. It does not supply a vanishing all-future
+error. `tests/test_bsc_reverse_normalized_slack.py`.
+
 ## 2026-11-12: Matrix Spencer on the projective encoding is exponential
 
 The original MO limit is still OPEN. Nothing below was entered in

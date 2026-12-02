@@ -544,6 +544,22 @@ def matrix_spencer_over_sphere(order: int) -> float:
     return matrix_spencer_encoding_radius(order) / spherical_half_bound(order)
 
 
+def bsc_reverse_normalized_slack(order: int, copies: int, beta: float) -> float:
+    """Alpha-scale slack in the exact reverse-information identity.
+
+    For k>=2 and beta>0 the identity adds
+    binom(n,2) * (log cosh(k beta) - k log cosh(beta))
+    to k times the shallow budget. Dividing by n^{3/2} is the slack on
+    the alpha scale. The per-edge factor tends to (k-1) log 2 and does
+    not tend to 0.
+    """
+    if order < 2 or copies < 2 or beta <= 0.0:
+        raise ValueError("order>=2, copies>=2, beta>0 required")
+    edges = order * (order - 1) / 2.0
+    per_edge = math.log(math.cosh(copies * beta)) - copies * math.log(math.cosh(beta))
+    return edges * per_edge / order ** 1.5
+
+
 def operator_alignment(order: int, height: float, op_norm: float) -> float:
     """Prop 15.7 ratio rho(A) * ||A||_op / sqrt(n-1).
 
