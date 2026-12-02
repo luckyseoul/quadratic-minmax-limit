@@ -34,6 +34,18 @@ def test_full_sandwich_gap_obeys_the_scalar_axioms():
     assert report["alpha_max"] > lam_upper - 0.01
 
 
+def test_long_window_drift_vanishes_while_the_gap_stays():
+    from scalar_axiom_full_gap import long_window_drift
+
+    lam, upper = full_gap_pair()
+    gap = upper - lam
+    orders = (1000, 10_000, 100_000, 1_000_000)
+    drifts = [long_window_drift(n) for n in orders]
+    assert all(right < left for left, right in zip(drifts, drifts[1:]))
+    assert drifts[-1] < gap / 20.0
+    assert all(drift < gap for drift in drifts)
+
+
 def test_every_inner_window_has_positive_margin():
     lam, lam_upper = full_gap_pair()
     for lower, upper in ((lam, lam), (lam, 0.4), (lam, lam_upper), (0.1, 0.5)):

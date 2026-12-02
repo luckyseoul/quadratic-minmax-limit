@@ -82,3 +82,19 @@ def axioms_hold(lambda_: float, lambda_upper: float, n0: int, n1: int) -> dict:
 def full_gap_pair() -> tuple[float, float]:
     """The CORE Gaussian floor and the conference ceiling."""
     return 1.0 / math.pi, 0.5
+
+
+def long_window_drift(order: int) -> float:
+    """Absolute alpha change of the full-gap integer sequence across n/log n steps.
+
+    The continuous profile g(log n) moves by O(1/log n) on that window.
+    Rounding changes alpha by O(n^{-3/2}). The ends stay a fixed distance apart.
+    """
+    if order < 16:
+        raise ValueError("order>=16 required")
+    lam, upper = full_gap_pair()
+    span = max(1, int(order / math.log(order)))
+    heights = values(lam, upper, order, order + span + 1)
+    start = float(heights[0]) / float(order) ** 1.5
+    end = float(heights[-1]) / float(order + span) ** 1.5
+    return abs(end - start)

@@ -1,3 +1,17 @@
+## 2026-11-12: a vanishing n/log n window does not force convergence
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`.
+
+The scalar sequence in `scripts/scalar_axiom_full_gap.py` obeys
+monotonicity and the step ceiling and has ends \(1/\pi\) and \(1/2\).
+Its alpha change across a window of length \(\lfloor n/\log n\rfloor\)
+tends to 0: shipped `long_window_drift` on orders \(10^3,10^4,10^5,10^6\)
+is strictly decreasing, and the last drift is under one twentieth of the
+fixed gap \(1/2-1/\pi\). A modulus that vanishes on windows that long
+is still compatible with the whole sandwich oscillating. It is not an
+existence proof. `tests/test_scalar_axiom_full_gap.py`.
+
 ## 2026-11-12: the reverse-information slack grows like sqrt(n)
 
 The original MO limit is still OPEN. Nothing below was entered in
