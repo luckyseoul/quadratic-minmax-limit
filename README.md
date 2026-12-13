@@ -18,17 +18,19 @@ stronger than the preceding rung. The construction and proof are in
 reported two-step numerical locator is about `0.3258669876`; no new decimal
 is assigned to `B_infty`.
 
-**December 13 draft, pending independent review.** The
-[adaptive Gaussian argument](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
-gives $\liminf_n\alpha_n>0.407162113429$. It also bounds the product
-of the two one-sided maxima and compares $m_N$ with $m_{N-t}$.
-The comparison bounds growth from below. Convergence remains open.
-
-**December 12 draft, pending independent review.** A
-[strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md) gives
-$\limsup_n\alpha_n\le 1/2-c$ for some $c>0$. This would disprove
-asymptotic Paley optimality E(1) even on $n=p^2+1$ and rule out a
-limit of $1/2$. The argument gives no numerical value of $c$.
+**December 13 drafts, pending independent review.** The
+[adaptive Gaussian lower bound](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
+and [signed shuffle upper bound](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
+together give
+$$
+ 0.407162113429<\liminf_n\alpha_n\le\limsup_n\alpha_n\le0.499999.
+$$
+The first also bounds the product of the two one-sided maxima and
+compares $m_N$ with $m_{N-t}$ from below. The second gives an explicit
+gap for the [December 12 construction](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+and a bilinear Gale–Berlekamp upper coefficient of $0.995$.
+The proposed gap refutes asymptotic Paley optimality E(1) already at
+$n=p^2+1$. Neither proof establishes convergence.
 
 A separate September-24 cross-order theorem now applies the new
 Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.

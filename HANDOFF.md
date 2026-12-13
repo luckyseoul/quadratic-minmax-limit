@@ -1,3 +1,36 @@
+## 2026-12-13 — Numerical upper bounds from signed shuffles
+
+The original MO limit is OPEN. Parent main commit
+`473f71d3b4d5023158debac120c174bad6eedcff`.
+[Proof for independent review](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md).
+
+* The draft gives $\limsup\alpha_n\le0.499999$. With the separate
+  lower draft the proposed interval is $(0.407162113429,0.499999]$.
+  For the square Gale–Berlekamp bilinear minimum it gives
+  $\limsup F(n)/n^{3/2}\le0.995$. The construction depth and starting
+  order are still nonexplicit. Neither draft has independent review.
+* The [December 12 proof](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+  already proves qualitative strictness subject to review. Reuse its
+  binary tree, orbit counts, corner selection and three-group signing.
+  The [November 11 calculation](evidence/NOTE_2026-11-11_RANDOM_ORTHOGONAL_MODEL_LAW.md)
+  applies to a Haar model. The new proof uses actual signs. It bounds
+  translated target probabilities at a level with small smoothed
+  entropy error, then exploits residue constraints on eight descendants.
+  The slope of (2) cancels the support dependence of the symmetric bound.
+* **Duplicate check.** Checked the single worktree, all five preserved
+  heads, two tags, three reset commits, proposition audit and source/text
+  in the five indexed archives. No matching quantitative estimate was
+  found. No signing census or family scan was run.
+* Six arithmetic checks passed in a fresh stage on one CPU worker,
+  with input hashes verified before and after. To reproduce, run
+  `python3 -m unittest discover -s tests -p 'test_gaussian_shuffle_bound.py' -v`.
+  These check only the scalar inequalities and local identities.
+* **Review next.** Inspect the conditioning on the tail vector in (9),
+  weak convergence without second moment convergence in Section 3.3,
+  and the joint law used in (11)–(12). No comparison with arbitrary
+  smaller minimizers follows. The all-future upper comparison and
+  the original convergence question remain open. Registry unchanged.
+
 ## 2026-12-13 — Adaptive Gaussian rounding and deletion bounds
 
 The original MO limit is OPEN. Parent main commit

@@ -2,10 +2,17 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Proposed numerical upper bound.** The [signed shuffle proof](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
+gives $\limsup_n\alpha_n\le 0.499999$. Its second estimate is
+$\limsup_n F(n)/n^{3/2}\le0.995$ for the unrestricted square bilinear
+signing problem. Both use the December 12 construction. Neither
+fixes a starting order. The [arithmetic checks](tests/test_gaussian_shuffle_bound.py)
+cover the scalar inequalities. Independent review is pending.
+
 **Proposed lower bound.** The [adaptive Gaussian proof](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
-gives $\liminf_n\alpha_n\ge g>0.407162113429$. The two December
-drafts together would place every subsequential limit strictly between
-$0.407162113429$ and $1/2$. Both await independent review.
+gives $\liminf_n\alpha_n\ge g>0.407162113429$. The two December 13
+drafts together would put all subsequential limits in
+$(0.407162113429,0.499999]$. Both await independent review.
 
 The same argument gives $m_N-m_{N-t}\ge(g-o(1))t^{3/2}$ for
 $t\to\infty$ with $t=o(N)$. Section 6 covers all deletion fractions.
