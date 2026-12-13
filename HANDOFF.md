@@ -1,3 +1,42 @@
+## 2026-12-12 — Paley E(2) for every prime power and a Fourier bound for arbitrary signings
+
+The original MO limit is OPEN. Parent main commit `a0db946`. Both
+proofs below await independent review. The global registry is unchanged.
+
+* [Paley saturation](evidence/NOTE_2026-12-12_PALEY_SATURATION.md)
+  proves $1-\rho(C_{q+1})=O((\log q)^{-1/16})$ uniformly for prime
+  powers $q\equiv1\bmod 4$. This gives E(2) in Theorem E, with a
+  large threshold. Retire the November 11–12 off-resonance target.
+  Section 3 proves the October signed tight covariance identities at
+  every Paley order, even on each pair of opposite energy levels.
+* [Abelian Fourier bound](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md)
+  gives a necessary condition for a fixed improvement below $1/2$
+  in every abelian labeling of an arbitrary signing. In particular,
+  after $o(m)$ vertex additions/deletions and $o(m^2)$ edge changes
+  to an abelian conference core of order $m$, the normalized Boolean
+  maximum still has liminf at least $1/2$.
+
+**Duplicate check.** The consultation branch already has a qualitative
+prime-only argument at [7063772](https://github.com/luckyseoul/quadratic-minmax-limit/commit/706377205b83e71f070016634b044211ea6aa4d6).
+That note leaves an effective rate and small characteristic open.
+The additive construction here avoids its equidistribution step.
+The second proof uses finite Hales–Jewett and a bounded trigonometric
+recursion. Checked main, the other branch heads, both tags, the three
+September reset commits, the proposition audit and source/text in all
+five September campaign/checkpoint archives. The checkout had one
+worktree. No family search or old campaign was rerun.
+
+**Verification.** Seven scoped tests passed with one CPU worker in a
+fresh staging directory, with input checksums verified before and after.
+To reproduce, run `python3 -m unittest discover -s tests -p 'test_abelian_fourier_bound.py' -v`.
+They check local identities including phase aliasing over $\mathbf F_{125}$
+and all energy levels at orders 10 and 14. The proofs are analytic.
+
+**Remaining target.** No estimate places arbitrary minimizers near
+these cores. E(1) remains open. A proof of convergence can still use an
+all-future upper comparison of the actual minima without proving E(1).
+Do not count saturation of a reference family as a new global lower bound.
+
 ## 2026-12-02: the rectangular Matrix Spencer shape stays above 1/2
 
 The original MO limit is still OPEN. Nothing below was entered in

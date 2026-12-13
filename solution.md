@@ -6028,7 +6028,7 @@ In all three orders \(\rho_{\min}(n)>2/\pi\approx0.6366\). At \(n=6\), \(\rho_{\
 - Prop 15.16 kills the global super-linear-\(\min\delta\) repair of Prop 15.14.
 - Prop 15.19 kills the *conditional* shell path for large \(n\) (shell \(=\) all of \(\mathcal S_n\) once \(n\gtrsim38\)).
 - **Remaining gap for Theorem E(1):** prove \(\rho(A)\|A\|_{\mathrm{op}}\ge\bigl(\rho(C)-o(1)\bigr)\sqrt{n-1}\) for all \(A\in\mathcal S_n\) along Paley orders (product form of Prop 15.9), by a method that does **not** pass through \(\mathbb E[Q^4]\). Natural programme: (i) universal lower bound \(\rho(A)\ge2/\pi-o(1)\) via Nesterov rounding; (ii) rigidity of near-minimal-op Seidel matrices toward a conference class; (iii) prove that the resulting class has \(\rho=1-o(1)\), or compare its cube maximum directly with Paley; and (iv) continuity of cube-max under Frobenius perturbation. Spectral defect alone cannot identify the Paley switching class among inequivalent conference matrices.
-- **Remaining gap for Theorem E(2):** prove convergence of the cube-imbalance of \(P_+\) (Prop 15.18). Exact \(\rho(C_n)\) is strictly increasing on \(\{6,14,18,30,38\}\); a monotonicity or Cauchy argument would close E(2).
+- **Theorem E(2), updated 2026-12-12.** The [additive proof](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives $\rho(C_{q+1})\to1$ for every admissible prime power, with independent review pending. The [abelian argument](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md) gives a second qualitative proof. E(1) remains open.
 
 **Invariant needed for \(L=\rho_*/2\):** asymptotic optimality (Prop 15.9) plus \(\rho(C_k)\to\rho_*\) (Theorem E).
 
@@ -6119,7 +6119,8 @@ hence \(m_n/n^{3/2}\to\tfrac23\ell\). \(\square\)
 
 **Status of the two hypotheses of Theorem E.**
 - (1) Optimality: proved at \(n=6\); **fails exact optimality at \(n=10\)** (\(m_{10}=13<\Phi=15\)); Prop 15.21 gives *strict local* edge-opt for Paley \(n\in\{6,14,18\}\); multi-core SA on product \(r\) never undercuts \(\rho(C)\) at \(n=6,14\); Prop 15.20 controls Hamming balls of radius \(o(n)\). Gap at \(n=10\) is \(2=o(n^{3/2})\), so asymptotic E(1) remains plausible. Global \(L^4\) path dead (Props 15.16, 15.19). Delocalization/rigidity programme after Prop 15.21 — **not completed**.
-- (2) \(\rho(C_k)\to\rho_*\): dual-Gauss / Nesterov \(\liminf\rho\ge2/\pi\); **exact** \(\rho(C_n)\) strictly increasing
+- (2) The [2026-12-12 bound](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives $1-\rho(C_{q+1})=O((\log q)^{-1/16})$ uniformly over admissible prime powers. The threshold is large.
+  The earlier dual-Gauss / Nesterov estimate gave \(\liminf\rho\ge2/\pi\). The exact ratios \(\rho(C_n)\) increased through
   \(\{0.745,0.832,0.889,0.928,0.943,0.959\}\) on \(n\in\{6,14,18,30,38,42\}\).
   Multi-core local search (SCRATCH `attack_E2_rho`): \(\rho_{\mathrm{LB}}(110)\ge0.9665\).
   Constructive **interval signings** on Paley (SCRATCH `interval_rho_large` + `interval_mega`,
@@ -6134,8 +6135,7 @@ hence \(m_n/n^{3/2}\to\tfrac23\ell\). \(\square\)
   \[
   \limsup_k\rho(C_{n_k})\;\ge\;0.9882.
   \]
-  Full E(2) (\(\rho\to\rho_*\) for *all* large Paley orders, especially \(\rho_*=1\)) is **not proved**:
-  an analytic bound \(\rho\ge1-O(n^{-1/2})\) uniform in \(q\) is missing. However, interval quality
+  The interval estimates alone gave a limsup. Interval quality
   is a poor proxy for true \(\rho\): at \(q=1013\) (\(n=1014\)) one has \(\rho_{\mathrm{int}}\approx0.74\)
   but multi-core local search gives \(\rho_{\mathrm{LB}}\ge0.9259\) (SCRATCH `bad_q1013.json`).
   Thus apparent “dips” in \(\rho_{\mathrm{int}}\) do not certify dips in true \(\rho\).
@@ -6164,7 +6164,7 @@ This is the natural rigidity route to Theorem E(1): a matching lower bound \(\rh
    multiplier-three estimate is independently required. Proposition 6.7
    reduces direct tripling to its tetrahedral diamond, while Proposition 6.8
    reduces the alternative `1:2` composition to (6.42)--(6.43).
-2. Asymptotic conference optimality + \(\rho(C_k)\to\rho_*\) (Theorem E) — reduced by Theorem G to product-minimisation of \(\rho\cdot\|A\|_{\mathrm{op}}\).
+2. Asymptotic Paley optimality E(1) would combine with the E(2) result above to give $L=1/2$ by Theorem E.
 3. Extension regularity \(\delta_n/\sqrt n\to\ell\) (Theorem F), or the stronger \(\gamma(A^*)=(\tfrac32\alpha_n+o(1))\sqrt n\).
 4. Maximizer delocalisation + discrepancy feeding (3).
 5. Multipartite rigidity \(\alpha_{kn}\le\alpha_n+o(1)\) blocking \(\lambda\to\Lambda\).
@@ -6317,7 +6317,7 @@ boundaries recorded separately rather than presented as local reruns.
 | AC | Status |
 |----|--------|
 | 1. Exact limit quantity | Yes (Statement) |
-| 2. Existence (\(\liminf=\limsup\)) | **Open** — sandwich now \(1/\pi\le\liminf\le\limsup\le1/2\) (Prop 5.2); direct closure can use the two Dini-summable rays of Prop 6.3; the stronger Paley route still needs global E(1)+E(2); certified non-existence is the third alternative |
+| 2. Existence (\(\liminf=\limsup\)) | **Open**. See [CORE](CORE.md) for current bounds. The Dini-summable rays of Prop 6.3 would suffice. The Paley route still needs E(1). Non-existence also remains open. |
 | 3. Equivalence | §1 complete |
 | 4. Numerics | §18 + shipped tests + exact \(m_{\le15}\) with explicit local/external trust boundaries, dual-Gauss checks, and Paley/product SA under SCRATCH |
 | 5. Honest obstruction analysis | §9–§17 |

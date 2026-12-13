@@ -1,6 +1,18 @@
 # Current mathematical status
 
-Updated 2026-09-28. The original MO limit is OPEN.
+Updated 2026-12-12. The original MO limit is OPEN.
+
+The [Paley proof](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives
+Theorem E(2) for all admissible prime powers, with $\rho_*=1$, and
+computes the covariance at every energy level. The [Fourier bound](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md)
+extends qualitative saturation to all symmetric conference matrices
+with a translation-invariant core over a finite abelian group. A fixed
+improvement below $1/2$ requires changing a positive fraction of the
+edges even if a vanishing fraction of vertices is replaced.
+Independent review is pending. Asymptotic optimality E(1), the global
+bounds and the convergence question are unchanged.
+
+## Earlier results through 2026-09-28
 
 The
 [deficit-aware transform certificate](evidence/NOTE_2026-09-26_DEFICIT_TRANSFORM_CERTIFICATE.md)
