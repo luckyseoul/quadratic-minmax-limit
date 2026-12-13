@@ -2,6 +2,16 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Stable-state packing, pending review.** The
+[partial coloring argument](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
+works at the exact neutral threshold. Every nondecreasing step forces
+a family of stable states separated even after an arbitrary projection
+of the specified rank loss. Section 5 gives unconditional occurrences
+below that threshold, robust to edits of old edges. The upper estimate
+at the square-root scale remains conditional on the geometry of the
+stable states. The [checks](tests/test_stable_packing_and_rounding.py)
+cover deterministic parts of the proof.
+
 **Upward comparison, pending review.** The
 [conditional entropy argument](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
 gives $m_{n+1}-m_n\le(549/550)n$ eventually. For $t\to\infty$,

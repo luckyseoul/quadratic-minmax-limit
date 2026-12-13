@@ -1,3 +1,37 @@
+## 2026-12-13 — A square-root extension test at the neutral threshold
+
+The original MO limit is OPEN. Parent main commit
+`baba54536d265496047d6456661e28e3741370e2`.
+[Proof for independent review](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md).
+
+* Every nondecreasing normalized step forces (1)–(2) for **every**
+  order-$n$ minimizer. At some distance and deficit scale, many
+  stable states remain separated even after projecting away an
+  arbitrary subspace of the stated dimension. The scales must work
+  before choosing the subspace. The witnesses may change.
+* Equation (8) gives a sufficient test with actual sign recovery by
+  partial coloring. Section 2 gives $o(\sqrt n)$ cost under explicit
+  hypotheses on clustering and count growth. No proof that actual
+  optimizers meet these hypotheses is available. The unconditional
+  one-step upper bound remains linear.
+* Section 5 shows that the obstruction is forced even after arbitrary
+  small sets of edge edits on many orders, at costs approaching the
+  neutral coefficient from below. Its mere presence does not imply
+  oscillation. Review (7) when the subspaces change and the bound
+  on how many rounding phases can charge one scale.
+* Reused the September stable-state formula. The reciprocal-square
+  bound counts individual states, and the nullspace argument uses a
+  single subspace. Prior partial coloring discussions concerned the
+  two-half construction and maximizers without positive deficits.
+  Checked the worktree, five heads, two tags, three reset commits,
+  proposition audit and all five indexed archives for this implication.
+* Four finite checks passed in stage `9b4ce271b9a1`. The projection
+  fixture there only exercised equality, so its strict-case assertion
+  failed. Retained the equality case and added a nontrivial line.
+  The revised projection test passed alone in stage `1593e8ab1d1d`.
+  Both used one worker. These checks cover deterministic details only.
+  Reproduce with `python3 -m unittest discover -s tests -p 'test_stable_packing_and_rounding.py' -v`.
+
 ## 2026-12-13 — An upward comparison from conditional spin correlations
 
 The original MO limit is OPEN. Parent main commit

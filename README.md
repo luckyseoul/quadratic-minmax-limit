@@ -42,6 +42,9 @@ In the other direction, a [conditional entropy bound](evidence/NOTE_2026-12-13_E
 gives a proposed extension cost of at most $(549/550)n$ for one new
 vertex at large orders, with a separate saving for growing blocks.
 The bound remains above the $\sqrt n$ scale for a single vertex.
+The [stable-state packing test](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
+gives a conditional comparison at the exact neutral increment and a
+necessary separation property for every nondecreasing step.
 
 A separate September-24 cross-order theorem now applies the new
 Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.
