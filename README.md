@@ -18,6 +18,12 @@ stronger than the preceding rung. The construction and proof are in
 reported two-step numerical locator is about `0.3258669876`; no new decimal
 is assigned to `B_infty`.
 
+**December 12 draft, pending independent review.** A
+[strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md) gives
+$\limsup_n\alpha_n\le 1/2-c$ for some $c>0$. This would disprove
+asymptotic Paley optimality E(1) even on $n=p^2+1$ and rule out a
+limit of $1/2$. The argument gives no numerical value of $c$.
+
 A separate September-24 cross-order theorem now applies the new
 Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.
 It gives a deterministic reciprocal-square stable-deficit criterion for

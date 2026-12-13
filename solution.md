@@ -9,6 +9,12 @@ optional routes, not known necessary conditions for convergence.
 Historical references below to a live or required gate are local to the
 route and date in question. See `ARTIFACTS.md` for full archived ledgers.
 
+**E(1) update, 2026-12-12.** The [strict upper bound draft](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+gives $\limsup_n\alpha_n\le 1/2-c$ for an absolute $c>0$, pending
+independent review. It contradicts both Theorem E(1) and the stronger
+historical gap-two assertion. Earlier open-target descriptions below
+are preserved for provenance. Convergence remains open.
+
 ## Statement
 
 **Global bridge scope correction (2026-09-04).** The proved 15.750
@@ -68,7 +74,7 @@ The classical Bohnenblust–Hille floor \(2^{-5/2}\) is retained as Prop.~5.1.)
 
 **Direct convergence reduction — not yet a solution.**  The original problem
 asks whether \(\alpha_n\) converges; it does not require identifying the
-limit.  E(1) and both direct amplification rays are not complete.
+limit.  Both direct amplification rays remain incomplete.
 Proposition 6.3 proves that convergence follows from just two
 Dini-summable amplification estimates, at multipliers \(2\) and \(3\), for
 \(H(n)=m_n^{2/3}\); polynomial saving is unnecessary.  Propositions
@@ -126,14 +132,14 @@ entropy replacement has zero-temperature slope only \(1/\pi\), so it
 repackages the known lower floor rather than closing the problem.
 Neither required amplification ray is complete.
 
-**Stronger value-specific target — not a theorem.** Sandwich + Paley
+**Historical value-specific target, contradicted by the December draft.** Sandwich + Paley
 denseness (\(\rho=1\) on \(n=p^2+1\)) + E(1) on that family would give
 \begin{equation}
 \label{eq:limit}
 L=\lim_{n\to\infty}\alpha_n=\tfrac12.
 \end{equation}
-E(1) is **not proved** for all primes \(p\ge5\); E(1) and \(L=1/2\) are not complete. Two global mathematical
-obligations remain on this stronger Paley route (`GOAL.md`;
+The historical attempt at proving E(1) for all primes \(p\ge5\)
+left two mathematical obligations on this stronger Paley route (`GOAL.md`;
 `evidence/share/denseness_path_package.md` § Caveats): residual (ii) for
 even \(k\ge4p\), and the all-size minimal-four-gap implication bridge.
 Proposition 15.720 closes the required bi-tight levels 2
@@ -211,7 +217,7 @@ and 15.276. Aut-Schur is **false**. Gsum unused.
 matrix of order \(n=p^2+1\) (over \(\mathbb F_{p^2}\)) admits a halfspace boolean eigenvector
 \(Cx=px\), hence \(\rho(C)=1\) and \(\Phi(C)=\tfrac12 n\sqrt{n-1}\). Along \(n_k=p_k^2+1\) one has
 \(n_{k+1}/n_k\to1\) and \(\limsup_k\rho(C_{n_k})=1\). Proof: `evidence/PROOF_rho_eq_1.md`.
-**If** \(m_n\ge\Phi(C)-2\) (E(1)) this would force \(L=\tfrac12\). E(1) is open.
+**If** \(m_n\ge\Phi(C)-2\) (E(1)) this would force \(L=\tfrac12\). The December draft contradicts this premise.
 
 **What is complete.** Dual-Gaussian lower bound; denseness; the two-ray
 conditional convergence theorem; the exact directed-half-cut reformulation
@@ -6027,8 +6033,8 @@ In all three orders \(\rho_{\min}(n)>2/\pi\approx0.6366\). At \(n=6\), \(\rho_{\
 - Grothendieck / Kashin–Szarek / AMMN block naïve spherical transfer for general (non-Seidel) forms.
 - Prop 15.16 kills the global super-linear-\(\min\delta\) repair of Prop 15.14.
 - Prop 15.19 kills the *conditional* shell path for large \(n\) (shell \(=\) all of \(\mathcal S_n\) once \(n\gtrsim38\)).
-- **Remaining gap for Theorem E(1):** prove \(\rho(A)\|A\|_{\mathrm{op}}\ge\bigl(\rho(C)-o(1)\bigr)\sqrt{n-1}\) for all \(A\in\mathcal S_n\) along Paley orders (product form of Prop 15.9), by a method that does **not** pass through \(\mathbb E[Q^4]\). Natural programme: (i) universal lower bound \(\rho(A)\ge2/\pi-o(1)\) via Nesterov rounding; (ii) rigidity of near-minimal-op Seidel matrices toward a conference class; (iii) prove that the resulting class has \(\rho=1-o(1)\), or compare its cube maximum directly with Paley; and (iv) continuity of cube-max under Frobenius perturbation. Spectral defect alone cannot identify the Paley switching class among inequivalent conference matrices.
-- **Theorem E(2), updated 2026-12-12.** The [additive proof](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives $\rho(C_{q+1})\to1$ for every admissible prime power, with independent review pending. The [abelian argument](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md) gives a second qualitative proof. E(1) remains open.
+- **Historical target for Theorem E(1).** The proposed inequality was \(\rho(A)\|A\|_{\mathrm{op}}\ge\bigl(\rho(C)-o(1)\bigr)\sqrt{n-1}\) for all \(A\in\mathcal S_n\) along Paley orders (product form of Prop 15.9). The proposed approach bypassed \(\mathbb E[Q^4]\) and had four steps. (i) universal lower bound \(\rho(A)\ge2/\pi-o(1)\) via Nesterov rounding; (ii) rigidity of near-minimal-op Seidel matrices toward a conference class; (iii) prove that the resulting class has \(\rho=1-o(1)\), or compare its cube maximum directly with Paley; and (iv) continuity of cube-max under Frobenius perturbation. Spectral defect alone cannot identify the Paley switching class among inequivalent conference matrices.
+- **Theorem E(2), updated 2026-12-12.** The [additive proof](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives $\rho(C_{q+1})\to1$ for every admissible prime power, with independent review pending. The [abelian argument](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md) gives a second qualitative proof. See the E(1) update below.
 
 **Invariant needed for \(L=\rho_*/2\):** asymptotic optimality (Prop 15.9) plus \(\rho(C_k)\to\rho_*\) (Theorem E).
 
@@ -6090,7 +6096,7 @@ Propositions 15.4–15.23:
 \]
 along Paley (strict improvement of Theorem A if \(\limsup\rho<1\)).
 
-Conference matrices are the unique Seidel matrices simultaneously extremal for operator norm, \(\mathrm{tr}(A^4)\), \(\mathbb E[Q^4]\), and the universal cube-\(L^2\) mass, and they are exactly optimal for \(m_n\) at \(n=6\) and *locally* optimal under edge flips for Paley \(n\le18\). The open core of asymptotic optimality (Theorem E(1)) is an \(L^\infty\) comparison that **cannot** pass through fourth moments for large \(n\) (Props 15.16, 15.19) and requires the delocalization/rigidity programme after Prop 15.21. Prop 15.22 remains available as a spectral route to liminf; the dual-Gaussian Prop 5.2 already supplies the constant \(1/\pi\) uniformly, so a separate universal \(\rho_{\min}\ge2/\pi\) theorem is no longer needed for the sandwich floor.
+Conference matrices are the unique Seidel matrices simultaneously extremal for operator norm, \(\mathrm{tr}(A^4)\), \(\mathbb E[Q^4]\), and the universal cube-\(L^2\) mass, and they are exactly optimal for \(m_n\) at \(n=6\) and *locally* optimal under edge flips for Paley \(n\le18\). The proposed \(L^\infty\) comparison in Theorem E(1) cannot follow from fourth moments for large \(n\) (Props 15.16, 15.19). The December draft contradicts that comparison directly. Prop 15.22 remains available as a spectral route to liminf; the dual-Gaussian Prop 5.2 already supplies the constant \(1/\pi\) uniformly, so a separate universal \(\rho_{\min}\ge2/\pi\) theorem is no longer needed for the sandwich floor.
 
 ### Existence of \(\lim\alpha_n\)
 
@@ -6118,7 +6124,12 @@ Then \(\lim_{n\to\infty}\alpha_n=\rho_*/2\). In particular \(\rho_*=1\Rightarrow
 hence \(m_n/n^{3/2}\to\tfrac23\ell\). \(\square\)
 
 **Status of the two hypotheses of Theorem E.**
-- (1) Optimality: proved at \(n=6\); **fails exact optimality at \(n=10\)** (\(m_{10}=13<\Phi=15\)); Prop 15.21 gives *strict local* edge-opt for Paley \(n\in\{6,14,18\}\); multi-core SA on product \(r\) never undercuts \(\rho(C)\) at \(n=6,14\); Prop 15.20 controls Hamming balls of radius \(o(n)\). Gap at \(n=10\) is \(2=o(n^{3/2})\), so asymptotic E(1) remains plausible. Global \(L^4\) path dead (Props 15.16, 15.19). Delocalization/rigidity programme after Prop 15.21 — **not completed**.
+
+- (1) The [December 12 disproof draft](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+  gives $\liminf_{p\to\infty}(\Phi(C_n)-m_n)/n^{3/2}\ge c>0$ for
+  $n=p^2+1$ with $p$ prime. This contradicts hypothesis (1) directly.
+  Independent review is pending.
+  Paley is exactly optimal at \(n=6\) and **fails exact optimality at \(n=10\)** (\(m_{10}=13<\Phi=15\)); Prop 15.21 gives *strict local* edge-opt for Paley \(n\in\{6,14,18\}\); multi-core SA on product \(r\) never undercuts \(\rho(C)\) at \(n=6,14\); Prop 15.20 controls Hamming balls of radius \(o(n)\). The gap of two at \(n=10\) alone has no asymptotic implication. Global \(L^4\) path dead (Props 15.16, 15.19). Delocalization/rigidity programme after Prop 15.21 — **not completed**.
 - (2) The [2026-12-12 bound](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives $1-\rho(C_{q+1})=O((\log q)^{-1/16})$ uniformly over admissible prime powers. The threshold is large.
   The earlier dual-Gauss / Nesterov estimate gave \(\liminf\rho\ge2/\pi\). The exact ratios \(\rho(C_n)\) increased through
   \(\{0.745,0.832,0.889,0.928,0.943,0.959\}\) on \(n\in\{6,14,18,30,38,42\}\).
@@ -6172,7 +6183,7 @@ This is the natural rigidity route to Theorem E(1): a matching lower bound \(\rh
 
 None of (1)–(6) is fully available.  Item 1 is the shortest direct route to
 the original existence question; item 2 is the stronger value-specific
-Paley route.
+Paley route, contradicted by the December draft.
 
 ---
 
@@ -6317,7 +6328,7 @@ boundaries recorded separately rather than presented as local reruns.
 | AC | Status |
 |----|--------|
 | 1. Exact limit quantity | Yes (Statement) |
-| 2. Existence (\(\liminf=\limsup\)) | **Open**. See [CORE](CORE.md) for current bounds. The Dini-summable rays of Prop 6.3 would suffice. The Paley route still needs E(1). Non-existence also remains open. |
+| 2. Existence (\(\liminf=\limsup\)) | **Open**. See [CORE](CORE.md) for current bounds. The Dini-summable rays of Prop 6.3 would suffice. The December draft contradicts E(1). Non-existence also remains open. |
 | 3. Equivalence | §1 complete |
 | 4. Numerics | §18 + shipped tests + exact \(m_{\le15}\) with explicit local/external trust boundaries, dual-Gauss checks, and Paley/product SA under SCRATCH |
 | 5. Honest obstruction analysis | §9–§17 |

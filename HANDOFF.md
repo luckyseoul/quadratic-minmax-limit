@@ -1,3 +1,32 @@
+## 2026-12-12 — Proposed disproof of E(1) by a strict upper bound
+
+The original MO limit is OPEN. Parent main commit `7151abc`.
+[Proof for review](evidence/NOTE_2026-12-12_STRICT_UPPER.md).
+Independent review pending. This supersedes the E(1) target below.
+
+* The draft gives $\limsup\alpha_n\le 1/2-c$ for some absolute $c>0$.
+  The [square-order eigenvector](evidence/PROOF_rho_eq_1.md) then
+  refutes both E(1) in Theorem E and the historical gap-two bound.
+  No shell hypothesis or E(2) is needed. No numerical $c$ is claimed.
+* **Duplicate check.** The [November 15 consultation](https://github.com/luckyseoul/quadratic-minmax-limit/blob/25cc75f7288a410c40b35106ec6426061a0b661b/evidence/NOTE_2026-11-15_RANDOM_MATCHING_CRYSTALS.md)
+  counts finite exact matches and exhibits a diagonal obstruction.
+  Here two entropy bounds on full-node signed shuffles exclude near
+  matches for ternary vectors. A third group removes the diagonal
+  obstruction at cost $O(t^{3/2})$ against a gain of order $t$.
+  Only one corner must be small, unlike the simultaneous cuts in
+  [the September audit](evidence/NOTE_2026-09-02_COMPLEXIFICATION_OPPOSITE_DIAGONAL_AUDIT.md).
+  Checked the worktree, main, other preserved heads, tags, September
+  reset commits, proposition audit and the five indexed campaign
+  archives. No family search or amplification campaign was repeated.
+* **Checks.** Six tests passed in a fresh checksummed stage on one
+  CPU worker. Run `python3 -m unittest discover -s tests -p 'test_strict_upper.py' -v`.
+  They include the full 12-vertex cube for (11) and the row selection
+  inequality. These are local checks only.
+* **Review next.** Check the order of limits in (4)–(6), the
+  per-subtree moment cap and the passage from (9) to (14). The strict
+  bound still leaves the all-future comparison of actual minima open.
+  The registry and the historical positive-route flags are unchanged.
+
 ## 2026-12-12 — Paley E(2) for every prime power and a Fourier bound for arbitrary signings
 
 The original MO limit is OPEN. Parent main commit `a0db946`. Both

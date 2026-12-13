@@ -2,6 +2,14 @@
 
 Updated 2026-12-12. The original MO limit is OPEN.
 
+**E(1) has a proposed disproof.** The [strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+gives $\limsup_n\alpha_n\le 1/2-c$ for an unspecified absolute $c>0$.
+At $n=p^2+1$, the [exact Paley value](evidence/PROOF_rho_eq_1.md)
+is $np/2$. Thus the normalized gap has liminf at least $c$ on these
+orders alone. Both asymptotic optimality and the stronger gap-two
+inequality would fail. Independent review is pending. Keep the reviewed
+bounds and the global completion registry unchanged during review.
+
 The [Paley proof](evidence/NOTE_2026-12-12_PALEY_SATURATION.md) gives
 Theorem E(2) for all admissible prime powers, with $\rho_*=1$, and
 computes the covariance at every energy level. The [Fourier bound](evidence/NOTE_2026-12-12_ABELIAN_FOURIER_BOUND.md)
@@ -9,8 +17,10 @@ extends qualitative saturation to all symmetric conference matrices
 with a translation-invariant core over a finite abelian group. A fixed
 improvement below $1/2$ requires changing a positive fraction of the
 edges even if a vanishing fraction of vertices is replaced.
-Independent review is pending. Asymptotic optimality E(1), the global
-bounds and the convergence question are unchanged.
+These two arguments also await independent review. Together with the
+new bound they would put every large-order minimizer a positive fraction
+of edges away from such cores and extend the Paley gap to all admissible
+prime powers.
 
 ## Earlier results through 2026-09-28
 
