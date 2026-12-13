@@ -2,6 +2,15 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Upward comparison, pending review.** The
+[conditional entropy argument](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
+gives $m_{n+1}-m_n\le(549/550)n$ eventually. For $t\to\infty$,
+$t=o(n)$, it gives $m_{n+t}-m_n\le(\sqrt{2/\pi}-1/30000)n\sqrt t$.
+The proof bounds the fraction of spins within $o(n^{3/2})$ of the
+maximum by $\exp(-n/135+o(n))$. The [finite checks](tests/test_entropy_and_extension.py)
+cover conditional identities, flips and arithmetic. The bound still
+exceeds the scale needed for a summable extension argument.
+
 **Deletion and near-maximizers, pending review.** The
 [deletion proof](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md)
 gives a strict normalized decrease at a smaller order unless the

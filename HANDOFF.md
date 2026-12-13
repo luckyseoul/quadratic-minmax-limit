@@ -1,3 +1,35 @@
+## 2026-12-13 — An upward comparison from conditional spin correlations
+
+The original MO limit is OPEN. Parent main commit
+`e728b8124fc7de89547b96ef771877e1343af0b0`.
+[Proof for independent review](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md).
+
+* For sufficiently large orders the proposed one-step bound is
+  $m_{n+1}-m_n\le(549/550)n$. For $t\to\infty$ with $t=o(n)$, the
+  proposed bound is $(\sqrt{2/\pi}-1/30000)n\sqrt t$. These extend
+  every minimizer without changing its old edges. The neutral scale
+  is $t\sqrt n$. The remaining factor $\sqrt{n/t}$ is unbounded.
+* At deficit $o(n^{3/2})$ the high-scoring spins occupy at most
+  $\exp(-n/135+o(n))$ of the cube. Revealing one spin at a time
+  charges conditional pair correlations to the entropy loss. Use
+  (8) for the finite comparison at a given shell count. Section 6
+  separately bounds the number of weak local fields on each witness.
+* The proof reuses the diagonal majorizer and cubic estimate.
+  Section 2 includes a one-round proof of the weaker product input
+  needed here, so the comparison does not rely on the pending
+  adaptive Gaussian estimate. Earlier random padding counted all
+  joint spins. The previous deletion theorem bounds packings from
+  below. Neither supplies the upper count used here.
+* Checked the working tree, five preserved heads, two tags, three
+  reset commits, proposition audit and text/source in all five indexed
+  campaign archives. No matching conditional entropy recursion,
+  field quantile estimate or extension saving was found.
+* Five finite checks passed on one worker in fresh stage
+  `eedd0b7555fc`, with hashes verified before and after. Reproduce with
+  `python3 -m unittest discover -s tests -p 'test_entropy_and_extension.py' -v`.
+  These checks do not verify the asymptotics. Review the replacement
+  law in §3, normalization of (7), and conditioning order in (8).
+
 ## 2026-12-13 — Deletion and the geometry of near-maximizers
 
 The original MO limit is OPEN. Parent main commit

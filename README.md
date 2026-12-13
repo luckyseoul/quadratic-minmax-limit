@@ -38,6 +38,11 @@ It forces exponentially many separated witnesses at a positive
 fraction of orders and in every putative oscillation band. This draft
 uses only the reviewed numerical bounds and awaits independent review.
 
+In the other direction, a [conditional entropy bound](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
+gives a proposed extension cost of at most $(549/550)n$ for one new
+vertex at large orders, with a separate saving for growing blocks.
+The bound remains above the $\sqrt n$ scale for a single vertex.
+
 A separate September-24 cross-order theorem now applies the new
 Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.
 It gives a deterministic reciprocal-square stable-deficit criterion for
