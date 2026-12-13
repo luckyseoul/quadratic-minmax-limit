@@ -32,6 +32,12 @@ and a bilinear Gale–Berlekamp upper coefficient of $0.995$.
 The proposed gap refutes asymptotic Paley optimality E(1) already at
 $n=p^2+1$. Neither proof establishes convergence.
 
+The separate [deletion argument](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md)
+shows why clustering of near-maximizers matters for comparing orders.
+It forces exponentially many separated witnesses at a positive
+fraction of orders and in every putative oscillation band. This draft
+uses only the reviewed numerical bounds and awaits independent review.
+
 A separate September-24 cross-order theorem now applies the new
 Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.
 It gives a deterministic reciprocal-square stable-deficit criterion for

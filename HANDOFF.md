@@ -1,3 +1,37 @@
+## 2026-12-13 — Deletion and the geometry of near-maximizers
+
+The original MO limit is OPEN. Parent main commit
+`b66961ffb9407b8272ff1f6ecfc93bcdda9eb72f`.
+[Proof for independent review](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md).
+
+* If every deletion of $t$ vertices keeps at least $(1-bt/N)F$ for
+  $3/2<b<2$, the full Boolean vectors at this score include an
+  exponential packing and realize all high/low patterns on linearly
+  many local fields, both measured in $t$. See §1 for ranges and
+  constants. Failure of either conclusion gives an actual restriction
+  below the neutral normalized score by (2).
+* Section 2 gives unconditional orders with these properties from
+  reviewed bounds alone. With $b=1.9$ at least $N/20$ orders in
+  $(N,4N]$ qualify for all large $N$, for **every** minimizer there.
+  A blanket claim that the near-maximizers always cluster would
+  contradict this. A downward crossing forces the same structure
+  in every intermediate band. Comparing different bands remains open.
+* This uses the September 5 diagonal majorizer, September 24
+  hypercontractive completion estimate and a weighted version of the
+  December 13 row contraction. The stable skeleton estimates concern
+  one-spin stability. The new separation bound uses a controlled
+  gain per flip for arbitrary moves, without claiming exact stability.
+* Checked the worktree, all five preserved heads, two tags, three
+  reset commits, proposition audit and source/text in the five indexed
+  campaign archives. No matching deletion-to-packing or field pattern
+  result was found. No signing census was run.
+* Five finite checks passed in a fresh single-worker stage
+  `74e01ebaec0c` with hashes verified before and after. Reproduce with
+  `python3 -m unittest discover -s tests -p 'test_deletion_and_packing.py' -v`.
+  These do not certify the asymptotic theorem. Review the saturation
+  case in (7), the two different completions in §5 and the passage to
+  a fixed set of rows in §6.
+
 ## 2026-12-13 — Numerical upper bounds from signed shuffles
 
 The original MO limit is OPEN. Parent main commit

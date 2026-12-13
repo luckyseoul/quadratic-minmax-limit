@@ -2,6 +2,17 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Deletion and near-maximizers, pending review.** The
+[deletion proof](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md)
+gives a strict normalized decrease at a smaller order unless the
+high-scoring states have both large Hamming packing number and
+independent high/low choices of absolute local fields. For every large
+$N$, at least $N/20$ orders in $(N,4N]$ must have both properties at
+every deletion scale in the stated window. This uses the reviewed
+bounds alone. Nothing so far excludes this behavior at more than one
+limiting height. The [checks](tests/test_deletion_and_packing.py)
+cover finite identities and the numerical margin in the count.
+
 **Proposed numerical upper bound.** The [signed shuffle proof](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
 gives $\limsup_n\alpha_n\le 0.499999$. Its second estimate is
 $\limsup_n F(n)/n^{3/2}\le0.995$ for the unrestricted square bilinear
