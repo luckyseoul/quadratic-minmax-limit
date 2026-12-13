@@ -2,6 +2,15 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Local comparisons, pending review.** For any exact minimizers at
+dyadic orders, a positive fraction of doublings admit a
+[large set of equal-score spins](evidence/NOTE_2026-12-13_COST_OF_LOCAL_COMPARISON.md)
+on which every fixed disjoint-group odd map typically loses a constant.
+Recovering the score in expectation requires $\Omega(n^{3/4})$ bits
+of mutual information about the input under the uniform law on this set.
+This also limits compositions of one-vertex comparisons. Sharpness holds
+in the bounded-score class. The scalar convergence problem is unaffected.
+
 **Stable-state packing, pending review.** The
 [partial coloring argument](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
 works at the exact neutral threshold. Every nondecreasing step forces

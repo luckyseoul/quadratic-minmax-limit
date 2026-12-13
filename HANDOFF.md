@@ -1,3 +1,29 @@
+## 2026-12-13 — What a local comparison must recover
+
+The original MO limit is OPEN. Parent main commit
+`d8a14078e734f6a6292da0e327c70c5b0ae31e68`.
+[Proof for independent review](evidence/NOTE_2026-12-13_COST_OF_LOCAL_COMPARISON.md).
+
+* Choose arbitrary exact minimizers at orders $2^k$. For each fixed
+  $0<\eta<1$, a positive lower density of doublings $n\to N$ admit
+  a set of at least $2^{(1-\eta)N}$ spins of equal target score.
+  Every map taking disjoint input groups to odd signs loses a constant
+  on all but an $\exp(-\Omega(n^{3/4}))$ fraction of this same set.
+  This forces an information cost even for randomized, input-dependent
+  choices of the map. Section 6 matches the exponent for bounded scores.
+* Review uniformity in the group sizes in (3)–(4) and the passage from
+  trace norm to (7). Reused the cubic bound and same-order regularization.
+  Earlier information bounds concern laws of cross edges. Checked this
+  map comparison and common score set against the worktree, five heads,
+  two tags, three reset commits, proposition audit and five archives.
+* Scratch check `053034673b64` matched all 43,008 pair coefficients in
+  (3) at the linear term by exact Walsh sums for two odd triple outputs
+  and a negated singleton, all odd triple truth tables and order-3 signings.
+  The all-orders proof is analytic.
+* The unresolved comparison is between **maxima**. The set in (L) need
+  not contain any maximizer. An upper construction may use overlapping
+  inputs, global selection, or bound the new maximum directly.
+
 ## 2026-12-13 — A square-root extension test at the neutral threshold
 
 The original MO limit is OPEN. Parent main commit
