@@ -18,6 +18,12 @@ stronger than the preceding rung. The construction and proof are in
 reported two-step numerical locator is about `0.3258669876`; no new decimal
 is assigned to `B_infty`.
 
+**December 13 draft, pending independent review.** The
+[adaptive Gaussian argument](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
+gives $\liminf_n\alpha_n>0.407162113429$. It also bounds the product
+of the two one-sided maxima and compares $m_N$ with $m_{N-t}$.
+The comparison bounds growth from below. Convergence remains open.
+
 **December 12 draft, pending independent review.** A
 [strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md) gives
 $\limsup_n\alpha_n\le 1/2-c$ for some $c>0$. This would disprove

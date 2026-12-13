@@ -1,3 +1,44 @@
+## 2026-12-13 — Adaptive Gaussian rounding and deletion bounds
+
+The original MO limit is OPEN. Parent main commit
+`2bce161a4035aa4cd4ed62c2e4400c4a3bc7da57`.
+[Proof for review](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md).
+Independent of the December 12 upper bound. Both await independent review.
+
+* The new draft gives $\liminf\alpha_n\ge g>0.407162113429$.
+  Each round draws fresh noise and adapts the covariance to local
+  histories. In (6) the even squared weights eliminate first-order
+  terms involving the extra site. Averaging signs cancels the signed
+  triangle contribution. Keeping it yields (2) for actual minima.
+* For $t\to\infty$, $t=o(N)$, the draft gives
+  $m_N-m_{N-t}\ge(g-o(1))t^{3/2}$. For arbitrary deletions (19)
+  replaces the asymptotic product coefficient $1/(9\pi)$ by
+  $\mathrm B(1/2,3/4)^2/(4\pi^2)\approx0.145451$.
+  Keep the September finite estimates for small orders.
+* **Duplicate check.** Reuses the September 5 cubic bound and vector
+  inequality, September 23 paired phases and September 24 strict
+  restriction and product comparisons. Checked the worktree, all
+  preserved heads, both tags, three reset commits, proposition audit
+  and source/text in all five indexed campaign archives. No matching
+  adaptive expansion or triangle sampling comparison was found.
+* **Checks.** The integer certificate passed on 24,576 intervals.
+  Five scoped tests passed, including direct density quadrature,
+  conditional covariances and the triangle variance on a fixed signing.
+  Separate fresh stages used one CPU worker with input hashes checked
+  before and after. Reproduction commands follow.
+
+```sh
+python3 scripts/adaptive_gaussian_floor.py
+python3 -m unittest discover -s tests -p 'test_adaptive_gaussian_floor.py' -v
+```
+
+**Review next.** Check the averaged remainder in (6)–(9), the order
+of the grid and size limits in (12), and the rescaled error in (22).
+The numerical certificate covers only (15). Growth from below on
+the $t^{3/2}$ scale still allows normalized oscillations. An upper
+comparison uniform in future orders would settle convergence. The
+reviewed bounds and global registry are unchanged.
+
 ## 2026-12-12 — Proposed disproof of E(1) by a strict upper bound
 
 The original MO limit is OPEN. Parent main commit `7151abc`.

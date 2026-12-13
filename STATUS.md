@@ -1,6 +1,18 @@
 # Current mathematical status
 
-Updated 2026-12-12. The original MO limit is OPEN.
+Updated 2026-12-13. The original MO limit is OPEN.
+
+**Proposed lower bound.** The [adaptive Gaussian proof](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
+gives $\liminf_n\alpha_n\ge g>0.407162113429$. The two December
+drafts together would place every subsequential limit strictly between
+$0.407162113429$ and $1/2$. Both await independent review.
+
+The same argument gives $m_N-m_{N-t}\ge(g-o(1))t^{3/2}$ for
+$t\to\infty$ with $t=o(N)$. Section 6 covers all deletion fractions.
+Section 7 gives $P_+P_-\ge(K^2-o(1))n^3$ for every signing, with
+$K^2\approx0.145451$. Only the scalar integral for $g$ uses the
+[integer certificate](scripts/adaptive_gaussian_floor.py).
+The upper comparison of actual minima remains open.
 
 **E(1) has a proposed disproof.** The [strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
 gives $\limsup_n\alpha_n\le 1/2-c$ for an unspecified absolute $c>0$.
