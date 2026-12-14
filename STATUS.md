@@ -1,6 +1,7 @@
 # Current mathematical status
 
 Updated 2026-12-14. The original MO limit is OPEN.
+The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.

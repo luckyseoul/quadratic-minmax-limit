@@ -1,3 +1,6 @@
+For the current target, paused attempts, evidence and criteria for
+reopening a line of work, see the [research log](RESEARCH_LOG.md).
+
 ## 2026-12-14 — A lower bound and a comparison with the sign fixed
 
 The original MO problem is OPEN. After 806b2de the new drafts give
