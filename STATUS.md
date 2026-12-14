@@ -4,10 +4,18 @@ Updated 2026-12-14. The original MO limit is OPEN.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
-December drafts would narrow this to $0.4153<L\le H\le0.499999$.
+December drafts would narrow this to $0.4153<L\le H<0.499886$.
 No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
+
+**Improved upper bound, pending review.** The
+[directed shuffles](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+give $H<0.499886$ using 2049 groups of pairs. Equation (15) combines
+the support choices and internal random signs in one exponential
+sum. The [rational checks](evidence/directed_shuffles_20261214/result.json)
+cover the scalar inequalities. The asymptotic proof and its use of
+the earlier shuffle argument need independent review.
 
 **Affine lift, pending review.** The [allocation proof](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
 gives a sharp cross-score formula when retaining $q^{o(1)}$

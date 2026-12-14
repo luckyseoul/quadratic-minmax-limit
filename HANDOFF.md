@@ -1,3 +1,26 @@
+## 2026-12-14 — A joint estimate for a new symmetric construction
+
+The original MO limit is OPEN. After 79f4f64 the
+[directed shuffle draft](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+gives $H<0.499886$. Together with the martingale draft it leaves
+$0.4153<L\le H<0.499886$. The reviewed bounds in CORE are unchanged.
+The [25 exact checks](evidence/directed_shuffles_20261214/result.json)
+on 16 Soulkiller workers with [these inputs](evidence/directed_shuffles_20261214/inputs.json)
+include a rational certificate for all 100 intervals of (14).
+
+**Review priorities.** Verify the support partitions on both sides of
+the routing, the exponential tilt in (9), and the cancellation between
+the support count in (11) and the sending choices in (12)–(14).
+The internal edges are charged for the same choices. No separate
+maximum over them is taken.
+
+**Next comparison.** The construction selects its own sources. To
+prove convergence one still needs, for example, the large-multiple
+comparison below along a sequence with score tending to $L$.
+Determine whether the cost of concentrating weight in the affine
+construction can be controlled together with its dispersed part.
+An absolute improvement to the upper bound alone is insufficient.
+
 ## 2026-12-14 — Which coefficients survive an affine lift
 
 The MO limit is OPEN. After 4e13823 the [affine construction](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
