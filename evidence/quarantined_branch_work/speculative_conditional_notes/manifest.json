@@ -1,0 +1,40 @@
+{
+  "disposition": "Preserved unadmitted research; not promoted into active src, root tests, CORE, or the completion registry.",
+  "execution_status": "No tests or mathematical checkers executed when preparing this snapshot.",
+  "files": [
+    {
+      "bytes": 9934,
+      "path": "evidence/NOTE_2026-09-15_EXPLICIT_ORIGINAL_LOWER_BOUND.md",
+      "sha256": "04b1314f30f0de32ef717faf98f6c65b1e7276fe1613971285c869fbe08d7a51"
+    },
+    {
+      "bytes": 7441,
+      "path": "evidence/NOTE_2026-09-23_CONDITIONAL_BOOLEAN_UPDATE.md",
+      "sha256": "662f7d6d0744e4265cff41e128f6f1e6bbc835c9e309a66ea121c9eb234f7027"
+    },
+    {
+      "bytes": 1732,
+      "path": "evidence/explicit_original_lower_20260915/check_constants.py",
+      "sha256": "8a7d23b8620762f12a6da2bc80755269f541e9bda7dd1f06a99dca18f9fe4c29"
+    },
+    {
+      "bytes": 2085,
+      "path": "evidence/paired_polynomial_field_20260917/check_real_domain.py",
+      "sha256": "8b1ec9f5ab8c5c49d6a7d6350e487f895e5031f446f558452611f18cd47894e5"
+    },
+    {
+      "bytes": 9718,
+      "path": "src/boolean_mean_update.py",
+      "sha256": "9027644ed36c21cb09d034a88f3c37eabb4e2000c3036a73bf99f9da872f3eee"
+    },
+    {
+      "bytes": 9561,
+      "path": "tests/test_boolean_mean_update.py",
+      "sha256": "7b6548a2f0336dd686e50c3a4d1e4602c01133f61d55a8d26301b689f5326b84"
+    }
+  ],
+  "original_bytes_preserved": true,
+  "schema": "quarantined_branch_snapshot_v1",
+  "source_branch": "speculative/conditional-notes",
+  "source_commit": "567ce773baccfa06b204b11aa768c02f77b96c55"
+}
