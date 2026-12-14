@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-14_PREDICTABLE_SPINS.md": "10953c07bb9015de894dfa6ba9a08843b23e6361d3e89fcc36f92ffd5155a90f",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_predictable_spins.py": "104cfec39993fa56f9608423d8a0eff827ece8d7530ae4e34f125e8f769c766e"
+}

@@ -1,3 +1,21 @@
+## 2026-12-14 — Prescribed means and a better upper bound on growth
+
+The original MO limit is OPEN. The
+[draft](evidence/NOTE_2026-12-14_PREDICTABLE_SPINS.md) after `ac8db9b`
+uses unequal Gaussian thresholds and an opposite experiment to
+cancel the terms in $M_{ij}(M^2)_{ij}$. Equation (4) bounds the loss
+at any prescribed vector of means. Apply it to conditional predictions
+in a fixed order to obtain (1) and the improvements in (2) and (3).
+The [seven checks](evidence/predictable_spins_20261214/result.json)
+on Soulkiller cover exact arithmetic and finite identities. The
+[manifest](evidence/predictable_spins_20261214/inputs.json) pins the
+inputs. Independent review should check the summation over the extra
+index in (8), uniformity for extreme thresholds, and the two limits in
+the application of (9). The new implication to seek is control of the
+new field on the near-maximizers themselves at scale $t\sqrt n$,
+or the direct comparison below. A fixed entropy loss still gives
+order $n\sqrt t$.
+
 ## 2026-12-14 — All branches integrated through `e9dca50`
 
 The original MO limit is OPEN. Read [STATUS.md](STATUS.md) for the

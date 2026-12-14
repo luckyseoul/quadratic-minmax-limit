@@ -9,6 +9,14 @@ No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
 
+**Upward comparison via prediction, pending review.** The
+[prescribed-mean estimate](evidence/NOTE_2026-12-14_PREDICTABLE_SPINS.md)
+gives an entropy loss of at least $0.052n-o(n)$ near the maximum.
+It improves the previous draft's eventual bounds on $m_{n+1}-m_n$ to
+$0.9818n$ and on $m_{n+t}-m_n$ to
+$(\sqrt{2/\pi}-0.00205)n\sqrt t$ for $t\to\infty$, $t=o(n)$.
+Both still exceed the neutral scale $t\sqrt n$.
+
 **Integrated November findings.** [All branches](evidence/branch_integration_20261214/README.md)
 are included. The [quartic note](evidence/NOTE_2026-11-12_QUARTIC_RESONANCE.md)
 gives $\Phi(C_{198})=1373$ and verified witnesses for 80 prime windows.
