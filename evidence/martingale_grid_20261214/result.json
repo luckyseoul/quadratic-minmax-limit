@@ -1,0 +1,41 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 5,
+  "input_manifest_sha256": "2be20f1f5816ccb13570120f4c8ea94a546a64dd147ac3930f432dbcf5e60a2f",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/martingale_grid.py",
+        "--workers",
+        "12"
+      ],
+      "exit_code": 0,
+      "seconds": 0.412043680989882,
+      "started_utc": "2026-12-14T06:08:40.330025+00:00",
+      "stderr": "",
+      "stdout": "tails.txt 7df17315e7718ea59d7e96158321b464743994926ca8161059848a605e58a049\ncuts.txt a32a623ccbe7f9415f7dc4141bd364b03730f4210d78878c91398c58b093d5ed\nnumerator 15604476973856235322609225203763759414205410830670353924854658820143857913\ndenominator 37572373905408000000000000000000000000000000000000000000000000000000000000\nfloor times 10^12 415317834671\nverified strict lower bound 4153/10000\n",
+      "timeout": 90
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 12
+}

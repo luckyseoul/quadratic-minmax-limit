@@ -4,10 +4,16 @@ Updated 2026-12-14. The original MO limit is OPEN.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
-December drafts would narrow this to $0.407162113429<L\le H\le0.499999$.
+December drafts would narrow this to $0.4153<L\le H\le0.499999$.
 No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
+
+**Improved lower bound, pending review.** The [martingale construction](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+gives a new coefficient $G>0.4153$ for the lower bound and the
+December 13 deletion comparison. The [integer receipt](evidence/martingale_grid_20261214/result.json)
+certifies the integral estimate. Independent review of the realization
+argument and the earlier Gaussian expansion remains necessary.
 
 **Coupling to the field, pending review.** The
 [signed-disagreement bound](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)

@@ -1,3 +1,21 @@
+## 2026-12-14 — What would close the gap
+
+The MO problem is OPEN. The [new lower bound](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+after 578525c and the December upper draft leave a possible spread
+below $0.084699$. The V100 supplied the grid. The [integer check](evidence/martingale_grid_20261214/result.json)
+on 12 Soulkiller workers gives at least $0.415317834671$ for the
+integral with [these inputs](evidence/martingale_grid_20261214/inputs.json).
+Review the smooth realization and its two limits before promoting it.
+
+**Next proof target.** On some orders $n_j$ with $\alpha_{n_j}\to L$,
+construct signings at every $n_jd$ for $d\ge D_j$ of score at most
+$(\alpha_{n_j}+o_j(1))(n_jd)^{3/2}$ uniformly in $d$. Restriction
+then proves convergence as detailed under the branch integration
+entry below. A new argument must control the maximum on all spins
+of the larger signing. In replication this means bounding the old
+cell-mean energy and the residual jointly on the same spin. Tightening
+the grid alone gives no such upper comparison.
+
 ## 2026-12-14 — Coupling the old spins to the new field
 
 The original MO limit is OPEN. The [signed-disagreement draft](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)

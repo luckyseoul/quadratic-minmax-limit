@@ -1,0 +1,7 @@
+{
+  "evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md": "25c5e476f8ca254d9f762a5be42ff0d8cce8fb01819fa369a99ad0ded9cebaaa",
+  "evidence/NOTE_2026-12-14_MARTINGALE_GRID.md": "4fe6d2dce582931ad8991fea0a8b717d37455d44661bfc38619b62419a03feef",
+  "evidence/martingale_grid_20261214/cuts.txt": "a32a623ccbe7f9415f7dc4141bd364b03730f4210d78878c91398c58b093d5ed",
+  "evidence/martingale_grid_20261214/tails.txt": "7df17315e7718ea59d7e96158321b464743994926ca8161059848a605e58a049",
+  "scripts/martingale_grid.py": "5d9f9a88a9a7403f23d3420af06ede83ca582a2eae215425a4b84ba9021e8134"
+}
