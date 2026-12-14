@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="338" viewBox="0 0 900 338" role="img" aria-labelledby="title desc">
+  <title id="title">How one group sends and receives</title>
+  <desc id="desc">The two spins in each pair determine its role. Equal signs send, opposite signs receive. For five groups, A sends to B and C, while A receives from D and E. Its arriving pieces are shuffled together. The proof uses 2049 groups.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+    .send, .recv, .muted { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+    .send { stroke: #007870; stroke-width: 3.5; }
+    .recv { stroke: #ad491b; stroke-width: 3.5; }
+    .muted { stroke: #8499a8; stroke-width: 1.7; }
+    @media (prefers-color-scheme: dark) {
+      .send { stroke: #5adbc5; }
+      .recv { stroke: #ffad78; }
+    }
+  </style>
+  <rect class="bg" width="900" height="338" rx="16"/>
+  <path class="rule" d="M296 21V314M615 21V314"/>
+  <text class="head" x="29" y="40">One pair of spins</text>
+  <text class="head center" x="460" y="40">Five groups</text>
+  <text class="head" x="649" y="40">Group A</text>
+  <g class="center">
+    <circle class="teal" cx="54" cy="96" r="21"/>
+    <circle class="teal" cx="108" cy="96" r="21"/>
+    <text class="paper bold" x="54" y="103">+</text>
+    <text class="paper bold" x="108" y="103">+</text>
+    <circle class="rust" cx="54" cy="213" r="21"/>
+    <circle class="rust" cx="108" cy="213" r="21"/>
+    <text class="paper bold" x="54" y="220">+</text>
+    <text class="paper bold" x="108" y="220">−</text>
+  </g>
+  <text class="teal bold" x="155" y="104">Send</text>
+  <text class="rust bold" x="155" y="221">Receive</text>
+  <text class="note" x="33" y="150">Equal signs use the sum.</text>
+  <text class="note" x="33" y="268">Opposite signs use</text>
+  <text class="note" x="33" y="291">the difference.</text>
+  <path class="muted" transform="translate(550 142) rotate(108.10)" d="M22 0H86.42l-9 -5m9 5l-9 5"/>
+  <path class="muted" transform="translate(550 142) rotate(144.54)" d="M22 0H156.25l-9 -5m9 5l-9 5"/>
+  <path class="muted" transform="translate(516 246) rotate(180.00)" d="M22 0H89.00l-9 -5m9 5l-9 5"/>
+  <path class="muted" transform="translate(516 246) rotate(-144.54)" d="M22 0H156.25l-9 -5m9 5l-9 5"/>
+  <path class="muted" transform="translate(404 246) rotate(-108.10)" d="M22 0H86.42l-9 -5m9 5l-9 5"/>
+  <path class="muted" transform="translate(370 142) rotate(0.00)" d="M22 0H157.00l-9 -5m9 5l-9 5"/>
+  <path class="send" transform="translate(460 76) rotate(36.25)" d="M22 0H88.61l-9 -5m9 5l-9 5"/>
+  <path class="send" transform="translate(460 76) rotate(71.77)" d="M22 0H155.99l-9 -5m9 5l-9 5"/>
+  <path class="recv" transform="translate(404 246) rotate(-71.77)" d="M22 0H155.99l-9 -5m9 5l-9 5"/>
+  <path class="recv" transform="translate(370 142) rotate(-36.25)" d="M22 0H88.61l-9 -5m9 5l-9 5"/>
+  <circle cx="460" cy="76" r="19" class="ink"/>
+  <text class="center bold paper" x="460" y="83">A</text>
+  <circle cx="550" cy="142" r="19" class="ink"/>
+  <text class="center bold paper" x="550" y="149">B</text>
+  <circle cx="516" cy="246" r="19" class="ink"/>
+  <text class="center bold paper" x="516" y="253">C</text>
+  <circle cx="404" cy="246" r="19" class="ink"/>
+  <text class="center bold paper" x="404" y="253">D</text>
+  <circle cx="370" cy="142" r="19" class="ink"/>
+  <text class="center bold paper" x="370" y="149">E</text>
+  <text class="note center" x="459" y="310">Small routing example</text>
+  <text class="small bold" x="646" y="81">Split the outgoing data</text>
+  <g class="center">
+    <rect class="teal" x="646" y="96" width="110" height="42" rx="5"/>
+    <rect class="teal" x="762" y="96" width="110" height="42" rx="5"/>
+    <text class="paper bold" x="701" y="124">to B</text>
+    <text class="paper bold" x="817" y="124">to C</text>
+  </g>
+  <text class="small bold" x="646" y="185">Mix the arrivals</text>
+  <g class="center">
+    <rect class="rust" x="646" y="200" width="110" height="42" rx="5"/>
+    <rect class="rust" x="762" y="200" width="110" height="42" rx="5"/>
+    <text class="paper bold" x="701" y="228">from D</text>
+    <text class="paper bold" x="817" y="228">from E</text>
+  </g>
+  <path class="line" d="M701 250V257L759 269L817 257V250 M759 269V281M752 274L759 281L766 274"/>
+  <text class="center bold" x="759" y="310">One shuffle</text>
+</svg>

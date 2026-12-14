@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="264" viewBox="0 0 900 264" role="img" aria-labelledby="title desc">
+  <title id="title">Outer bounds for the two limiting endpoints</title>
+  <desc id="desc">On one scale from 0.30 to 0.50, the reviewed range starts strictly above the displayed reference value B tilt and includes one half. Both draft endpoints are strict. The two ranges bound both L and H.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+    .range { stroke: #006e67; stroke-width: 7; }
+    .draft { stroke: #a13d18; stroke-width: 7; }
+    @media (prefers-color-scheme: dark) {
+      .range { stroke: #5adbc5; }
+      .draft { stroke: #ffad78; }
+    }
+  </style>
+  <rect class="bg" width="900" height="264" rx="16"/>
+  <text x="30" y="37" class="head">Where L and H can lie</text>
+  <text x="858" y="36" class="right note">Normalized score</text>
+  <g class="rule">
+    <path d="M218 63V208 M374 63V208 M530 63V208 M686 63V208 M842 63V208"/>
+    <path d="M218 208H842"/>
+  </g>
+  <text x="30" y="109" class="bold">Reviewed</text>
+  <text x="30" y="178" class="bold">Dec 14 drafts</text>
+  <g class="note center">
+    <text class="note" x="218" y="240">0.30</text>
+    <text class="note" x="374" y="240">0.35</text>
+    <text class="note" x="530" y="240">0.40</text>
+    <text class="note" x="686" y="240">0.45</text>
+    <text class="note" x="842" y="240">0.50</text>
+  </g>
+  <g class="range">
+    <path d="M298.66 102H842"/>
+    <circle class="bg" cx="298.66" cy="102" r="8" stroke-width="4"/>
+    <circle class="teal" cx="842" cy="102" r="9" stroke-width="0"/>
+  </g>
+  <text x="299" y="80" class="small bold">0.325853…</text>
+  <text x="842" y="80" class="small right bold">1/2</text>
+  <g class="draft">
+    <path d="M577.736 171H841.644" stroke-dasharray="14 6"/>
+    <circle class="bg" cx="577.736" cy="171" r="8" stroke-width="4"/>
+    <circle class="bg" cx="841.644" cy="171" r="8" stroke-width="4"/>
+  </g>
+  <text x="578" y="149" class="small bold">0.4153</text>
+  <text x="842" y="149" class="small right bold">0.499886</text>
+</svg>

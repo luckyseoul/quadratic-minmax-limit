@@ -1,96 +1,178 @@
 # Quadratic minimax limit
 
-Does the sequence
+**Does the sequence $\alpha_n$ converge as $n$ grows?** This MathOverflow
+problem is open. A proof of convergence could leave the value of the
+limit unknown.
 
-`alpha_n = n^(-3/2) min_{a_ij in {+1,-1}} max_{x in {+1,-1}^n} |sum_{i<j} a_ij x_i x_j|`
+Give every edge of the complete graph on $n$ vertices a sign $A_{ij}$.
+Someone who sees those signs then assigns a spin $x_i=\pm1$ to each
+vertex to make the absolute score as large as possible. How small can
+you make that worst case?
 
-converge as `n` tends to infinity?
-
-The original MO limit is OPEN. A proof of existence need not identify its
-value. The current author-reviewed bounds are
-`B_infty <= liminf alpha_n <= limsup alpha_n <= 1/2`, where
-`B_infty > B_2 > B_opt > B_noise > B_both > B_int > B_tilt = 0.3258530333538241...`.
-Here `B_infty` is the supremum of an explicit infinite hierarchy of
-fixed-finite-depth ACTUAL successor certificates; every rung is strictly
-stronger than the preceding rung. The construction and proof are in
-[CORE.md, Section 4](CORE.md#4-a-uniform-gaussian-lower-bound) and
-`evidence/NOTE_2026-09-24_TIE_RESOLVED_INFINITE_LADDER.md`. The previously
-reported two-step numerical locator is about `0.3258669876`; no new decimal
-is assigned to `B_infty`.
-
-**December 14, pending independent review.** The
-[replication argument](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
-preserves the normalized score of specially chosen signings below
-$1/2$ for every multiplier $d\ge n^4$. For unrestricted minimizers,
-the old energy and the residual must be controlled on the same spins
-to make this approach work. Section 6 shows why optimizing separate
-variance charges still leaves a strict gap if the strict upper bound holds.
-
-The
-[Fourier lift](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md)
-has best iterated limit $1/2$ within its own family. At fixed source
-order, allowing several directions per fiber recovers the full real
-vector optimum on the cross terms. The [finite check](tests/test_fourier_sign_grams.py)
-exhibits a strict gain on a complete signing of order 125.
-
-**December 13 drafts, pending independent review.** The
-[adaptive Gaussian lower bound](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
-and [signed shuffle upper bound](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
-together give
 $$
- 0.407162113429<\liminf_n\alpha_n\le\limsup_n\alpha_n\le0.499999.
+\begin{aligned}
+Q_A(x)&=\sum_{i<j}A_{ij}x_ix_j, & \Phi(A)&=\max_x |Q_A(x)|,\\
+m_n&=\min_A\Phi(A), & \alpha_n&=\frac{m_n}{n^{3/2}}.
+\end{aligned}
 $$
-The first also bounds the product of the two one-sided maxima and
-compares $m_N$ with $m_{N-t}$ from below. The second gives an explicit
-gap for the [December 12 construction](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
-and a bilinear Gale–Berlekamp upper coefficient of $0.995$.
-The proposed gap refutes asymptotic Paley optimality E(1) already at
-$n=p^2+1$. Neither proof establishes convergence.
 
-The separate [deletion argument](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md)
-shows why clustering of near-maximizers matters for comparing orders.
-It forces exponentially many separated witnesses at a positive
-fraction of orders and in every putative oscillation band. This draft
-uses only the reviewed numerical bounds and awaits independent review.
+[Reviewed results](CORE.md) · [Current status](STATUS.md) · [Open steps](HANDOFF.md) · [Research archive](ARTIFACTS.md)
 
-In the other direction, a [conditional entropy bound](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
-gives a proposed extension cost of at most $(549/550)n$ for one new
-vertex at large orders, with a separate saving for growing blocks.
-The bound remains above the $\sqrt n$ scale for a single vertex.
-The [stable-state packing test](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
-gives a conditional comparison at the exact neutral increment and a
-necessary separation property for every nondecreasing step.
+## A game on five vertices
 
-A [limit on local comparisons](evidence/NOTE_2026-12-13_COST_OF_LOCAL_COMPARISON.md)
-shows that on a positive fraction of doublings between exact minimizers,
-a vanishing-error comparison using odd functions of disjoint groups
-needs at least $\exp(c n^{3/4})$ choices, even with shared randomness.
-This draft does not rule out direct comparisons of the maxima.
+Give the five outer edges sign $+1$ and the diagonals sign $-1$.
+An edge changes sign in the sum exactly when its endpoints have opposite
+spins. Follow the assignments clockwise from the top.
 
-A separate September-24 cross-order theorem now applies the new
-Guo--Fang--Lu Komlós vector-balancing result to one-vertex extension.
-It gives a deterministic reciprocal-square stable-deficit criterion for
-`alpha_(n+1)<alpha_n`; conversely, every nondecreasing step forces a linear
-family of active stable near-edge states. See
-`evidence/NOTE_2026-09-24_KOMLOS_ONE_VERTEX_EXTENSION.md`.
+![For the signed five-cycle, spins + + − − − give seven positive and three negative terms. Ten assignments score −4, twelve score 0 and ten score +4.](docs/figures/five-vertices.svg)
 
-Start with [CORE.md](CORE.md) for the route-neutral mathematics,
-[STATUS.md](STATUS.md) for current claims, and [HANDOFF.md](HANDOFF.md) for
-continuation. [ARTIFACTS.md](ARTIFACTS.md) records the September reset,
-the December branch merges and the scope of the archived research.
+The middle drawing gives $Q=4$. The tally on the right checks every
+spin choice for **this signing**, giving $\Phi(A)=4$.
 
-The long [solution.md](solution.md), proof notes under `evidence/`, and
-theorem checkers under `src/` retain scoped mathematical results. They are
-not a complete solution. Historical Paley, residual-(ii), and amplification
-ledgers are optional research routes, not global acceptance criteria.
+**Could any signing do better?** With independent fair spins, the
+average of $Q^2$ is 10 for every signing. Each of the ten squared
+terms contributes one, and the cross terms average to zero. Some
+integer score must therefore have magnitude at least $\sqrt{10}$,
+hence at least 4. This proves [the minimum at order five](CORE.md#2-restriction-and-padding)
+is $m_5=4$, so $\alpha_5=4/(5\sqrt5)$.
 
-Global status is tracked in `src/original_mo_status.py`; the old E1 status
-interface is retained only with separate route-local diagnostics.
+## What the bounds say
 
-A `ReviewedCompletionProof` entry may optionally pin a machine-checked
-formalization (`formal_proof_path`/`formal_proof_sha256`, plus a free-text
-`formal_verification_note`) alongside its theorem/review pair, following the
-provenance pattern of a human-reviewed writeup plus a hash-pinned, ideally
-independently-re-kernel-checked formal proof. This is additive schema only:
-it does not change how an entry is admitted, and the production registry
-remains empty (`OPEN`) regardless.
+Let $L=\liminf_n\alpha_n$ and $H=\limsup_n\alpha_n$. Convergence means
+**$L=H$**. Both endpoints lie in the reviewed interval below. The second
+row shows where both would lie if the December 14 drafts pass review.
+A hollow circle excludes the endpoint and a filled circle includes it.
+
+![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4153 and 0.499886.](docs/figures/bounds.svg)
+
+**Reviewed.** [CORE §§4–6](CORE.md#4-a-uniform-gaussian-lower-bound)
+gives $B_\infty\le L\le H\le1/2$. The plot uses the explicit, slightly
+weaker reference $B_{\rm tilt}=0.3258530333538241\ldots$.
+The [infinite hierarchy](evidence/NOTE_2026-09-24_TIE_RESOLVED_INFINITE_LADDER.md)
+defines $B_\infty$ as a supremum. It gives $B_2\approx 0.3258669876$
+at two steps, and $B_\infty>B_2$.
+
+**Pending independent review.** The [martingale lower bound](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+and [directed shuffle upper bound](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+give $0.4153<L\le H<0.499886$. The finite checks verify parts of
+each argument. The passages to arbitrarily large orders still need review.
+
+## What would prove convergence
+
+One sufficient approach starts with orders $n$ along a sequence where
+$\alpha_n$ approaches $L$. For each such $n$, build signings on **every
+sufficiently large multiple** $dn$ whose normalized scores are at most
+$\alpha_n+\varepsilon_n$. The same error must work for all those $d$,
+and $\varepsilon_n$ must tend to zero along the chosen sequence.
+
+![The open step is to extend a low score to all large multiples of n. For a target N between multiples, restriction from the next multiple is already proved.](docs/figures/transfer.svg)
+
+For a target order $N$, choose the first multiple $M$ of $n$ at or
+above $N$. Deleting $M-N$ vertices cannot increase the unnormalized
+maximum. For fixed $n$, the factor $(M/N)^{3/2}$ tends to one. Thus
+$H\le\alpha_n+\varepsilon_n$, and letting $n$ grow would give $H\le L$.
+See [the restriction proof](CORE.md#5-transfer-along-ratio-dense-subsequences)
+and [the missing construction](HANDOFF.md).
+
+## Inside the December 14 drafts
+
+### Lower bound · from real values to signs
+
+The lower bound needs a way to find a high-scoring spin assignment
+against **every** signing. The argument uses a martingale, a random
+process whose next value has conditional mean equal to its current
+value. The plot tracks two probabilities in the
+[auxiliary probability table](evidence/martingale_grid_20261214/tails.txt)
+before smoothing. Time here counts steps in that table, independent
+of the number of graph vertices.
+
+![At step 240, 69.2 percent of the auxiliary grid mass has absolute value above one half. At step 420, 94.1 percent is at the two endpoints. All mass is at the endpoints at step 480.](docs/figures/martingale.svg)
+
+The [integer check](evidence/martingale_grid_20261214/result.json)
+certifies an integral above $0.4153$. [The proof](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+explains how to turn that integral into a lower bound by correlating
+the random choices at different vertices.
+
+### Upper bound · sending and receiving in pairs
+
+The upper bound needs one signing that works against **every** spin
+assignment at each large order. Pair the vertices. Equal spins have
+nonzero sum and zero difference, so the pair sends. Opposite spins
+have zero sum and nonzero difference, so the pair receives.
+
+![In a five-group example, group A sends pieces to B and C and mixes incoming pieces from D and E. The pair’s spin choices determine which role is active.](docs/figures/directed-shuffle.svg)
+
+The example uses five groups for readability. The [proof](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+uses 2,049. Knowing who sends determines who receives. The proof
+uses that information to bound how much the same spin assignment
+can gain from edges within a group. The [rational checks](evidence/directed_shuffles_20261214/result.json)
+cover the scalar inequalities, including all sending fractions.
+This construction chooses the signing from scratch. It gives no
+guarantee of matching a score near $L$.
+
+### Comparing orders · overlapping copies
+
+The [affine lift](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md) starts
+with an existing signing. Each old vertex becomes a group called a
+*fiber*, containing $q$ sites with $q$ spins each. A line chooses one
+site per fiber, making a copy of the old problem. Every two sites in
+different fibers share exactly one line.
+
+![Two lines modulo five visit sites 1, 2, 4 and 3, 2, 0 respectively. They share site 2 in the middle fiber, so that site supplies coefficients to both copies.](docs/figures/affine-lines.svg)
+
+A site contributes a coefficient to each line through it. That
+coefficient measures how closely the spins at the site match the
+line's sign pattern. On the five-vertex signing above, retaining one
+coefficient per site gives a limiting maximum of $5$ for the edges
+between fibers, in the original score units. Keeping up to three gives
+$21/4$. Both exceed $4$. [Equations (4)–(9)](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#4-exact-allocation-at-fixed-and-growing-widths)
+explain what is controlled when the number retained grows, and what
+remains open when many small coefficients act together.
+
+## Other comparisons and earlier results
+
+The December arguments below also await independent review.
+
+- [Replication](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
+  preserves the normalized score for specially chosen sources below
+  $1/2$. It leaves open which sources approach $L$. A separate
+  variance bound on the residual loses too much.
+- In the [Fourier lift](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md),
+  unrestricted spins recover the vector optimum on the cross terms.
+  Its best iterated value is $1/2$ within this family. An
+  [order-125 example](tests/test_fourier_sign_grams.py) shows the gain
+  from using several directions in one fiber.
+- The December 13 [adaptive Gaussian](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
+  and [signed shuffle](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
+  drafts gave $0.407162113429<L\le H\le0.499999$. They also bound
+  the product of the two one-sided maxima and give an upper coefficient
+  of $0.995$ for the bilinear Gale–Berlekamp problem. The
+  [December 12 strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+  would rule out asymptotic Paley optimality already at orders $p^2+1$.
+- The [deletion argument](evidence/NOTE_2026-12-13_DELETION_AND_PACKING.md)
+  forces exponentially many separated near-maximizers at a positive
+  fraction of orders and in every putative oscillation band.
+  The [local comparison bound](evidence/NOTE_2026-12-13_COST_OF_LOCAL_COMPARISON.md)
+  limits what can be recovered by odd functions on disjoint groups.
+- For single-vertex extensions, the [signed disagreement estimate](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)
+  improves the [conditional entropy bound](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
+  to $0.9544n$ for large orders. This still exceeds the $\sqrt n$
+  scale. The [stable-state test](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
+  and the [September Komlós criterion](evidence/NOTE_2026-09-24_KOMLOS_ONE_VERTEX_EXTENSION.md)
+  give conditional comparisons at that scale.
+
+## Proof status and provenance
+
+[STATUS.md](STATUS.md) separates reviewed claims from drafts.
+[ARTIFACTS.md](ARTIFACTS.md) records the September reset, December
+branch merges and archived experiments. The longer [solution.md](solution.md),
+[proof notes](evidence/) and [theorem checkers](src/) retain results
+with their original hypotheses. Paley, residual (ii) and amplification
+are optional routes to the question.
+
+The [global proof registry](src/original_mo_status.py) is empty.
+A `ReviewedCompletionProof` entry may pin a machine-checked
+formalization with `formal_proof_path`, `formal_proof_sha256` and an
+optional `formal_verification_note`. This adds provenance to the
+existing proof and review requirements. The E1 interface tracks
+only its own route.

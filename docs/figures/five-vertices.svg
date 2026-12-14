@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" role="img" aria-labelledby="title desc">
+  <title id="title">Ten signed edges on five vertices</title>
+  <desc id="desc">The cycle edges are positive and the diagonals negative. Spins + + − − − give seven positive and three negative contributions. Of all 32 spin choices, 10 score −4, 12 score 0 and 10 score +4.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+  </style>
+  <rect class="bg" width="900" height="310" rx="16"/>
+  <path class="rule" d="M599 24V286"/>
+  <g class="center head">
+    <text class="head" x="149" y="38">Edge signs</text>
+    <text class="head" x="445" y="38">After choosing spins</text>
+    <text class="head" x="748" y="38">All 32 choices</text>
+  </g>
+  <g transform="translate(149 161)" class="center">
+    <path class="neg" d="M0 -86L51 70 M82 -26L-51 70 M51 70L-82 -26 M-51 70L0 -86 M-82 -26L82 -26"/>
+    <path class="pos" d="M0 -86L82 -26 M82 -26L51 70 M51 70L-51 70 M-51 70L-82 -26 M-82 -26L0 -86"/>
+    <circle cx="0" cy="-86" r="20" class="ink"/>
+    <text x="0" y="-79" class="paper bold">1</text>
+    <circle cx="82" cy="-26" r="20" class="ink"/>
+    <text x="82" y="-19" class="paper bold">2</text>
+    <circle cx="51" cy="70" r="20" class="ink"/>
+    <text x="51" y="77" class="paper bold">3</text>
+    <circle cx="-51" cy="70" r="20" class="ink"/>
+    <text x="-51" y="77" class="paper bold">4</text>
+    <circle cx="-82" cy="-26" r="20" class="ink"/>
+    <text x="-82" y="-19" class="paper bold">5</text>
+  </g>
+  <path class="line" d="M269 154H318M310 146L318 154L310 162"/>
+  <g transform="translate(445 161)" class="center">
+    <path class="neg" d="M82 -26L51 70 M-82 -26L0 -86 M51 70L-82 -26"/>
+    <path class="pos" d="M0 -86L82 -26 M51 70L-51 70 M-51 70L-82 -26 M0 -86L51 70 M82 -26L-51 70 M-51 70L0 -86 M-82 -26L82 -26"/>
+    <circle cx="0" cy="-86" r="20" class="ink"/>
+    <text x="0" y="-79" class="paper bold">+</text>
+    <circle cx="82" cy="-26" r="20" class="ink"/>
+    <text x="82" y="-19" class="paper bold">+</text>
+    <circle cx="51" cy="70" r="20" class="ink"/>
+    <text x="51" y="77" class="paper bold">−</text>
+    <circle cx="-51" cy="70" r="20" class="ink"/>
+    <text x="-51" y="77" class="paper bold">−</text>
+    <circle cx="-82" cy="-26" r="20" class="ink"/>
+    <text x="-82" y="-19" class="paper bold">−</text>
+  </g>
+  <path class="pos" d="M56 279H92"/>
+  <text x="105" y="286">+1</text>
+  <path class="neg" d="M167 279H205"/>
+  <text x="215" y="286">−1</text>
+  <text class="center" x="445" y="286">Q = 7 − 3 = <tspan class="bold">4</tspan></text>
+  <text class="note" x="630" y="85">Score</text>
+  <text class="right note" x="867" y="85">Count</text>
+  <text class="right" x="664" y="128">−4</text>
+  <path class="ink" d="M684 112h8v17h-8z M696 112h8v17h-8z M708 112h8v17h-8z M720 112h8v17h-8z M732 112h8v17h-8z M744 112h8v17h-8z M756 112h8v17h-8z M768 112h8v17h-8z M780 112h8v17h-8z M792 112h8v17h-8z"/>
+  <text class="bold right" x="864" y="128">10</text>
+  <text class="right" x="664" y="173">0</text>
+  <path class="ink" d="M684 157h8v17h-8z M696 157h8v17h-8z M708 157h8v17h-8z M720 157h8v17h-8z M732 157h8v17h-8z M744 157h8v17h-8z M756 157h8v17h-8z M768 157h8v17h-8z M780 157h8v17h-8z M792 157h8v17h-8z M804 157h8v17h-8z M816 157h8v17h-8z"/>
+  <text class="bold right" x="864" y="173">12</text>
+  <text class="right" x="664" y="218">+4</text>
+  <path class="ink" d="M684 202h8v17h-8z M696 202h8v17h-8z M708 202h8v17h-8z M720 202h8v17h-8z M732 202h8v17h-8z M744 202h8v17h-8z M756 202h8v17h-8z M768 202h8v17h-8z M780 202h8v17h-8z M792 202h8v17h-8z"/>
+  <text class="bold right" x="864" y="218">10</text>
+  <path class="rule" d="M630 244H868"/>
+  <text class="center" x="749" y="286">Maximum |Q| = <tspan class="bold">4</tspan></text>
+</svg>

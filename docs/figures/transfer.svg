@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-labelledby="title desc">
+  <title id="title">A sufficient route to convergence</title>
+  <desc id="desc">For one fixed order n near the lower endpoint, construct good signings on every sufficiently large multiple. For an arbitrary target N, keep N vertices from the next multiple. Restriction is proved. The required construction is open.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+  </style>
+  <rect class="bg" width="900" height="280" rx="16"/>
+  <text x="33" y="38" class="head">Start at a low score</text>
+  <text x="338" y="38" class="head">Cover all large multiples</text>
+  <text x="870" y="37" class="right bold rust">OPEN</text>
+  <path class="line" d="M344 106H856 M847 98L856 106L847 114"/>
+  <path class="neg" d="M124 106H268 M286 106H336"/>
+  <path class="neg" d="M327 97L337 106L327 115" style="stroke-dasharray:none"/>
+  <path class="line" d="M265 117L273 95 M277 117L285 95"/>
+  <circle cx="108" cy="106" r="12" class="ink"/>
+  <text x="108" y="82" class="bold center">n</text>
+  <text x="108" y="150" class="note center">Score near L</text>
+  <circle cx="354" cy="106" r="10" class="rust"/>
+  <circle cx="472" cy="106" r="10" class="rust"/>
+  <circle cx="590" cy="106" r="10" class="rust"/>
+  <circle cx="708" cy="106" r="10" class="rust"/>
+  <circle cx="826" cy="106" r="10" class="rust"/>
+  <text x="590" y="82" class="center">dn</text>
+  <text x="708" y="82" class="center">(d + 1)n</text>
+  <path class="line" style="stroke-dasharray:5 6" d="M655 108V160"/>
+  <path class="pos" d="M708 122V175H660 M671 165L660 175L671 185"/>
+  <path class="ink" d="M655 96L665 106L655 116L645 106Z"/>
+  <text x="640" y="182" class="right bold">Target N</text>
+  <text x="727" y="158" class="small teal bold">Restrict</text>
+  <text x="727" y="182" class="small teal bold">PROVED</text>
+  <path class="rule" d="M32 206H868"/>
+  <text class="center" x="450" y="248">Delete fewer than n vertices. The normalization factor tends to 1.</text>
+</svg>

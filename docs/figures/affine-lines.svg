@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-labelledby="title desc">
+  <title id="title">Two copies through a common site in the affine lift</title>
+  <desc id="desc">For q = 5 the three fibers have labels 1, 2 and 4. The line with slope 1 and intercept 0 visits sites 1, 2, 4. The line with slope 4 and intercept 4 visits sites 3, 2, 0. Only site 2 in the middle fiber is common.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+    .site { fill: #8297a9; }
+  </style>
+  <rect class="bg" width="900" height="350" rx="16"/>
+  <path class="rule" d="M458 25V325"/>
+  <text x="27" y="40" class="head">Three fibers, five sites each</text>
+  <text x="494" y="40" class="head">Two of the 25 lines</text>
+  <text x="52" y="83" class="center small">Site</text>
+  <text x="123" y="83" class="center bold">c = 1</text>
+  <path class="rule" d="M123 111V298"/>
+  <text x="257" y="83" class="center bold">c = 2</text>
+  <path class="rule" d="M257 111V298"/>
+  <text x="391" y="83" class="center bold">c = 4</text>
+  <path class="rule" d="M391 111V298"/>
+  <text x="52" y="123" class="center note">0</text>
+  <path class="rule" d="M86 117H420"/>
+  <text x="52" y="170" class="center note">1</text>
+  <path class="rule" d="M86 164H420"/>
+  <text x="52" y="217" class="center note">2</text>
+  <path class="rule" d="M86 211H420"/>
+  <text x="52" y="264" class="center note">3</text>
+  <path class="rule" d="M86 258H420"/>
+  <text x="52" y="311" class="center note">4</text>
+  <path class="rule" d="M86 305H420"/>
+  <path class="pos" d="M123 164L257 211L391 305"/>
+  <path class="neg" d="M123 258L257 211L391 117"/>
+  <circle cx="123" cy="117" r="6" class="site"/>
+  <circle cx="123" cy="164" r="12" class="teal"/>
+  <circle cx="123" cy="211" r="6" class="site"/>
+  <circle cx="123" cy="258" r="12" class="rust"/>
+  <circle cx="123" cy="305" r="6" class="site"/>
+  <circle cx="257" cy="117" r="6" class="site"/>
+  <circle cx="257" cy="164" r="6" class="site"/>
+  <circle cx="257" cy="211" r="12" class="ink"/>
+  <circle cx="257" cy="258" r="6" class="site"/>
+  <circle cx="257" cy="305" r="6" class="site"/>
+  <circle cx="391" cy="117" r="12" class="rust"/>
+  <circle cx="391" cy="164" r="6" class="site"/>
+  <circle cx="391" cy="211" r="6" class="site"/>
+  <circle cx="391" cy="258" r="6" class="site"/>
+  <circle cx="391" cy="305" r="12" class="teal"/>
+  <circle class="bg" cx="257" cy="211" r="5"/>
+  <text x="494" y="83">Site = b + ca  (mod 5)</text>
+  <path class="pos" d="M495 119H555"/>
+  <text x="570" y="126" class="bold">a = 1, b = 0</text>
+  <text x="570" y="157">Sites 1, 2, 4</text>
+  <path class="neg" d="M495 193H555"/>
+  <text x="570" y="200" class="bold">a = 4, b = 4</text>
+  <text x="570" y="231">Sites 3, 2, 0</text>
+  <path class="rule" d="M493 259H859"/>
+  <circle class="ink" cx="511" cy="296" r="12"/>
+  <circle class="bg" cx="511" cy="296" r="5"/>
+  <text x="541" y="290" class="bold">One shared site</text>
+  <text x="541" y="318" class="note">Site 2 in the middle fiber</text>
+</svg>

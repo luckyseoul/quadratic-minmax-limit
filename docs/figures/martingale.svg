@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="359" viewBox="0 0 900 359" role="img" aria-labelledby="title desc">
+  <title id="title">Two probabilities from the martingale grid</title>
+  <desc id="desc">The chance that the absolute grid value exceeds one half grows from zero to one. At step 240 it is 69.2 percent. The mass at the two endpoints totals 94.1 percent at step 420. The horizontal axis is steps in the auxiliary table, independent of graph order.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 23px; font-weight: bold; }
+    .small { font-size: 18px; }
+    .note { font-size: 18px; fill: #465e71; }
+    .bold { font-weight: bold; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .ink { fill: #183b56; }
+    .line { fill: none; stroke: #476175; stroke-width: 2; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    .paper { fill: #fff; }
+    .center { text-anchor: middle; }
+    .right { text-anchor: end; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .ink { fill: #c5dbee; }
+      .line { stroke: #aec7d8; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+      .paper { fill: #0d1a26; }
+    }
+  </style>
+  <rect class="bg" width="900" height="359" rx="16"/>
+  <!-- tails.txt rows 0 to 480, zero-based columns 192 and 383, divided by 10^10.
+       The two polylines follow the knots within 0.25 vertical units. -->
+  <text x="30" y="37" class="head">Probability in the auxiliary grid</text>
+  <path class="pos" d="M455 29H504"/>
+  <text x="518" y="36">|X| &gt; 1/2</text>
+  <path class="neg" d="M666 29H715"/>
+  <text x="729" y="36">|X| = 1</text>
+  <path class="rule" d="M92 281H841"/>
+  <text class="note right" x="76" y="287">0%</text>
+  <path class="rule" d="M92 230.75H841"/>
+  <text class="note right" x="76" y="236.75">25%</text>
+  <path class="rule" d="M92 180.5H841"/>
+  <text class="note right" x="76" y="186.5">50%</text>
+  <path class="rule" d="M92 130.25H841"/>
+  <text class="note right" x="76" y="136.25">75%</text>
+  <path class="rule" d="M92 80H841"/>
+  <text class="note right" x="76" y="86">100%</text>
+  <path class="rule" d="M92 281v7"/>
+  <text class="note center" x="92" y="309">0</text>
+  <path class="rule" d="M279.2 281v7"/>
+  <text class="note center" x="279.2" y="309">120</text>
+  <path class="rule" d="M466.4 281v7"/>
+  <text class="note center" x="466.4" y="309">240</text>
+  <path class="rule" d="M653.6 281v7"/>
+  <text class="note center" x="653.6" y="309">360</text>
+  <path class="rule" d="M747.2 281v7"/>
+  <text class="note center" x="747.2" y="309">420</text>
+  <path class="rule" d="M840.8 281v7"/>
+  <text class="note center" x="840.8" y="309">480</text>
+  <path class="rule" stroke-dasharray="4 5" d="M466.4 142V281 M747.2 92V281"/>
+  <polyline class="pos" points="92,281 145.04,280.75 152.84,279.87 162.2,277.53 166.88,275.63 176.24,271.11 185.6,265.74 196.52,260.19 202.76,257.44 209,254.01 213.68,252.1 221.48,247.76 229.28,244.77 235.52,240.41 243.32,235.81 249.56,230.86 265.16,220.2 276.08,213.45 288.56,206.25 301.04,199.79 316.64,192.61 347.84,179.55 379.04,167.87 432.08,151.18 563.12,115.53 575.6,112.43 586.52,110.35 602.12,105.98 609.92,104.55 619.28,104.06 627.08,101.24 636.44,96.36 650.48,89.91 673.88,82.45 678.56,80.51 681.68,80.08 687.92,80.01 840.8,80"/>
+  <polyline class="neg" points="92,281 439.88,280.96 549.08,280.58 625.52,279.08 638,277.75 647.36,275.85 659.84,272.03 667.64,268.99 670.76,267.4 673.88,265.3 677,261.94 678.56,259.41 680.12,256.19 681.68,251.66 683.24,245.99 684.8,238.57 686.36,229.82 692.6,186.78 697.28,155.45 700.4,133.44 701.96,123.39 703.52,115.25 705.08,109.5 706.64,105.65 708.2,103.89 709.76,103.16 712.88,102.72 731.6,95.1 742.52,92.58 748.76,91.57 756.56,89.18 775.28,88.46 794,87.17 803.36,86.1 826.76,84.87 839.24,83.16 840.8,80"/>
+  <circle class="teal" cx="466.4" cy="141.91" r="7"/>
+  <text class="bold" x="369" y="124">69.2%</text>
+  <path class="rust" d="M747.2 84l8 8-8 8-8-8z"/>
+  <text class="bold" x="769" y="124">94.1%</text>
+  <text x="466" y="340" class="center">Time step</text>
+</svg>
