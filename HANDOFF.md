@@ -1,3 +1,36 @@
+## 2026-12-14 — Replication below one half
+
+The original MO limit is OPEN. Local parent
+`ae129417da3e27beb4c23294a2924ccaae854316`.
+[Draft for independent review](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md).
+
+* Full recovery of the old vector score is avoidable. Equations
+  (1) and (10) give selected sources whose scalar scores are preserved
+  asymptotically at all multipliers $d\ge n^4$ with a fixed gap below
+  one half. No selection of unrestricted minimizers is claimed.
+* For arbitrary sources, including actual minimizers, (11) controls
+  each new energy by its old cell means and a variance cost. The
+  cost at zero means in (13) is already at least the best upper
+  bound obtained from the projected residual alone. Applying (13)
+  repeatedly is insufficient. A comparison reaching the unrestricted
+  lower endpoint or a separation of actual endpoints remains open.
+* Review the binned orbit bound at a cut in Section 1, the use of
+  coordinate accuracy in Section 2, the order of the coarse and fine
+  thresholds in Section 3.3 and the random placement in Section 5.
+  The corner rows are selected after the shuffle. The input columns
+  must be fixed before it. Placement and switches are independent
+  of the shuffle before imposing their simultaneous good events.
+* Reused the December 12 pair construction and December 13 noise
+  identity. Checked the worktree, five heads, two tags, three reset
+  commits, proposition audit and five indexed archives for the
+  replication, sparse sampling and variance comparisons. The previous
+  orthogonal and Fourier results concern different lifts.
+* Scratch stage `edf91b078c39` checked the five-cycle polynomial and
+  all 32 sign values, (7) including pair edges on 384 integer inputs,
+  and the two projection identities on 256 inputs. These are algebra
+  checks only. The proof has no finite certificate for the limiting
+  entropy and probability estimates.
+
 ## 2026-12-14 — Mixed directions in the quadratic Fourier lift
 
 The original MO limit is OPEN. Local parent commit

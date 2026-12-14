@@ -2,6 +2,18 @@
 
 Updated 2026-12-14. The original MO limit is OPEN.
 
+**Replication below one half, pending review.** The
+[replication proof](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
+constructs complete signings that transport the entire old normalized
+linear action on repeated spins with vanishing operator error. Selected
+sources and enlargements approach the same score strictly below $1/2$,
+while the source vector score stays strictly above $1/2$. Section 5
+compares every source to every sufficiently large multiplier with
+a charge strictly below one times the within-cell variance in the
+doubled normalization. For minimizers the charge at zero means alone
+prevents this bound from proving convergence without further input.
+There is no new unconditional numerical bound here.
+
 **Fourier lifts, pending review.** In the
 [quadratic Fourier construction](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md),
 mixed-direction signs recover every real correlation matrix as the
