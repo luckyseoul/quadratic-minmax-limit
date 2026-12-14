@@ -1,0 +1,61 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 23,
+  "input_manifest_sha256": "e9cf0e737c8e44e98e11055bf87ec1eff7fb98cd76b7471b567f09c1aa964186",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "env",
+        "PATH=/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/bin:/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/mono/usr/bin:/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/pwsh:/usr/local/bin:/usr/bin:/bin",
+        "MONO_PATH=/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/mono/usr/lib/mono/4.5",
+        "MONO_CFG_DIR=/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/mono/etc",
+        "MONO_GAC_PREFIX=/tmp/qml-soulkiller-20261214.cRW6C3rd/legacy/mono/usr",
+        "POWERSHELL_TELEMETRY_OPTOUT=1",
+        "POWERSHELL_UPDATECHECK=Off",
+        "DOTNET_CLI_TELEMETRY_OPTOUT=1",
+        "PYTHONUSERBASE=/home/nick/.local",
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "2",
+        "--dist=load",
+        "tests/test_order16_scratch_integration.py::test_powershell_sources_parse_and_output_helper_preserves_files",
+        "tests/test_order16_scratch_integration.py::test_legacy_csharp_tools_compile_and_help_does_not_launch_a_hunt"
+      ],
+      "exit_code": 0,
+      "seconds": 2.0564810119976755,
+      "started_utc": "2026-12-14T02:57:06.708116+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n..                                                                       [100%]\n2 passed in 1.72s\n",
+      "timeout": 80
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 2
+}
