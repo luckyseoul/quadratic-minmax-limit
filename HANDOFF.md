@@ -1,3 +1,24 @@
+## 2026-12-14 — Coupling the old spins to the new field
+
+The original MO limit is OPEN. The [signed-disagreement draft](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)
+after 7fd47e1 keeps the old edges. Given $(X-Y)/2$, the centered
+parts of $X,Y$ coincide. Apply the opposite roundings of e5479ab to
+the common coordinates, charge the information in that difference,
+then take a simultaneous bound over new spins. This gives (1) for
+extensions. Separately, (2) recovers an exact maximum and minimum
+from their signed difference up to at most one bit.
+[14 exact checks](evidence/signed_disagreements_20261214/result.json)
+on Soulkiller include every pair and subset through order five up
+to switching, a two-choice fiber and the numerical margins. The
+[manifest](evidence/signed_disagreements_20261214/inputs.json) pins
+the inputs. Review the uniform restriction in (6) and the conditional
+entropy accounting in (8).
+
+The field estimate (10) still allows a linear response in $n$ to a
+single row. A neutral extension needs control at $t\sqrt n$ after
+subtracting the old deficits. The sufficient large-multiple comparison
+and its quantifiers are below.
+
 ## 2026-12-14 — Rounding old and new edges with a chosen subspace
 
 The original MO limit is OPEN. The [draft after e5479ab](evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md)

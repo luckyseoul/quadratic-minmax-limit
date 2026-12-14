@@ -9,6 +9,14 @@ No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
 
+**Coupling to the field, pending review.** The
+[signed-disagreement bound](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)
+improves the eventual one-vertex cost to $0.9544n$ and the cost of
+$t\to\infty$, $t=o(n)$ to $(\sqrt{2/\pi}-0.0073)n\sqrt t$,
+still above the neutral scale. Its independent finite-order decoder
+shows that the signed difference determines a maximum and minimum
+uniquely at even order and up to one bit at odd order.
+
 **All-order packing, pending review.** The
 [rounding proof](evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md)
 gives an extension estimate (8) with the subspace chosen after seeing
