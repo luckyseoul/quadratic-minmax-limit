@@ -1,3 +1,30 @@
+## 2026-12-14 — A lower bound and a comparison with the sign fixed
+
+The original MO problem is OPEN. After 806b2de the new drafts give
+$0.4552<L\le H<0.499886$. The reviewed interval in CORE is unchanged.
+The [centered field proof](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
+uses the Gaussian test of Rob Sneiderman with Astra 6.3 and evaluates
+the term lost on averaging the two signs. The [terminal decision](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
+integrates out the seed and extends the decision into negative first
+coordinates. Both notes pin the upstream sources. The
+[receipt](evidence/centered_fields_20261214/result.json) on Soulkiller
+records 13 finite checks and a rational lower endpoint above 0.45522345
+for the test score with [these inputs](evidence/centered_fields_20261214/inputs.json).
+
+**Review priorities.** Check the reduction to triangles in (2)–(3),
+the atom at the start of the decreasing part of the weight, and the
+upper chord estimates in (3) of the terminal calculation. The tests
+use only the standard library for the enclosures. No fitted numerical
+profile or simulation is used as a proof.
+
+**Next comparison.** Equation (6) in the centered field note works
+even when the complement has fixed the required sign. For $t=o(N)$
+it does not yet recover the $t\sqrt N$ scale of the price test below.
+To reach that scale the cross edges between the two sets must
+contribute. In particular a comparison using random replacement
+rows must account for the choices the remaining spins can make
+after seeing those rows.
+
 ## 2026-12-14 — A local test for oscillation
 
 The MO problem remains OPEN. After a58401a, the

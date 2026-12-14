@@ -4,8 +4,19 @@ Updated 2026-12-14. The original MO limit is OPEN.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
-December drafts would narrow this to $0.4153<L\le H<0.499886$.
+December drafts would narrow this to $0.4552<L\le H<0.499886$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**Improved lower bound, pending review.** The
+[fixed orientation formula](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
+retains the signed triangle contribution in the Gaussian argument
+of Rob Sneiderman with Astra 6.3. Equation (4) optimizes all the
+orthonormal functions for a prescribed mean. Our
+[change to the terminal decision](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
+gives $g>0.4552$ and $h>0.19$. The [integer calculation](evidence/centered_fields_20261214/result.json)
+encloses the scalar quantities. The graph expansion and limiting
+argument await independent review. For $t=o(N)$ the resulting
+deletion estimate (6) still has scale $t^{3/2}$.
 
 **A local comparison, pending review.** The
 [vertex price draft](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
@@ -35,7 +46,7 @@ for $H$ with a remaining term on lines of small coefficients.
 The [finite checks](evidence/affine_allocations_20261214/result.json)
 do not bound that term.
 
-**Improved lower bound, pending review.** The [martingale construction](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+**Earlier lower bound, pending review.** The [martingale construction](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
 gives a new coefficient $G>0.4153$ for the lower bound and the
 December 13 deletion comparison. The [integer receipt](evidence/martingale_grid_20261214/result.json)
 certifies the integral estimate. Independent review of the realization

@@ -1,0 +1,126 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 7,
+  "input_manifest_sha256": "00490a32609d604f897828915599f432951a1a5ff1aab1060410f8eebee47c19",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "8",
+        "--dist=load",
+        "tests/test_centered_fields.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.7076,
+      "started_utc": "2026-12-14T22:34:24.040667+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.............                                                            [100%]\n13 passed in 2.30s\n",
+      "timeout": 180
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "scripts/centered_fields.py"
+      ],
+      "exit_code": 0,
+      "output": {
+        "B_upper": "0.0014947644534405151583",
+        "N": 4096,
+        "g_lower": "0.4552234557466394987968",
+        "intervals": {
+          "E0": [
+            "0.0013728115282413204432",
+            "0.0013728115526411840278"
+          ],
+          "K1": [
+            "0.5968461264991291232204",
+            "0.5968461265007664450008"
+          ],
+          "Kc": [
+            "0.3858108681647961089454",
+            "0.3858108683294074401318"
+          ],
+          "Kprime_c": [
+            "0.4580130143834374050505",
+            "0.4580130149008622430624"
+          ],
+          "X": [
+            "0.0000137862598921490218",
+            "0.0000137862685225296117"
+          ],
+          "Y": [
+            "0.0044662166187378582572",
+            "0.0044662167082671606254"
+          ],
+          "b": [
+            "0.7368299117655748798673",
+            "0.7368299135673403873316"
+          ],
+          "base": [
+            "0.4551046219875460242656",
+            "0.4551046231010380604319"
+          ],
+          "coefficient": [
+            "0.6034949887676221979804",
+            "0.6034949894449039809782"
+          ],
+          "h": [
+            "0.1907656138325395684630",
+            "0.1907656138387962129510"
+          ],
+          "q": [
+            "0.6176522080883426694368",
+            "0.6176522080891944155616"
+          ],
+          "s": [
+            "0.4606196439130746497340",
+            "0.4606196441096041386928"
+          ],
+          "sigma": [
+            "0.2322236098493751720548",
+            "0.2322236155697813224059"
+          ]
+        },
+        "normal_step": "1/1000",
+        "panels": 512,
+        "units": "decimal endpoints rounded outwards"
+      },
+      "seconds": 14.9232,
+      "started_utc": "2026-12-14T22:34:26.750743+00:00",
+      "stderr": "",
+      "timeout": 180
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 8
+}

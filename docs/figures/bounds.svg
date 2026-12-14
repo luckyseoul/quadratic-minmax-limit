@@ -62,10 +62,10 @@
   <text x="299" y="80" class="small bold">0.325853…</text>
   <text x="842" y="80" class="small right bold">1/2</text>
   <g class="draft">
-    <path d="M577.736 171H841.644" stroke-dasharray="14 6"/>
-    <circle class="bg" cx="577.736" cy="171" r="8" stroke-width="4"/>
+    <path d="M702.224 171H841.644" stroke-dasharray="14 6"/>
+    <circle class="bg" cx="702.224" cy="171" r="8" stroke-width="4"/>
     <circle class="bg" cx="841.644" cy="171" r="8" stroke-width="4"/>
   </g>
-  <text x="578" y="149" class="small bold">0.4153</text>
+  <text x="702" y="149" class="small center bold">0.4552</text>
   <text x="842" y="149" class="small right bold">0.499886</text>
 </svg>

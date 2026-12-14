@@ -48,7 +48,7 @@ Let $L=\liminf_n\alpha_n$ and $H=\limsup_n\alpha_n$. Convergence means
 row shows where both would lie if the December 14 drafts pass review.
 A hollow circle excludes the endpoint and a filled circle includes it.
 
-![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4153 and 0.499886.](docs/figures/bounds.svg)
+![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4552 and 0.499886.](docs/figures/bounds.svg)
 
 **Reviewed.** [CORE §§4–6](CORE.md#4-a-uniform-gaussian-lower-bound)
 gives $B_\infty\le L\le H\le1/2$. The plot uses the explicit, slightly
@@ -57,9 +57,9 @@ The [infinite hierarchy](evidence/NOTE_2026-09-24_TIE_RESOLVED_INFINITE_LADDER.m
 defines $B_\infty$ as a supremum. It gives $B_2\approx 0.3258669876$
 at two steps, and $B_\infty\gt B_2$.
 
-**Pending independent review.** The [martingale lower bound](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
+**Pending independent review.** The [two-coordinate lower bound](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
 and [directed shuffle upper bound](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
-give $0.4153\lt L\le H\lt 0.499886$. The finite checks verify parts of
+give $0.4552\lt L\le H\lt 0.499886$. The finite checks verify parts of
 each argument. The passages to arbitrarily large orders still need review.
 
 ## What would prove convergence
@@ -81,10 +81,29 @@ and [the missing construction](HANDOFF.md).
 
 ## Inside the December 14 drafts
 
-### Lower bound · from real values to signs
+### Lower bound · when a second coordinate changes the spin
 
 The lower bound needs a way to find a high-scoring spin assignment
-against **every** signing. The argument uses a martingale, a random
+against **every** signing. Start with the
+[Gaussian test of Rob Sneiderman with Astra 6.3](https://github.com/Robby955/mo-413935-research/blob/bc7206c82f0eae586bc1b2a97275d2ecba597001/paper/terminal_flip.tex).
+The first coordinate $G$ sets a threshold. Draw a seed uniformly
+between $-1$ and $1$. Choose spin $+1$ if the seed is below the
+threshold and $-1$ if it is above. A second coordinate $W$ can
+override this decision in two small regions.
+
+![The original threshold rises from minus one to plus one. In the upper rectangle the new rule always chooses plus, and in the reflected rectangle it always chooses minus. Everywhere else it keeps the threshold rule.](docs/figures/terminal-region.svg)
+
+Our [decision rule](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
+uses the rectangles shown. Averaging over the seed gives an explicit
+cost for changing the decision. The [integer calculation](evidence/centered_fields_20261214/result.json)
+puts the resulting score above $0.4552$. The
+[graph argument](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
+explains how that score gives a bound at large orders and how signed
+triangles affect the two possible orientations.
+
+### Earlier lower bound · from real values to signs
+
+The earlier argument uses a martingale, a random
 process whose next value has conditional mean equal to its current
 value. The plot tracks two probabilities in the
 [auxiliary probability table](evidence/martingale_grid_20261214/tails.txt)

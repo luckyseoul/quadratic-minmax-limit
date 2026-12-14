@@ -1,0 +1,9 @@
+{
+  "CORE.md": "b438a58c44f7eb5b0f4d6d098df10ecb6d6d050f4c74dfeaa011fe6a900c6e1c",
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-14_CENTERED_FIELDS.md": "54895550e0cf47bccc3062c056eb3029fc213c3a99bbf68ca23dd04c9cc713a6",
+  "evidence/NOTE_2026-12-14_TERMINAL_REGION.md": "ac3f2a2374bc18bc06e033e6803c239ec880cf86381ceb1462753c90f91ca771",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/centered_fields.py": "9c29fe295635a827e69a402ebcacbb38101278a8241ff89fddf14eb555344e42",
+  "tests/test_centered_fields.py": "fe7909d1cfd5c1deab7ea245df8716edcc3897759f69722954eb8c25ea5b9cd3"
+}

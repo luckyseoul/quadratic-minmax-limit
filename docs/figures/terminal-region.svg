@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="386" viewBox="0 0 900 386" role="img" aria-labelledby="title desc">
+  <title id="title">Two stages of the spin decision</title>
+  <desc id="desc">Left, a seed of 0.7 lies above the threshold for G equal to 0.45 and gives a negative spin. Right, W equal to 3.6 places this point in the positive rectangle and changes the spin to plus one. Outside both rectangles the first choice stands.</desc>
+  <style>
+    text { font: 19px "Liberation Sans", Arial, sans-serif; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 22px; font-weight: bold; }
+    .note { font-size: 17px; fill: #465e71; }
+    .grid { stroke: #c4d2dc; fill: none; stroke-width: 1.5; }
+    .axis { stroke: #50687c; fill: none; stroke-width: 1.7; }
+    .line { stroke: #006e67; stroke-width: 4; fill: none; stroke-linejoin: round; }
+    .plus { fill: #006e67; font-weight: bold; }
+    .minus { fill: #a13d18; font-weight: bold; }
+    .pos { fill: #006e67; fill-opacity: 0.14; stroke: #006e67; stroke-width: 2; }
+    .neg { fill: #a13d18; fill-opacity: 0.12; stroke: #a13d18; stroke-width: 2; stroke-dasharray: 8 4; }
+    .point { fill: #304aa1; stroke: #f5f8fa; stroke-width: 2; }
+    .guide { stroke: #304aa1; stroke-dasharray: 4 4; fill: none; stroke-width: 1.5; }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #b3c9d9; }
+      .grid { stroke: #394f62; }
+      .axis { stroke: #aec7d8; }
+      .plus { fill: #5adbc5; }
+      .minus { fill: #ffad78; }
+      .line { stroke: #5adbc5; }
+      .pos { fill: #5adbc5; stroke: #5adbc5; }
+      .neg { fill: #ffad78; stroke: #ffad78; }
+      .point { fill: #acc5ff; stroke: #121f2d; }
+      .guide { stroke: #acc5ff; }
+    }
+  </style>
+  <rect class="bg" width="900" height="386" rx="16"/>
+  <text class="head" x="26" y="35">1   Compare the seed to the curve</text>
+  <text class="head" x="474" y="35">2   Check for an override</text>
+  <path class="grid" d="M450 19V320 M56 88H416 M56 264H416 M136 88V264 M336 88V264 M478 77H838 M478 275H838 M558 77V275 M758 77V275"/>
+  <path class="axis" d="M56 176H416 M236 75V277 M478 176H838 M658 64V287"/>
+  <g class="note">
+    <text class="note end" x="49" y="94">1</text>
+    <text class="note end" x="49" y="270">−1</text>
+    <text class="note mid" x="236" y="65">Seed</text>
+    <text class="note mid" x="136" y="294">−1</text>
+    <text class="note mid" x="336" y="294">1</text>
+    <text class="note" x="422" y="182">G</text>
+    <text class="note" x="665" y="61">W</text>
+    <text class="note end" x="644" y="70">4.5</text>
+    <text class="note" x="668" y="296">−4.5</text>
+    <text class="note mid" x="558" y="301">−1</text>
+    <text class="note mid" x="758" y="301">1</text>
+    <text class="note" x="845" y="182">G</text>
+  </g>
+  <path class="line" d="M56 264H112.2L119.2 255.64 134.8 243.32 163.3 223.784 236 176 308.7 128.216 337.2 108.68 352.8 96.36 359.8 88H416"/>
+  <text class="minus" x="84" y="131">Choose −1</text>
+  <text class="plus" x="286" y="229">Choose +1</text>
+  <path class="guide" d="M236 114.4H281V176 M658 96.8H703V176"/>
+  <circle class="point" cx="281" cy="114.4" r="6.5"/>
+  <rect class="pos" x="598" y="77" width="183.8" height="33" rx="1"/>
+  <rect class="neg" x="534.2" y="242" width="183.8" height="33" rx="1"/>
+  <text class="plus" x="791" y="101">+1</text>
+  <text class="minus end" x="525" y="266">−1</text>
+  <circle class="point" cx="703" cy="96.8" r="6.5"/>
+  <text class="note" x="512" y="151">Keep first choice</text>
+  <path class="grid" d="M26 318H874"/>
+  <circle class="point" cx="37" cy="351" r="7"/>
+  <text x="57" y="358">G = 0.45, seed = 0.7</text>
+  <text class="minus" x="257" y="358">First choice −1</text>
+  <text x="478" y="358">W = 3.6</text>
+  <text class="plus" x="606" y="358">Final choice +1</text>
+</svg>
