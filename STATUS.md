@@ -8,6 +8,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.499886$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Random restrictions, pending review.** The
+[walk estimate](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md)
+controls both orientations for uniform subsets up to a small fixed
+fraction of the host. In (8) the small-block coefficient for
+$(m_N-m_{N-t})/t^{3/2}$ is at least $2\sqrt{2/\pi}/3-o(1)$ when
+$t\to\infty$ and $t=o(N)$. Equation (9) rules out the average
+one-vertex deletion shortcut for general near-minima. The
+[13 finite checks](evidence/walk_restrictions_20261214/result.json)
+test the walk and pressure identities. Best deletion on exact
+minimizers remains a separate question.
+
 **Improved lower bound, pending review.** The
 [fixed orientation formula](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
 retains the signed triangle contribution in the Gaussian argument

@@ -1,6 +1,31 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-14 — Typical restriction and a failed deletion shortcut
+
+After 90976f6 the [walk proof](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md)
+gives a small-block gain $m_N-m_{N-t}\ge(0.531923\ldots-o(1))t^{3/2}$
+for $t\to\infty$, $t=o(N)$. The exact coefficient is
+$2\sqrt{2/\pi}/3$. This is a bound for a difference of minima.
+It does not apply to $m_t/t^{3/2}$. Equation (7) reaches fixed small
+retained fractions, extending September's uniform sampling bound.
+The [13 finite checks](evidence/walk_restrictions_20261214/result.json)
+on [these inputs](evidence/walk_restrictions_20261214/inputs.json)
+include all ordered three-vertex draws from every order-four signing.
+
+**What to skip.** Equation (9) disproves the average three-quarter
+deletion estimate for general asymptotically optimal signings. It
+also fails for their actual slowly cooled Gibbs laws. The argument
+uses the stopping time only to find a state before threshold crossing.
+It never conditions the last uniform subset on survival.
+
+**What to test.** Under oscillation, (12) would force a large entropy
+cost on *every* row of certain exact pressure minimizers. Look for
+a reason specific to optimizing **all** entries that rules out this
+simultaneous condition. A mean over general near-minimizers cannot
+supply this. The alternative test (9) in the vertex price note
+still allows designing the new rows jointly.
+
 ## 2026-12-14 — A lower bound and a comparison with the sign fixed
 
 The original MO problem is OPEN. After 806b2de the new drafts give

@@ -29,22 +29,20 @@ rows. Quantifiers matter. The two biased orders can differ and one
 replacement must work simultaneously against every remaining spin.
 See the [finite comparisons](evidence/vertex_prices_20261214/result.json).
 
-**Current attempt, 14 December.** Use the actual symmetric pressure
-minimum and remove one vertex at the same raw inverse temperature.
-The exact ratio of deleted to full partition functions is the full
-Gibbs expectation of the hyperbolic secant of the incident field.
-The needed statement is a bound on the log of that expectation after
-accounting for the change of normalization with order. The
-[September row comparison](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md)
-bounds the row cost from above. The [cavity counterexample](evidence/NOTE_2026-09-05_FULL_ROW_CAVITY_COUNTEREXAMPLE.md)
-concerns arbitrary cavity measures and does not settle the actual
-optimizer. Check the order change and the contribution of rare spins
-before drawing any conclusion from a mean field.
+**Exact pressure minimum, 14 December.** [The walk note, §4](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#4-the-remaining-pressure-test-on-exact-minimizers)
+uses a fixed raw inverse temperature on each window. Under
+oscillation, (12) forces the deletion cost to be small on every
+row at certain exact minima. The [September row comparison](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md)
+and [entropy identity](evidence/NOTE_2026-09-05_QUARTIC_PROFILE_ROW_RESET.md)
+alone do not preclude that. A next step must use the choice of
+the vertex or a property specific to exact optimization.
 
 ## What to reuse or put aside
 
 | Attempt | What was obtained | What would change the conclusion |
 | --- | --- | --- |
+| Average deletion near the minimum | [Counterexample (9)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#3-what-this-rules-out-for-deleting-one-vertex) for complete signings, including the actual Gibbs law. The arbitrary-cavity example from September is unnecessary. | Best vertex or exact minimizer. A universal average bound on near-minimizers is false. |
+| Uniform draws from a host | [Walk estimate (1)–(8)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md) replaces the small-sample total variation argument. [13 checks](evidence/walk_restrictions_20261214/result.json) on [hashed inputs](evidence/walk_restrictions_20261214/inputs.json). The first harness used a float for an empty walk. The corrected one is rational throughout. | Selection exploiting the host is needed to find exceptional low-score sets with few draws. Increasing the count of uniform draws subexponentially cannot evade (7). |
 | Fixed sign, centered Gaussian test, `5051c31` | [Two-root expansion and exact optimization at a fixed mean](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md). The deletion gain has order $t^{3/2}$ for $t=o(n)$. | A bound for the interaction of retained and deleted spins on the larger scale $t\sqrt n$. Improving the fixed coefficient alone cannot supply this. |
 | Two-coordinate score, `5051c31` | [Rational lower endpoint above 0.45522345](evidence/centered_fields_20261214/result.json) on [these inputs](evidence/centered_fields_20261214/inputs.json). [Draft and upstream credit](evidence/NOTE_2026-12-14_TERMINAL_REGION.md). | Independent review of the signed expansion and analytic inequalities. The exploratory GPU value near 0.4578 used noncumulative probabilities and is discarded. The corrected finite grid did not reach the analytic bound. |
 | Menus of whole rows, `578525c` | [Signed disagreement](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md) reduces the extension cost to a constant times $n\sqrt t$. | Use each spin's deficit to change the order of the cost. The old worst-case estimate is too large. |
