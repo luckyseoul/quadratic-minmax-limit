@@ -19,15 +19,17 @@ from __future__ import annotations
 import json
 import math
 import sys
+from fractions import Fraction
 
 
 def closed_form(q: int) -> int:
     n = q + 1
-    best = 0.0
+    best = Fraction(0)
     for r in (1, 3):
-        vals = [n * (q + k * k - 4) / (4 * k) for k in range(r, 4 * int(math.isqrt(q)) + 8, 4)]
+        vals = [Fraction(n * (q + k * k - 4), 4 * k) for k in range(r, 4 * math.isqrt(q) + 8, 4)]
         best = max(best, min(vals))
-    u = math.floor(best + 1e-9)
+    # This is an upper certificate, so its rational floor must be exact.
+    u = best.numerator // best.denominator
     return u if u % 2 == 1 else u - 1
 
 

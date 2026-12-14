@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import shutil
 import subprocess
 import sys
@@ -104,6 +105,20 @@ def test_c54_witness_attains_the_ceiling():
     assert abs(_q_exact(pl.paley(53), x)) == 189 == pc.ceiling(53)
 
 
+def test_signed_equivalence_to_negative_covers_the_absolute_c62_bound():
+    # The sparse-defect run excludes a positive target. The signed
+    # permutation makes that exclusion apply to the negative target too.
+    for q in (13, 61, 101):
+        C = pl.paley(q)
+        chi = pl.chi_table(q)
+        nu = next(i for i in range(1, q) if chi[i] == -1)
+        permutation = [0] + [1 + (nu * j) % q for j in range(q)]
+        signs = np.ones(q + 1, dtype=np.int64)
+        signs[0] = -1
+        transformed = C[np.ix_(permutation, permutation)] * np.outer(signs, signs)
+        assert np.array_equal(transformed, -C)
+
+
 def test_witness_receipts_and_c102_exact_value():
     rows = json.loads((RECEIPTS / "witnesses.json").read_text())
     got = {}
@@ -156,13 +171,21 @@ def test_defect_solver_controls(tmp_path):
     exe = tmp_path / "defect"
     subprocess.run(["gcc", "-O2", "-o", str(exe), str(SCRIPTS / "defect.c")], check=True)
 
-    def solutions(*args: int) -> int:
-        out = subprocess.run([str(exe), *map(str, args)], capture_output=True, text=True, check=True).stdout
+    def solutions(*args: int, stop_after_first: bool = False) -> int:
+        env = dict(os.environ)
+        env.pop("FIRST", None)
+        env.pop("SECOND_SIGN", None)
+        if stop_after_first:
+            env["FIRST"] = "1"
+        out = subprocess.run([str(exe), *map(str, args)], env=env,
+                             capture_output=True, text=True, check=True).stdout
+        if stop_after_first and "SOLUTION x=" in out:
+            return 1
         return int(out.strip().split("solutions_found=")[1])
 
     # patterns that occur: C18 maximiser {1:6, 5:12}; C38 maximiser {1:2, 5:27, 9:9}
-    assert solutions(17, 5, -1, 6) > 0
-    assert solutions(37, 5, -1, 2, 1, 9) > 0
+    assert solutions(17, 5, -1, 6, stop_after_first=True) > 0
+    assert solutions(37, 5, -1, 2, 1, 9, stop_after_first=True) > 0
     # order 62, first of the two patterns at Q = 235: no solution (the second pattern takes minutes; see receipt)
     assert solutions(61, 7, 2, 1, -1, 2, 1, 9) == 0
     receipt = json.loads((RECEIPTS / "c62_exclusion.json").read_text())

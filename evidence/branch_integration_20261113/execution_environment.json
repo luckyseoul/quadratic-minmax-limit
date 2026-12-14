@@ -1,0 +1,20 @@
+{
+  "schema": "execution_environment_addendum_v1",
+  "scope": "Environment retained from the executed validation driver; no new execution",
+  "driver": "executed_validation_driver.py",
+  "base_environment": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "FIRST": null,
+    "SECOND_SIGN": null
+  },
+  "command_overrides": {
+    "c62_second_plus": {"SECOND_SIGN": "1", "FIRST": null},
+    "c62_second_minus": {"SECOND_SIGN": "-1", "FIRST": null}
+  },
+  "raw_receipts_unchanged": true,
+  "convergence_proved": false
+}

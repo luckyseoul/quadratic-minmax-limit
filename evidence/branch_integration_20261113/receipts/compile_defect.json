@@ -1,0 +1,23 @@
+{
+  "command": [
+    "gcc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "scripts/parity_ceiling/defect.c",
+    "-o",
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/defect"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": ".",
+  "elapsed_seconds": 0.11377041396917775,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "compile_defect",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:47.269078+00:00",
+  "stderr": "",
+  "stdout": "",
+  "timeout_seconds": 60,
+  "worker_budget": 1
+}

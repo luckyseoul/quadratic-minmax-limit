@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "-rs",
+    "tests/test_order16_scratch_integration.py",
+    "--junitxml=/tmp/qml-branch-merge-20261113.Wo0UXp06/receipts/order16.xml"
+  ],
+  "convergence_proved": false,
+  "elapsed_seconds": 0.7939017540193163,
+  "exit_code": 0,
+  "host_cpus": 16,
+  "input_manifest_sha256": "e95532460eea16193efabf4ba203fbb7fbb680dee5378c8cf3e6454f06f4af8f",
+  "name": "order16_software_regressions",
+  "schema": "scoped_external_branch_check_v1",
+  "source_commit": "406e7f85523fffef36683046dfba7c7d695af8f2",
+  "started_utc": "2026-11-13T02:26:15.568330+00:00",
+  "stderr": "",
+  "stdout": "..........ss                                                             [100%]\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_order16_scratch_integration.py:94: PowerShell runtime unavailable; no PowerShell execution claimed\nSKIPPED [1] tests/test_order16_scratch_integration.py:115: Mono compiler/runtime unavailable; no C# execution claimed\n10 passed, 2 skipped in 0.59s\n",
+  "worker_budget": 1
+}

@@ -1,8 +1,13 @@
-# Conference parity ceiling: Φ(C54) = 189, Φ(C102) = 501, Φ(C62) = 229, and no uniform Paley gap
+# Conference parity ceiling: Φ(C54) = 189, Φ(C102) = 501, Φ(C62) = 229, and no uniform spectral gap for the full prime Paley family
 
-**Status:** draft session note (2026-11-11), independent review pending.
+**Status:** session note (2026-11-11), with AI analytic/code integration
+review completed on 2026-11-13. The targeted external suite passed 69 tests,
+and both large order-62 exclusion cases were reproduced with their original
+node counts and zero solutions. Independent human review and formal
+verification are not claimed; see the linked review and execution receipts.
 Lemma 1, Theorem 2 and Theorem 4 are proved below (elementary). §3 holds
-exact finite certificates. §5 is witnesses only. The original MO limit is
+exact finite certificates, with order 62 relying on the reviewed custom
+search and its external reproduction. §5 is witnesses only. The original MO limit is
 OPEN. Nothing here bounds any `m_n` from below, nothing is a cross-order
 statement about `m_n`, and nothing is entered in `src/original_mo_status.py`.
 
@@ -38,15 +43,20 @@ Notation: `C` a symmetric conference matrix of order `n = q + 1`
 all `h_i` are odd and congruent to each other modulo 4. Flipping one
 coordinate of `x` moves every field to the other class.
 
-*Proof.* Put `D = diag(x) C diag(x)`; it is a symmetric conference matrix
+*Proof.* First `n` is even: `C` has eigenvalues `+sqrt(q)` and `-sqrt(q)`
+and trace zero, so their multiplicities agree. Put
+`D = diag(x) C diag(x)`; it is a symmetric conference matrix
 with row sums `h_i`. For `i ≠ j`, `0 = (D²)_ij = Σ_{k≠i,j} D_ik D_jk`. For
 `u, v ∈ {±1}`, `uv ≡ u + v − 1 (mod 4)`. Summing over the `n − 2` values of
 `k`,
 
     0 ≡ (h_i − D_ij) + (h_j − D_ji) − (n − 2) = h_i + h_j − 2 D_ij − (n − 2)   (mod 4).
 
-`2 D_ij ≡ 2` and `n ≡ 2 (mod 4)`, so `h_i + h_j ≡ 2 (mod 4)`; both are odd,
-hence `h_i ≡ h_j (mod 4)`. Flipping `x_k` changes `h_i` by `∓2 D_ik` for
+Thus `h_i + h_j ≡ n (mod 4)`. If `n>2`, comparing pairs with one common
+index shows that all fields are congruent. They are odd since each is a
+sum of `n-1` signs, so this also proves `n ≡ 2 (mod 4)`. At `n=2` the
+two fields are equal to the same sign and the claim is immediate.
+Flipping `x_k` changes `h_i` by `∓2 D_ik` for
 `i ≠ k` and negates `h_k`; each is a shift by `2 (mod 4)`. ∎
 
 Proposition 15.762 states this for `n = p² + 1` using `8 | n − 2`; only
@@ -70,7 +80,14 @@ Equality `Q_C(x) = F(κ)` holds iff every field is `κ − 2` or `κ + 2`, i.e.
 *Proof.* With `c = κ − 2`, every `h_i ≡ c (mod 4)`, so
 `(h_i − c)(h_i − c − 4) ≥ 0`. Sum over `i` and use (B):
 `qn − (2c + 4)·2Q + c(c + 4) n ≥ 0`, which is `Q ≤ F(κ)`. Apply the same to
-`−C` for the minimum. `F(κ) < S` unless `κ = √q ± 2`. ∎
+`−C` for the minimum. For the strict comparison with the spectral ceiling,
+
+    S − F(κ) = n [4 − (κ − sqrt(q))²] / (4κ).
+
+In each odd residue class choose a positive `κ` nearest to `sqrt(q)`.
+Its distance is at most two, and is strictly less than two if `q` is not
+an odd square. Thus the minimum in each class is strictly below `S` in
+that case. The inequality `F(κ)<S` is not asserted for arbitrary `κ`. ∎
 
 **Integral refinement.** Write `h_i = c + 4 t_i`, `T₁ = Σ t_i`, `T₂ = Σ t_i²`.
 Then (B) reads `16 T₂ + 8c T₁ = n (q − c²)`, with `T₂ ≥ |T₁|` and
@@ -169,7 +186,15 @@ reachability pruning on every row.
     pattern {3:3, 7:47, 11:12}       520,107,727 nodes        0 solutions
     the four patterns failing (R)    rejected at the root  0 solutions
 
-Since `C62` is equivalent to `−C62`, `|Q_{C62}(x)| ≤ 229` for all `x`; the
+For completeness, the signed equivalence with the negative matrix is
+explicit. Choose a nonsquare `nu` in `GF(61)` and pull back `C62` by the
+permutation fixing infinity and sending `j` to `nu*j`. The finite block
+changes sign because `chi(nu)=-1`, while the infinity row stays positive.
+Switching the infinity coordinate then gives exactly `−C62`. Signed
+permutations preserve the set of Boolean form values. Therefore excluding
+the positive value 235 also excludes its negative.
+
+Consequently `|Q_{C62}(x)| ≤ 229` for all `x`; the
 witness gives **`Φ(C62) = 229`**, hence `m_62 ≤ 229` and
 `229 / 62^{3/2} = 0.4691`.
 
@@ -314,3 +339,6 @@ length `q`. Order 62 (`(1 − ρ)/2 = 2.7%` of `q²`) is the base case on file.
 See `scripts/parity_ceiling/README.md`. Receipts:
 `evidence/parity_ceiling_20261111/{ceilings, torus, witnesses, small_maximisers, symmetric_states, stabilisers, c62_exclusion}.json`.
 Tests: `python3 -m pytest tests/test_parity_ceiling_note.py -q`.
+
+AI analytic integration review and its verification boundary:
+`evidence/parity_ceiling_20261111/REVIEW_2026-11-13.md`.

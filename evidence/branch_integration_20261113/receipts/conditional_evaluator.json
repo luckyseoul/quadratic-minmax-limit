@@ -1,0 +1,26 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/venv/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_boolean_mean_update.py",
+    "-v"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": "evidence/quarantined_branch_work/speculative_conditional_notes",
+  "elapsed_seconds": 0.10617799701867625,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "conditional_evaluator",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:47.138469+00:00",
+  "stderr": "test_actual_mean_update_policy (test_boolean_mean_update.ConditionalUpdateTests.test_actual_mean_update_policy) ... ok\ntest_all_unstable_uniform_probabilities (test_boolean_mean_update.ConditionalUpdateTests.test_all_unstable_uniform_probabilities) ... ok\ntest_cubic_interpolation_boundaries (test_boolean_mean_update.ConditionalUpdateTests.test_cubic_interpolation_boundaries) ... ok\ntest_deterministic_ties_keep_old_spin (test_boolean_mean_update.ConditionalUpdateTests.test_deterministic_ties_keep_old_spin) ... ok\ntest_four_pair_classes_and_random_endpoints (test_boolean_mean_update.ConditionalUpdateTests.test_four_pair_classes_and_random_endpoints) ... ok\ntest_invalid_inputs (test_boolean_mean_update.ConditionalUpdateTests.test_invalid_inputs) ... ok\ntest_odd_order_ties_and_nonuniform_probabilities (test_boolean_mean_update.ConditionalUpdateTests.test_odd_order_ties_and_nonuniform_probabilities) ... ok\ntest_root_brackets (test_boolean_mean_update.ConditionalUpdateTests.test_root_brackets) ... ok\ntest_switching_covariance (test_boolean_mean_update.ConditionalUpdateTests.test_switching_covariance) ... ok\ntest_two_vertices_endpoints (test_boolean_mean_update.ConditionalUpdateTests.test_two_vertices_endpoints) ... ok\ntest_uniform_scalar_matches_vector (test_boolean_mean_update.ConditionalUpdateTests.test_uniform_scalar_matches_vector) ... ok\ntest_zero_and_one_in_nonuniform_vector (test_boolean_mean_update.ConditionalUpdateTests.test_zero_and_one_in_nonuniform_vector) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 0.060s\n\nOK\n",
+  "stdout": "",
+  "timeout_seconds": 120,
+  "worker_budget": 1
+}

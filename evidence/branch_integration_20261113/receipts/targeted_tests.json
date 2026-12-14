@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/tmp/qml-branch-merge-20261113.Wo0UXp06/venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-o",
+    "addopts=",
+    "-q",
+    "tests/test_parity_ceiling_note.py",
+    "tests/test_rom_law_note.py",
+    "tests/test_coherent_lift_input.py",
+    "tests/test_original_mo_status.py",
+    "--junitxml=/tmp/qml-branch-merge-20261113.Wo0UXp06/receipts/targeted.xml"
+  ],
+  "convergence_proved": false,
+  "cwd_relative": ".",
+  "elapsed_seconds": 5.558953472005669,
+  "exit_code": 0,
+  "input_manifest_sha256": "285737aa18c91aec8fdd020b29b2898a4fe8c112c387349f9b4e3d28a8ceb35c",
+  "name": "targeted_tests",
+  "schema": "scoped_external_branch_check_v1",
+  "started_utc": "2026-11-13T02:19:41.579175+00:00",
+  "stderr": "",
+  "stdout": ".....................................................................    [100%]\n69 passed in 5.25s\n",
+  "timeout_seconds": 600,
+  "worker_budget": 1
+}
