@@ -1,3 +1,24 @@
+## 2026-12-14 — Which coefficients survive an affine lift
+
+The MO limit is OPEN. After 4e13823 the [affine construction](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+places $q^2$ copies of an order-$n$ source on $nq^2$ spins, for
+fixed $n$ and prime $q\to\infty$. Equation (4) identifies the
+maximum cross score with at most $k$ retained coefficients per site
+via an explicit fractional allocation. This also lower bounds the
+full maximum with arbitrary internal fillings. Equation (4a) extends
+the identification to $k\to\infty$ with $\log k=o(\log q)$.
+[17 checks](evidence/affine_allocations_20261214/result.json)
+on 12 Soulkiller workers use [these inputs](evidence/affine_allocations_20261214/inputs.json).
+Review the packet placement, the within-site averaging and (4b).
+
+**Next implication.** For low-score sources along some sequence
+approaching $L$, control the allocation and the remaining lines
+jointly at $\Phi(A)+o(n^{3/2})$ in the units of (8). By (9) the
+remaining lines can have every coefficient bounded by a small
+negative power of $q$. Allocation alone can already exceed $\Phi$
+on five vertices. No conclusion about optimal large sources follows
+from that example. The comparison below remains sufficient.
+
 ## 2026-12-14 — What would close the gap
 
 The MO problem is OPEN. The [new lower bound](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)

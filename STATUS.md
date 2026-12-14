@@ -9,6 +9,15 @@ No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
 
+**Affine lift, pending review.** The [allocation proof](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+gives a sharp cross-score formula when retaining $q^{o(1)}$
+coefficients per site at order $nq^2$ for fixed $n$. On the signed
+five-cycle this can exceed the old scalar maximum and stays strictly
+below the vector optimum. Equations (8)–(9) give an upper comparison
+for $H$ with a remaining term on lines of small coefficients.
+The [finite checks](evidence/affine_allocations_20261214/result.json)
+do not bound that term.
+
 **Improved lower bound, pending review.** The [martingale construction](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
 gives a new coefficient $G>0.4153$ for the lower bound and the
 December 13 deletion comparison. The [integer receipt](evidence/martingale_grid_20261214/result.json)
