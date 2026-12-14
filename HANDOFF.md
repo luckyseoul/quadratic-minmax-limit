@@ -1,3 +1,28 @@
+## 2026-12-13 — Orthogonal lifts can cross any prescribed threshold above the liminf
+
+The original MO limit is OPEN. Parent main commit
+`175c45405c5b5d5f36cf22b08dba19539cb4440e`.
+[Proof for independent review](evidence/NOTE_2026-12-13_ORTHOGONAL_LIFT_GAP.md).
+
+* For every fixed $t>0$ there are bounded-operator-norm sources after
+  normalization with score at most $L+0.99t$, $L=\liminf\alpha_n$.
+  Every lift (1) with sufficiently small Boolean error scores at least
+  $L+1.02t$, for every multiplier $d\ge2$. This tests the lifted
+  maximum directly, with no local decoder. The proof also handles
+  compositions with small total error.
+* Review (8)–(10) and the simultaneous choice of orientation for the
+  two parts. The planted block realizes a finite real Grothendieck gap
+  even after paying the $2/\pi$ loss. Exact rational checks of the
+  margins passed in scratch stage `614a92468044`.
+* Reused same-order regularization and the vector upper bound. Checked
+  the worktree, five heads, two tags, three reset commits, proposition
+  audit and five indexed archives. The old coherent doubling is a
+  different matrix. The September scalar diagnostics do not establish
+  a gap between scores of complete signings under these lifts.
+* A transfer only for selected optimizers, or with a loss that tends
+  to zero with the source excess, still escapes this theorem. The
+  source excess and gap here are of the same order.
+
 ## 2026-12-13 — What a local comparison must recover
 
 The original MO limit is OPEN. Parent main commit

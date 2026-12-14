@@ -2,6 +2,15 @@
 
 Updated 2026-12-13. The original MO limit is OPEN.
 
+**Orthogonal lifts, pending review.** The
+[threshold counterexample](evidence/NOTE_2026-12-13_ORTHOGONAL_LIFT_GAP.md)
+applies to $d$ copies rotated independently at each vertex, including
+common Hilbert space embeddings. For any $c>\liminf\alpha_n$ it gives
+arbitrarily large sources below $c$ whose every such sign lift scores
+strictly above $c$, even with small uniform quadratic rounding error.
+It concerns actual maxima. It does not rule out selecting special
+sources or prove nonconvergence.
+
 **Local comparisons, pending review.** For any exact minimizers at
 dyadic orders, a positive fraction of doublings admit a
 [large set of equal-score spins](evidence/NOTE_2026-12-13_COST_OF_LOCAL_COMPARISON.md)
