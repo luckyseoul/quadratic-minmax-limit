@@ -1,3 +1,39 @@
+## 2026-12-14 — Mixed directions in the quadratic Fourier lift
+
+The original MO limit is OPEN. Local parent commit
+`f9b7d9c85d7226b705ee1a86b3a0020fedf73d30`.
+[Proof for independent review](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md).
+
+* At fixed source order, the lifted sign Grams fill the real
+  correlation matrices as the prime tends to infinity. This works
+  for arbitrary distinct labels, even with short integer relations.
+  Cross terms give the exact vector value. For full signings the
+  vector value is an asymptotic lower bound for every filling.
+  The best iterated limit within this family is $1/2$.
+* Review the integer shear and inertia in (9)–(10), the retained
+  Fourier mass after (15), conditioning on one frequency in Lemma 4
+  and the uniform marginal in (21). For (24) the polynomials must
+  be finite and of mean zero before taking the prime limit.
+* The comparison at order 125 uses integer arithmetic. On the ideal
+  cross matrix it gives 624 against 500. On a complete signing it
+  gives 1008 against a certified maximum of 996 for one direction per
+  fiber. No full maximum of the order-125 matrix is claimed.
+* Three checks passed in single-worker stage `bbcd13f6ab48`. In the
+  initial test port `3d489a861787` a zero filler was switched twice
+  on negative source edges. Fixed the constructor, retained both
+  thresholds, and compared all 15,625 entries to the discovery matrix.
+  Reproduce with the command at the end of the proof.
+* Checked the worktree, five heads, two tags, three reset commits,
+  proposition audit and five indexed archives. The old binary Radon
+  supports are a different problem. The previous orthogonal obstruction
+  used a planted source. The present result applies even to exact
+  minimizers but only to (1)–(3). Only the last comparison with the
+  unrestricted strict upper bound uses the December 12 draft.
+* A fixed source cannot be sent arbitrarily far along this construction
+  while retaining a fixed saving below $1/2$. The proof supplies no
+  uniform rate in the source order, nor an obstruction for unrelated
+  signings. Deciding the two unrestricted endpoints is still open.
+
 ## 2026-12-13 — Orthogonal lifts can cross any prescribed threshold above the liminf
 
 The original MO limit is OPEN. Parent main commit

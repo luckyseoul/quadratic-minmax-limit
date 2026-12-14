@@ -18,6 +18,13 @@ stronger than the preceding rung. The construction and proof are in
 reported two-step numerical locator is about `0.3258669876`; no new decimal
 is assigned to `B_infty`.
 
+**December 14, pending independent review.** The
+[Fourier lift](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md)
+has best iterated limit $1/2$ within its own family. At fixed source
+order, allowing several directions per fiber recovers the full real
+vector optimum on the cross terms. The [finite check](tests/test_fourier_sign_grams.py)
+exhibits a strict gain on a complete signing of order 125.
+
 **December 13 drafts, pending independent review.** The
 [adaptive Gaussian lower bound](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
 and [signed shuffle upper bound](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)

@@ -1,6 +1,17 @@
 # Current mathematical status
 
-Updated 2026-12-13. The original MO limit is OPEN.
+Updated 2026-12-14. The original MO limit is OPEN.
+
+**Fourier lifts, pending review.** In the
+[quadratic Fourier construction](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md),
+mixed-direction signs recover every real correlation matrix as the
+fiber order grows at fixed source order. The cross maximum tends to
+the vector optimum, and no internal filling can push the full score
+below that asymptotic value. Optimizing in this family gives $1/2$
+in the iterated limit. On a single complete signing of order 125 the
+[exact checker](tests/test_fourier_sign_grams.py) certifies a directional
+maximum of 996 and a mixed witness of 1008. Neither statement is a
+lower bound on the minimum over all signings of those orders.
 
 **Orthogonal lifts, pending review.** The
 [threshold counterexample](evidence/NOTE_2026-12-13_ORTHOGONAL_LIFT_GAP.md)
