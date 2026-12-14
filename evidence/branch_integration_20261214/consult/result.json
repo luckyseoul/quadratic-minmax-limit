@@ -1,0 +1,53 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 25,
+  "input_manifest_sha256": "9b6db4faf325500fab86ebdd99084bd066874c26c73c167a56ab78d3ab3f864b",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "3",
+        "--dist=loadfile",
+        "tests/test_quartic_resonance_note.py",
+        "tests/test_paley_phase_model_note.py",
+        "tests/test_random_matching_note.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.7538387950044125,
+      "started_utc": "2026-12-14T02:50:19.121523+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.................................................                        [100%]\n49 passed in 2.18s\n",
+      "timeout": 180
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 3
+}

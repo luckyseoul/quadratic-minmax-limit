@@ -392,6 +392,152 @@ the discrepancy shape, not that moment. It is not the square-root
 dimension radius and not the Akbas--Sra factor \((1+\log)^2\). It does
 not decide \(\lim\alpha_n\). `tests/test_rectangular_spencer_normalized_cap.py`.
 
+## 2026-11-15: random-matching Hadamard matrices lose their crystals; the flat symmetric gadget keeps them
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`. Draft; independent review pending. Parent
+checkpoint: `7063772`. Not an amplification route: no bound on `m_N` from
+`m_n` is claimed, and no gadget family was scanned (09-13 instruction).
+
+**Object.** The bilinear twin of the MO constant. For a Hadamard matrix `H`,
+`max x^T H y <= N^(3/2)`, with equality iff some `y` has a flat image (a
+crystal; for Sylvester, the bent functions). Whether the Gale-Berlekamp
+minimum is `(1+o(1)) N^(3/2)` is open (arXiv:2412.16994, section 5.3).
+Ensemble: `H_2N = [[A, PB], [A, -PB]]`, `A`, `B` iid, `P` a uniform
+permutation; Sylvester is the member with `P = I`.
+
+**Proved / exact** (`evidence/NOTE_2026-11-15_RANDOM_MATCHING_CRYSTALS.md`).
+
+- Proposition 1: exact first-moment recursion over image types, in
+  rationals; it matches exhaustive enumeration of the ensemble at orders 4
+  and 8.
+- Expected crystals: `8`, `896/5`, `17.534...`, `1.3802555e-19` at
+  `N = 4, 16, 64, 256`. The Sylvester member has 8, 896, 5425430528 and about
+  `2^106` (bent-function counts, OEIS A004491).
+- Corollary 2: `P(max x^T H_256 y = 256^(3/2)) <= 1.381e-19`.
+- Lemma 3 (identity): a near-crystal at `2N` with defect `delta` is a pair of
+  near-half-flat children with near-complementary supports, `l2` defect
+  exactly `4 delta N`.
+- Proposition 4 (quadrupling identity): for
+  `Q = [[A,A,B,B],[A,A,-B,-B],[B^T,-B^T,D,-D],[B^T,-B^T,-D,D]]`,
+  `x^T Q x = 4[p^T A p + s'^T D s' + 2 p'^T B s]`, and `Q^2 = 4qI` for
+  symmetric Hadamard `A, D` and every row permutation of Hadamard `B`.
+  Removing the diagonal changes the operator norm by at most one.
+- Corollary 5 (inheritance): crystals of `A` and `D` lift to `Q(A, D, PB)`
+  for every `P`. The flat symmetric gadget cannot lose crystals.
+
+**Observed, not bounds.** Monte Carlo agrees with the recursion at orders 16,
+32 and 64 (order-64 crystal counts heavy-tailed: 89.9% of 2000 samples have
+none). The recursion `[[S, H], [H^T, S']]` without the gadget is a signing at
+every order `2^k` but not flat (`lambda_max / sqrt(n-1) = 1.74`, fourth
+moment `1.667`, the free-CLT value `5/3`, at `n = 2048`); explicit states give
+`Phi(S)/n^(3/2) >= 0.648` on the sampled signings at `n = 64, 128, 256`.
+
+**Reading.** E(1) needs every flat signing to be asymptotically crystalline.
+The bilinear form of that fails for exact crystals once symmetry is removed;
+the flat symmetric gadget carries crystals up without cooperation. Conjecture
+G (bilinear): `max x^T H_N y <= (sqrt(15)/4 + o(1)) N^(3/2)` w.h.p. in the
+ensemble. For the MO limit the open question is rigidity, not more data.
+
+**Next unresolved target.** (1) Near-crystal first moment for the ensemble,
+`E #{y : |H_N y|_1 >= (1 - delta) N^(3/2)} -> 0` for one `delta > 0`; this
+would answer the section 5.3 question negatively along `N = 2^k`. (2) A flat
+or nearly flat symmetric family whose top-level crystals need two halves to
+agree through a random permutation, or a proof that symmetric flatness
+excludes it.
+
+Files: the note; `evidence/random_matching_20261115/` (`exact_counts.json`,
+`monte_carlo.json`, `symmetric_checks.json`, `naive_recursion.json`);
+`scripts/random_matching/`; `tests/test_random_matching_note.py` (13 tests,
+pass). Order 1024 (`crystals.py 5`) did not finish in 25 minutes on 2 cores.
+
+## 2026-11-13: Paley phase model; rho -> 1 along all prime Paley orders (modulo one citation review); Phi(Mathon C46) = 147
+
+The original MO limit is still OPEN. Nothing below was entered in
+`src/original_mo_status.py`. Draft; independent review pending. Parent
+checkpoint: `076b8c4`.
+
+**Proved** (`evidence/NOTE_2026-11-13_PALEY_PHASE_MODEL.md`, sections 1-2).
+In the coordinates `z_s = x(g^s)` on `GF(q)*` the Paley form is
+
+    sum chi(g^s - g^t) z_s z_t = (q-1) sum_k J_k zhat(k) zhat(M-k),   M = (q-1)/2,
+
+with `J_k = J(chi, psi^k)` Jacobi sums, `|J_k| = sqrt(q)` for `k != 0, M`,
+`J_0 = J_M = -1` and `J_{M-k} = J_k`:
+frequency `k` couples only to `M-k`, through one phase `phi_k = arg J_k`.
+
+- *Theorem R (exact).* For the square wave of frequency `k` and shift `delta`
+  (state written out in the note), with `M' = M/gcd(k,M)`, `k' = k/gcd(k,M)`:
+
+      Q = 1 + (q-1) sqrt(q)/2 * (4/M'^2) sum_{m odd < M'}
+              sin(phi_{mk}) sin(pi m (2 delta + k')/M') / sin^2(pi m/M').
+
+  Checked against exact integers, including even `k` and `gcd > 1`.
+- *Corollary R2.* If the phases at `k, 3k, ..., (2r-1)k` are within the stated
+  tolerance `eta` of `-+pi/2` with alternating signs, then
+  `rho >= 1 - eta - 4/(pi^2 r) - 2 pi^2 r^2/M'^2`.
+- The quartic states of 11-11 and 11-12 are the one self-paired frequency
+  `k = M/2`.
+
+**Proved modulo review of one citation** (section 3). *Theorem S:*
+`Phi(C_{q+1}) / S -> 1` as `q -> infinity` through primes `q = 1 (mod 4)`.
+The proof is Corollary R2 plus joint equidistribution of
+`(phi_k, phi_3k, ..., phi_(2r-1)k)` over odd `k`, taken from Theorem 4 of
+A. Rojas-León, *Equidistribution and independence of Gauss sums*,
+arXiv:2207.12439v3. The linear-independence hypothesis of that theorem is
+verified in the note. The application was made from the statement of the
+theorem, not its proof.
+
+**Consequences.**
+
+- E(2) of `solution.md` on prime orders, with `rho_* = 1`.
+- The "uniform bound off resonance" target of the 11-11 and 11-12 entries is
+  withdrawn: no set of primes has one. A dated update is in the 11-11 note.
+- No Paley matrix of prime order can certify a constant below 1/2. E(1) and
+  every lower bound on `m_n` are untouched.
+- Heuristic only: the mechanism needs a flat spectrum and a cyclic symmetry
+  of order comparable to `n`. Candidates for a constant below 1/2 should have
+  no such symmetry.
+
+**Certificates** (`evidence/phase_model_20261113/`). Best square-wave state per
+prime, exact integer `Q`: `rho` = 0.853 (101), 0.909 (1009), 0.944 (10009),
+0.9615 (100049), 0.9653 (1000033). Not maxima: 437 against the exact 501 at
+`q = 101`. Counts of frequencies with `r` aligned harmonics match the Haar
+prediction (436 against 435.4 for `r = 3`, tolerance 0.3, `q = 500009`);
+22 mixed Weyl sums times `sqrt(q)` are at most 7.0.
+
+**Exact at order 46.** The parity ceiling with the row identity gives
+`Phi(C) <= 147` for every symmetric conference matrix of order 46 (one
+admissible field pattern `{3:10, 7:33, 11:3}`). Mathon's matrix attains it
+(six descendants with matching 4-clique profiles, consistent with one
+switching class). So
+`m_46 <= 147`, `alpha_46 <= 0.4712`. First exact value on file for a
+non-Paley conference matrix.
+
+**Operational.** `phase_lib.exact_Q` evaluates the Paley conference form in
+exact integers at `q = 10^6` in about 12 seconds on one core (Kronecker
+substitution), so witnesses at that size need no floating-point trust.
+
+**Next unresolved target.** (1) Review items (i)-(iii) under Theorem S.
+(2) The order-50 test: a conference matrix of order 50 with no Boolean `+-7`
+eigenvector has `Phi <= 167 < 169` by Prop 15.762. Nets, Pasechnik and
+two-block group-developed matrices are all regularizable. E. Spence's file
+`conf2graph.50` (known regular two-graphs on 50 vertices) decides it but is
+served as binary and was not readable from the session; it needs to be added
+to the repository by hand. (3) Rate in Theorem S; not attempted.
+
+**For the reviewer.** (1) The proof of Theorem R (half a page).
+(2) `python3 scripts/phase_model/verify.py` (seconds). (3) The hypothesis check
+in section 3 against arXiv:2207.12439v3, Theorem 1 and Theorem 4. (4) The scan
+regenerates in about five minutes on one core.
+
+Files: `evidence/NOTE_2026-11-13_PALEY_PHASE_MODEL.md`;
+`evidence/phase_model_20261113/` (identities, scan, mathon46);
+`scripts/phase_model/` (phase_lib, verify, scan, README);
+`tests/test_paley_phase_model_note.py` (27 tests, pass). The three failures in
+`tests/test_corrected_proof_ledger_parity.py` predate this branch and are
+unchanged.
+
 ## 2026-11-12: a vanishing n/log n window does not force convergence
 
 The original MO limit is still OPEN. Nothing below was entered in
@@ -470,7 +616,7 @@ toward 1. At \(t=n\) it grows. The one-sided all-future comparison needs
 a modulus that tends to 0 for every \(t\ge1\). The step ceiling does not
 supply that modulus. `tests/test_step_ceiling_alpha_modulus.py`.
 
-## 2026-11-12: Paley-core lift undercut is at most p-1 for every p; Phi(C198) = 1373; windows for all primes below 1000
+## 2026-11-12 — Paley-core lifts, Phi(C198) = 1373 and windows below 1000
 
 The original MO limit is still OPEN. Nothing below was entered in
 `src/original_mo_status.py`. Draft; independent review pending. Parent
@@ -486,12 +632,16 @@ the *square wave* is `+1` on two consecutive quartic classes of `GF(m)*` and
   a square-wave pair `(u, v)` with `|Q_K| = (m-1)(a+b) + 1`. If `2m - 1 = p^2`
   then `a + b = p`, so
 
-      Phi(K_+-(Q_m)) >= m p - (p-1) = Phi(C_{p^2+1}) - (p-1).
+      Phi(K_+-(Q_m)) >= m p - (p-1).
 
   This is the inequality left open in D9 of
   `NOTE_2026-09-19_SUPERLEVEL_DISCRETE_DERIVATIVE.md`, in the direction that
-  matters for `gamma_p`: the Paley-core lift family can never certify more
-  than `gamma_p >= (p-1)/n^(3/2)`. Equality at `p = 3, 5, 7` (13, 61, 169 on
+  matters for `gamma_p`. Where a Paley reference of order `p²+1` exists
+  it has value `mp`. These candidates undercut that reference by at most
+  `(p-1)/n^(3/2)` after normalization. This leaves the minimum's gap open.
+  The December 14 addition to §3 gives a proof for prime powers
+  `m=(p²+1)/2` using primitivity of the Jacobi sum, pending review.
+  Equality at `p = 3, 5, 7` (13, 61, 169 on
   file; the `GF(25)` state evaluates to 169 for both signs). Checked exactly
   for all 59 primes `m < 700`, both signs; lift state values at orders 82,
   122, 226, 362: 361, 661, 1681, 3421.
@@ -504,12 +654,14 @@ parity ceiling. Ten exact Paley values are now on file at prime `q`:
 
 **Windows.** `evidence/quartic_resonance_20261112/windows.json` has rigorous
 `L <= Phi(C_{q+1}) <= U` for all 80 primes `q = 1 (mod 4)` below 1000. `L` is
-the best state fixed by a subgroup with at most 26 orbits (both tori, A4, S4,
-A5), each quotient maximised exactly; `U` is the parity ceiling. Narrow
+the best candidate from the inspected subgroups with at most 26 orbits
+(both tori and sampled A4, S4, A5 generators), each inspected quotient
+maximised exactly; `U` is the parity ceiling. Narrow
 windows: `173: [1131, 1133]`, `229: [1725, 1731]`, `257: [2049, 2055]`,
 `293: [2499, 2509]`, `401: [4001, 4009]`, `577: [6913, 6921]`,
 `677: [8789, 8797]`. Certified `L/S >= 0.97` at 28 of 80 primes. A wide window
-is not a bound on `Phi`.
+does not imply a gap. The December 14 [addendum](evidence/quartic_resonance_20261112/window_witnesses.json)
+completes all 80 lower witnesses, preserving the original 74 vectors.
 
 **Operational.** Full-cube annealing on the order-122 lift stops at 645 and
 never finds the 661 state; the 10-orbit quotient finds it at once. Do not read
@@ -517,13 +669,13 @@ an annealing shortfall on a lift or a Paley matrix as an undercut. Use orbit
 quotients (`scripts/parity_ceiling/sym.py`, `windows.py`).
 
 **Retired.** Exhaustive or annealed evaluation of Paley-core lifts at orders
-82, 122, ... as a route to a permanent gap: the undercut is at most `p - 1`
-there by theorem. Lifts of other blocks are not covered.
+82, 122, ... as a route to a permanent same-order gap at crystalline orders
+with prime core: the undercut is at most `p - 1` there by theorem. Other
+orders and lifts of other blocks are not covered by that theorem; the
+standing no-retread instructions still apply.
 
-**Next unresolved target.** Unchanged from the 2026-11-11 entry (a uniform
-bound off resonance on an explicit ratio-dense set of primes). The set now
-has to avoid `a/b` small (torus), `b/a` small (square wave), and the
-small-orbit states in `windows.json`.
+**Subsequent work.** The November 13 phase model and December 12
+prime-power saturation argument retire the uniform off-resonance target.
 
 **For the reviewer.** (1) The Lemma `Q g_alpha = g_{conj(alpha J)}` and the
 two short proofs. (2) `python3 scripts/parity_ceiling/quartic.py 1000`
@@ -533,7 +685,7 @@ table regenerates in about 25 minutes on two cores.
 Files: `evidence/NOTE_2026-11-12_QUARTIC_RESONANCE.md`;
 `evidence/quartic_resonance_20261112/` (quartic, windows, lift_search);
 `scripts/parity_ceiling/{quartic,windows}.py`;
-`tests/test_quartic_resonance_note.py` (8 tests, pass).
+`tests/test_quartic_resonance_note.py`.
 
 ## 2026-11-11: conference parity ceiling; Phi(C54) = 189, Phi(C102) = 501, Phi(C62) = 229; no uniform Paley gap
 

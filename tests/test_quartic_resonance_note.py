@@ -7,6 +7,7 @@ here bounds any m_n from below or touches the open limit.
 from __future__ import annotations
 
 import cmath
+import hashlib
 import json
 import math
 import sys
@@ -22,6 +23,7 @@ sys.path.insert(0, str(SCRIPTS))
 import ceiling as pc  # noqa: E402
 import paley_lib as pl  # noqa: E402
 import quartic as qr  # noqa: E402
+import windows as win  # noqa: E402
 
 
 def _primes(lo: int, hi: int):
@@ -79,6 +81,8 @@ def test_lift_fields_lie_in_one_class_mod_4():
     for m in (13, 29):
         for d in (1, -1):
             K = qr.lift(qr.core(m), d)
+            expected = (2 * m + 1) * np.eye(m, dtype=np.int64) - 2 + 2 * d * qr.core(m)
+            assert np.array_equal(K @ K, np.kron(np.eye(2, dtype=np.int64), expected))
             for _ in range(300):
                 x = rng.choice([-1, 1], size=2 * m)
                 assert len(set(((x * (K @ x)) % 4).tolist())) == 1
@@ -133,22 +137,63 @@ def test_order_198_exact_value():
     assert 1287 + 2 * 43 == 1373
 
 
+def _check_integral_upper(q, upper):
+    """Exclude every higher odd Q by the two field moments, without listing partitions."""
+    n = q + 1
+    for score in range(upper + 2, pc.closed_form(q) + 1, 2):
+        for residue in (1, 3):
+            # h_i = c + 4 t_i. Choose c nearest the mean from below.
+            c = residue + 4 * ((2 * score - n * residue) // (4 * n))
+            t1, rem = divmod(2 * score - n * c, 4)
+            if rem:
+                continue
+            t2, rem = divmod(n * (q - c * c) - 8 * c * t1, 16)
+            assert rem or t2 < abs(t1) or (t2 - t1) % 2, (q, score, c, t1, t2)
+
+
 def test_windows_receipt():
-    rows = json.loads((RECEIPTS / "windows.json").read_text())
+    original = (RECEIPTS / "windows.json").read_bytes()
+    rows = json.loads(original)
+    addendum = json.loads((RECEIPTS / "window_witnesses.json").read_text())
+    assert hashlib.sha256(original).hexdigest() == addendum["windows_sha256"]
+    recovered = {r["q"]: r for r in addendum["rows"]}
+    missing = [r["q"] for r in rows if r["witness_x"] is None]
+    assert len(addendum["rows"]) == len(recovered) == 6 and sorted(recovered) == missing
     assert [r["q"] for r in rows] == _primes(5, 1000) and len(rows) == 80
     for r in rows:
         q = r["q"]
+        assert r["n"] == q + 1 and r["exact"] == (r["L"] == r["U"])
         assert r["L"] <= r["U"] <= r["U_integral"] <= r["closed_form"] <= r["spectral"] + 1e-9
+        assert pc.closed_form(q) == r["closed_form"]
+        assert r["U_integral"] % 2 == 1
+        _check_integral_upper(q, r["U_integral"])
+        if r["U"] < r["U_integral"]:
+            assert pc.ceiling(q, use_row_identity=True) == r["U"]
         a, b = pl.two_squares(q)
         assert r["L"] >= max((q + 1) * b // 2, (q - 1) * a // 2 + 1)
-        if r["witness_x"] and q < 400:  # the larger witnesses are re-evaluated by the generating script
-            x = np.array([1 if ch == "+" else -1 for ch in r["witness_x"]], dtype=np.int64)
-            assert int(x @ pl.paley(q) @ x) // 2 == r["L"]
+        record = recovered.get(q, r)
+        assert (record["L"], record["L_source"]) == (r["L"], r["L_source"])
+        witness = record["witness_x"]
+        assert len(witness) == q + 1 and set(witness) <= {"+", "-"}
+        x = np.array([1 if ch == "+" else -1 for ch in witness], dtype=np.int64)
+        assert int(x @ pl.paley(q) @ x) == 2 * r["L"]
     assert [r["q"] for r in rows if r["exact"]] == [5, 13, 17, 29, 37, 41, 53, 101, 197]
     assert sum(r["L"] / r["spectral"] >= 0.97 for r in rows) == 28
     by_q = {r["q"]: r for r in rows}
     assert (by_q[173]["L"], by_q[173]["U"]) == (1131, 1133)
     assert (by_q[677]["L"], by_q[677]["U"]) == (8789, 8797)
+
+
+def test_negative_quotient_optimum_is_retained_as_positive_witness():
+    q = 13
+    C = pl.paley(q)
+    # A single negative border spin gives Q = -q because the core sums to zero.
+    state = np.ones(q + 1, dtype=np.int64)
+    state[0] = -1
+    assert int(state @ C @ state) == -2 * q
+    encoded = win.positive_witness(q, C, -q, state)
+    result = np.array([1 if ch == "+" else -1 for ch in encoded], dtype=np.int64)
+    assert int(result @ C @ result) == 2 * q
 
 
 def test_quartic_receipt():

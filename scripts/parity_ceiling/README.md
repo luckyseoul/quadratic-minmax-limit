@@ -14,6 +14,18 @@ OPEN; nothing here bounds `m_n` from below or makes a cross-order claim.
 | `sa.c` | annealing lower bounds for `Phi(C_{q+1})` (witnesses only) |
 | `quartic.py` | square-wave states on quartic classes: Paley value `(q-1)a/2+1`, lift value `(m-1)(a+b)+1` (note of 2026-11-12) |
 | `windows.py` | rigorous windows `L <= Phi(C_{q+1}) <= U` from small-orbit quotients and the parity ceiling |
+| `recover_window_witnesses.py` | replay just the six missing quotient witnesses in the original 80-row table |
+
+The 74 original vectors in `windows.json` and the six in
+`window_witnesses.json` can all be checked without running a search
+using `tests/test_quartic_resonance_note.py::test_windows_receipt`.
+To reproduce the six missing rows only, compile `qopt.c` as below and
+choose a new output file. Both window writers refuse to overwrite files.
+
+```sh
+QOPT=/tmp/qopt python3 scripts/parity_ceiling/recover_window_witnesses.py \
+    evidence/quartic_resonance_20261112/windows.json NEW-WITNESSES.json
+```
 
 Run from the repository root:
 

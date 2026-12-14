@@ -3,11 +3,11 @@
 L: the best explicit state among
      - the torus state (Theorem 4 of the parity-ceiling note):      (q+1) b / 2,
      - the quartic square wave (quartic-resonance note):             (q-1) a / 2 + 1,
-     - every state fixed, up to sign, by a subgroup of PSL(2,q) with at most ORB_MAX orbits: cyclic subgroups
-       of both tori, A4, S4 (q = +-1 mod 8) and A5 (q = +-1 mod 5); each orbit quotient is maximised exactly
+     - states fixed, up to sign, by the inspected subgroups with at most ORB_MAX orbits: cyclic subgroups
+       of both tori, sampled A4, S4 (q = +-1 mod 8) and A5 (q = +-1 mod 5); each inspected orbit quotient is maximised exactly
        and the maximiser is rebuilt and re-evaluated on the full matrix.
 U: the parity ceiling (integral; with the row identity when the window is at most 12).
-Both ends are rigorous; L is a lower bound only, so a wide window says nothing about Phi.
+Both ends are rigorous. A wide window need not locate the maximum accurately.
 
     gcc -O2 -o /tmp/qopt scripts/parity_ceiling/qopt.c -lm
     QOPT=/tmp/qopt python3 scripts/parity_ceiling/windows.py 5 1000 [--json out.json]
@@ -93,7 +93,10 @@ def exact_max(C,Um):
         f.write(f"{m}\n")
         for row in R: f.write(" ".join(map(str,row.tolist()))+"\n")
         fn=f.name
-    out=subprocess.run([QOPT,"exact",fn],capture_output=True,text=True).stdout.split(); os.unlink(fn)
+    try:
+        out=subprocess.run([QOPT,"exact",fn],capture_output=True,text=True,check=True).stdout.split()
+    finally:
+        os.unlink(fn)
     d=dict(t.split("=") for t in out if "=" in t)
     res=[]
     for key,gk in (("max","gmax"),("min","gmin")):
@@ -103,27 +106,55 @@ def exact_max(C,Um):
         assert val==int(d[key])+const, (val,d[key],const)
         res.append((val,x))
     return res
+def sampled_groups(q, rng):
+    """Preserve the original order of the seeded subgroup draws."""
+    for k,name,cond in ((3,"A4",True),(4,"S4",q%8 in (1,7)),(5,"A5",q%5 in (1,4))):
+        if cond:
+            tg=triangle_group(q,k,rng)
+            if tg:
+                yield name, list(tg)
+
+
+def positive_witness(q, C, value, x):
+    """Turn a negative Paley energy positive by a signed permutation."""
+    if value < 0:
+        # Multiplication by a nonsquare negates the finite block. Switching
+        # infinity negates the border as well, so the new energy is -value.
+        indices = 1 + (prim_root(q) * np.arange(q)) % q
+        x = np.concatenate(([-x[0]], x[indices]))
+    if not np.all(np.abs(x) == 1) or int(x @ C @ x) != 2 * abs(value):
+        raise ValueError(f"invalid Paley witness at q={q}")
+    return "".join("+" if v > 0 else "-" for v in x)
+
+
 def window(q,rng):
     C=paley(q); chi=chi_table(q); n=q+1; a,b=two_squares(q)
     cands=[("torus (Thm 4)",n*b//2,None),("quartic square wave",(q-1)*a//2+1,None)]
     groups=[(lab,[g]) for lab,g in cyclic_generators(q,chi)]
-    for k,name,cond in ((3,"A4",True),(4,"S4",q%8 in (1,7)),(5,"A5",q%5 in (1,4))):
-        if cond:
-            tg=triangle_group(q,k,rng)
-            if tg: groups.append((name,list(tg)))
+    groups.extend(sampled_groups(q, rng))
     for lab,gens in groups:
         for eps,Um in group_quotients(C,gens,q,chi):
             if 2<=len(Um)<=ORB_MAX:
                 for val,x in exact_max(C,Um):
-                    cands.append((f"{lab} ({len(Um)} orbits)",abs(val),x if val>0 else None))
-    best=max(cands,key=lambda z:z[1])
-    wit=next((x for lab,v,x in cands if v==best[1] and x is not None),None)
+                    cands.append((f"{lab} ({len(Um)} orbits)",val,x))
+    label, value, x = max(cands, key=lambda z: abs(z[1]))
+    if x is None:
+        if label == "torus (Thm 4)":
+            from torus import torus_witness
+            x, _ = torus_witness(q)
+        else:
+            from quartic import quartic_conference_state
+            _, x = quartic_conference_state(q)
+    wit = positive_witness(q, C, value, x)
+    lower = abs(value)
     Uint=levels_by_class(q,1,False)[0]["Q"]
     U=Uint
-    if Uint-best[1]<=12 and Uint!=best[1]:
+    if 0 < Uint - lower <= 12:
         U=levels_by_class(q,1,True)[0]["Q"]
-    return {"q":q,"n":n,"a":a,"b":b,"spectral":0.5*n*math.sqrt(q),"L":best[1],"L_source":best[0],"U":U,"U_integral":Uint,
-            "closed_form":closed_form(q),"exact":best[1]==U,"witness_x":None if wit is None else "".join('+' if v>0 else '-' for v in wit.tolist())}
+    if lower > U:
+        raise ValueError(f"witness exceeds parity ceiling at q={q}")
+    return {"q":q,"n":n,"a":a,"b":b,"spectral":0.5*n*math.sqrt(q),"L":lower,"L_source":label,"U":U,"U_integral":Uint,
+            "closed_form":closed_form(q),"exact":lower==U,"witness_x":wit}
 if __name__=="__main__":
     lo,hi=int(sys.argv[1]),int(sys.argv[2]); rng=random.Random(20261112); rows=[]
     for q in range(lo,hi,4):
@@ -132,5 +163,5 @@ if __name__=="__main__":
         S=r["spectral"]
         print(f"q={q:4d} (a,b)=({r['a']:2d},{r['b']:2d}) S={S:8.1f} L={r['L']:6d} ({r['L']/S:.4f}) U={r['U']:6d} ({r['U']/S:.4f}) {'EXACT' if r['exact'] else 'window '+str(r['U']-r['L'])}  via {r['L_source']}  [{time.time()-t:.0f}s]",flush=True)
     if "--json" in sys.argv:
-        with open(sys.argv[sys.argv.index("--json") + 1], "w") as f:
+        with open(sys.argv[sys.argv.index("--json") + 1], "x") as f:
             json.dump(rows, f, indent=1)

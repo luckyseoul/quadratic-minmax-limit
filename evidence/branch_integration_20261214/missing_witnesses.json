@@ -1,0 +1,64 @@
+{
+  "convergence_proved": false,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "QOPT": "/tmp/qml-all-branches-20261214.AdTxIoPX/qopt"
+  },
+  "host": "jellyfin",
+  "inputs": {
+    "evidence/quartic_resonance_20261112/windows.json": "eaa5283129639770a78e2c7b6b085c4643d528f8118a3e2637d67ee77ca2eee1",
+    "scripts/parity_ceiling/ceiling.py": "2494b4ede2ac24a99a2b36fe9ca1bb6569d0770e83d2c8cd8f37bc1f3094b0c3",
+    "scripts/parity_ceiling/paley_lib.py": "cef257517f44b05ef5dd4558c1b2e30fab793f4c4c170bfa22f7772efbd925a2",
+    "scripts/parity_ceiling/qopt.c": "d6c9e142da0f30ece33e3c3cc66ea193cf987320afb25ad9c3270b3990345379",
+    "scripts/parity_ceiling/recover_window_witnesses.py": "f15c11ce98f97e64a2941ae8995e44328be4688c50806f65dac3fd5391fc7e08",
+    "scripts/parity_ceiling/sym.py": "4aa4ac780d898bf9f6c8acfff0ec32d75533216a6490d3d65bddcc5d69ea5dd9",
+    "scripts/parity_ceiling/windows.py": "bd40ae412739a00001921dcbd8eb699b51282dda94db530395596b464735c182"
+  },
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "scripts/parity_ceiling/qopt.c",
+        "-lm",
+        "-o",
+        "/tmp/qml-all-branches-20261214.AdTxIoPX/qopt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.19586168503155932,
+      "started_utc": "2026-12-14T02:40:25.572236+00:00",
+      "stderr": "",
+      "stdout": "",
+      "timeout": 180
+    },
+    {
+      "command": [
+        "/tmp/qml-all-branches-20261214.AdTxIoPX/venv/bin/python",
+        "-B",
+        "scripts/parity_ceiling/recover_window_witnesses.py",
+        "evidence/quartic_resonance_20261112/windows.json",
+        "/tmp/qml-all-branches-20261214.AdTxIoPX/receipts/window_witnesses.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.3976315350155346,
+      "started_utc": "2026-12-14T02:40:25.768136+00:00",
+      "stderr": "",
+      "stdout": "Recovered [(89, -399), (353, -3135), (449, -4593), (569, -6465), (761, -9711), (929, -13425)]\n",
+      "timeout": 180
+    }
+  ],
+  "schema": "qml_integration_check_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN"
+  ],
+  "worker_budget": 1
+}
