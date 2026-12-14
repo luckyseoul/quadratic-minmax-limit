@@ -5,9 +5,18 @@ Updated 2026-12-14. The original MO limit is OPEN.
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4153<L\le H<0.499886$.
-No argument here establishes either $H=L$ or $H>L$. A sufficient next
-step is an upper comparison at all sufficiently large multiples of
-orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
+No argument here establishes either $H=L$ or $H>L$.
+
+**A local comparison, pending review.** The
+[vertex price draft](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
+selects orders approaching the lower endpoint under the hypothesis
+of a gap. At these orders one price compares the minimum with every
+smaller and larger order. Estimate (7) charges the missing edges
+when changing a block of rows. A sufficient step is (9) for one
+choice of the block size, or the deletion bound following (10).
+Neither is proved. [16 finite checks](evidence/vertex_prices_20261214/result.json)
+cover examples and identities. The all-large-multiples approach
+remains a separate sufficient condition.
 
 **Improved upper bound, pending review.** The
 [directed shuffles](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)

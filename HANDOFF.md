@@ -1,3 +1,25 @@
+## 2026-12-14 — A local test for oscillation
+
+The MO problem remains OPEN. After a58401a, the
+[vertex price draft](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
+shows that a gap forces (4) near the lower endpoint with either
+sign of the slope correction, possibly at different orders.
+Review the tilted minimum and the argument outside its window.
+The [16 finite checks](evidence/vertex_prices_20261214/result.json)
+on 12 Soulkiller workers used [these inputs](evidence/vertex_prices_20261214/inputs.json).
+They include the fractional row obstruction and the original
+order-15 witness. They do not prove the all-orders implication.
+
+**Next comparison.** Try (9) on one of these orders. Erase
+$t=\lfloor\sqrt n\rfloor$ vertices and replace the $t$ incident
+rows by $2t$ whole sign rows. For (9) the same rows must work for
+every remaining spin, with the deficit of that spin included.
+The missing internal edges cost $O(t^{3/2})$, already absorbed
+by the slope correction. In the other direction the deletion
+test following (10) needs three quarters of the saving computed
+before the spin sees the deleted set, up to the stated error.
+A uniform random deletion need not achieve this.
+
 ## 2026-12-14 — A joint estimate for a new symmetric construction
 
 The original MO limit is OPEN. After 79f4f64 the
