@@ -3,10 +3,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import re
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "evidence"
+AUDIT = EVIDENCE / "PROPOSITION_DEDUP_AUDIT_2026-08-30.md"
+NAVIGATION = (ROOT / "STATUS.md", ROOT / "HANDOFF.md", ROOT / "README.md")
 CORRECTED_CHAIN = (
     "2503 -> 2219 -> 1744 -> 1481 -> 1368 -> 1228 -> 1215 -> "
     "1213 -> 1020 -> 869 -> 321 -> 19 -> 14 -> 0"
@@ -65,24 +68,35 @@ def test_partial_15705_block_is_closed_only_at_15709():
 
 
 def test_canonical_documents_do_not_soft_close_retracted_reductions():
-    documents = (
-        ROOT / "STATUS.md",
-        ROOT / "HANDOFF.md",
-        ROOT / "README.md",
-        ROOT / "solution.md",
-        EVIDENCE / "PROPOSITION_DEDUP_AUDIT_2026-08-30.md",
-    )
-    for document in documents:
+    # Since the September reset the entry points link to the historical
+    # ledger. The corrected conclusions belong in the retained sources.
+    for document in NAVIGATION:
         text = document.read_text()
-        assert "OPEN_RETRACTED_REDUCTION" in text, document
-        assert "15.678" in text, document
-        assert "15.684" in text, document
-        assert "15.721" in text, document
-
-    status = (ROOT / "STATUS.md").read_text()
+        assert "(ARTIFACTS.md)" in text and "OPEN" in text, document
+        assert not re.search(
+            r"15\.(?:678|684)\b[\s*:`—-]*(?:is\s+)?(?:proved|closed)\b", text, re.I
+        ), document
+    index = (ROOT / "ARTIFACTS.md").read_text()
+    assert f"(evidence/{AUDIT.name})" in index and "(solution.md)" in index
+    audit = AUDIT.read_text()
     solution = (ROOT / "solution.md").read_text()
-    assert "**15.678 PROVED" not in status
-    assert "**15.684 PROVED" not in status
+    for suffix in ("678", "684"):
+        prop = f"15.{suffix}"
+        record = _load(EVIDENCE / f"e1_gmin_m4_prop15{suffix}.json")
+        assert record["prop"] == prop
+        assert record["proved"] is False
+        assert record["record_status"] == "OPEN_RETRACTED_REDUCTION"
+        assert record["theorem"]["boundary_gate_status"] == (
+            "SUPERSEDED_AND_EXCLUDED_BY_15.721_SIGNED_TRANSPORT"
+        )
+        old = _load(ROOT / record["historical_payload"])
+        assert old["prop"] == prop and old["record_status"] == "HISTORICAL_RETRACTED_PAYLOAD"
+        assert f"## Proposition {prop} — OPEN_RETRACTED_REDUCTION" in solution
+        row = next(line for line in audit.splitlines() if line.startswith(f"| {prop} |"))
+        assert "OPEN_RETRACTED_REDUCTION" in row and "15.721" in row
+        assert prop in index
+    assert "OPEN_RETRACTED_REDUCTION" in index and "15.721" in index
+
     assert (
         "## Proposition 15.678 — exceptional p=17 first survivor is impossible"
         not in solution
@@ -94,30 +108,39 @@ def test_canonical_documents_do_not_soft_close_retracted_reductions():
 
 
 def test_corrected_chain_is_identical_in_canonical_narratives():
-    for relative in (
-        "STATUS.md",
-        "HANDOFF.md",
-        "README.md",
-        "evidence/PROPOSITION_DEDUP_AUDIT_2026-08-30.md",
-    ):
-        normalized = " ".join((ROOT / relative).read_text().split())
-        assert CORRECTED_CHAIN in normalized, relative
+    assert CORRECTED_CHAIN in " ".join(AUDIT.read_text().split())
+    for document in NAVIGATION:
+        normalized = " ".join(document.read_text().split())
+        if "2503 ->" in normalized:
+            assert CORRECTED_CHAIN in normalized, document
 
     solution = (ROOT / "solution.md").read_text()
-    assert "2503\\to2219\\to1744\\to1481\\to1368" in solution
+    assert CORRECTED_CHAIN.replace(" -> ", r"\to") in "".join(solution.split())
+    assert "15.721" in solution
     assert "15.705 is partial" in solution
     assert "leaves 74 slack-sixteen rows" in solution
 
 
 def test_global_api_prose_separates_bounded_true_from_global_false():
+    from e1_gmin_m4_prop15193 import (
+        residual_ii_bounded_even_k_le_4p_minus_2_closed,
+        residual_ii_full_closed,
+    )
+
     status = (ROOT / "STATUS.md").read_text()
     handoff = (ROOT / "HANDOFF.md").read_text()
     solution = (ROOT / "solution.md").read_text()
-    audit = (EVIDENCE / "PROPOSITION_DEDUP_AUDIT_2026-08-30.md").read_text()
+    audit = AUDIT.read_text()
+    index = (ROOT / "ARTIFACTS.md").read_text()
 
     combined = "\n".join((status, handoff, solution, audit))
     assert "e1_bounded_residual_split_closed()" in combined
-    assert "residual_ii_bounded_even_k_le_4p_minus_2_closed=True" in status
+    assert residual_ii_bounded_even_k_le_4p_minus_2_closed() is True
+    assert residual_ii_full_closed() is False
+    assert "residual_ii_bounded_even_k_le_4p_minus_2_closed=True" in index
+    assert "residual_ii_full_closed=False" in index
+    for document in NAVIGATION:
+        assert not re.search(r"residual_ii_full_closed\s*=\s*true\b", document.read_text(), re.I)
     assert "`residual_ii_full_closed=False`" in solution
     assert "`e1_closed_general()` is now the corrected global predicate" in audit
 

@@ -5,24 +5,29 @@
 Order 16: full type histogram over all 2^16 vectors, averaged over M16 sampled matrices.
 Order 32: number of y with half-flat image, via the order-16 halves (no 2^32 enumeration).
 Order 64: number of y with flat image (crystals), by matching half-flat supports of the two order-32 halves.
-Writes evidence/random_matching_20261115/monte_carlo.json.
+Writes a fresh monte_carlo.json.
 """
 import json, os, sys, time
 from collections import Counter, defaultdict
+from functools import cache
 from math import comb
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rm_lib import sample, cube, type_histogram, full_tables, half_flat_type
+from matching_output import write_result
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "evidence", "random_matching_20261115")
-CUBE16 = cube(16)
 BITS16 = (1 << np.arange(16)).astype(np.int64)
+
+
+@cache
+def cube16():
+    return cube(16)
 
 
 def structured_images16(H):
     """Images H y (order 16) with all |entries| in {0, 4, 8}: masks of the 4s, the 8s and the positive signs."""
-    V = CUBE16 @ H.T
+    V = cube16() @ H.T
     A = np.abs(V)
     ok = ((A == 0) | (A == 4) | (A == 8)).all(axis=1)
     V, A = V[ok], A[ok]
@@ -64,12 +69,14 @@ def permute_bits(masks, perm):
 
 
 def main(M16=600, M64=60):
+    if M16 < 1 or M64 < 2:
+        raise ValueError("Need at least one order-16 sample and two order-64 samples for the standard error")
     rng = np.random.default_rng(20261115)
     res = full_tables(32)
     t0 = time.time()
     acc = Counter()
     for _ in range(M16):
-        for k, c in type_histogram(sample(16, rng), CUBE16).items():
+        for k, c in type_histogram(sample(16, rng), cube16()).items():
             acc[k] += c
     rows16 = [{"type": str(list(t)), "monte_carlo_mean": acc[t] / M16, "exact": float(x)}
               for t, x in sorted(res[16].items(), key=lambda kv: -kv[1])]
@@ -97,9 +104,7 @@ def main(M16=600, M64=60):
                                 "standard_error": float(cr.std(ddof=1) / np.sqrt(len(cr))),
                                 "fraction_with_none": float(np.mean(cr == 0)), "max": int(cr.max()),
                                 "exact": float(x32 ** 2 / comb(32, 16))}}
-    os.makedirs(OUT, exist_ok=True)
-    with open(os.path.join(OUT, "monte_carlo.json"), "w") as f:
-        json.dump(out, f, indent=1)
+    write_result("monte_carlo.json", out)
     for r in rows16:
         print(f"  {r['type']:46s} {r['monte_carlo_mean']:10.1f} / {r['exact']:10.1f}")
     print(json.dumps({k: v for k, v in out.items() if k != "order16"}, indent=1))

@@ -1,25 +1,23 @@
-"""Observation 6: witnesses that the naive symmetric recursion S_2N = [[S_N, H_N], [H_N^T, S'_N]] has alpha > 1/2.
+"""Observation 6: finite spin witnesses for sampled signings in the naive symmetric recursion.
 
 Each value is an explicit state x, re-evaluated here in exact integers, so it is a certified LOWER bound on
 Phi for that sampled matrix (not a maximum).  Requires `gcc -O3 -o sa sa.c -lm` in this directory.
-Writes evidence/random_matching_20261115/naive_recursion.json.
+Writes a fresh naive_recursion.json including the inputs for each score.
 """
-import json, os, subprocess, sys
+import os, subprocess, sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from rm_lib import sample
-
-OUT = os.path.join(HERE, "..", "..", "evidence", "random_matching_20261115")
-rng = np.random.default_rng(11)
+from matching_output import write_result
 
 
-def sym_recursion(m):
+def sym_recursion(m, rng):
     if m == 1:
         return np.zeros((1, 1), dtype=np.int64)
     H = sample(m // 2, rng)
-    return np.block([[sym_recursion(m // 2), H], [H.T, sym_recursion(m // 2)]])
+    return np.block([[sym_recursion(m // 2, rng), H], [H.T, sym_recursion(m // 2, rng)]])
 
 
 def paley(q):
@@ -37,34 +35,50 @@ def witness(S, seed, R=30, SW=400):
     out = subprocess.run([os.path.join(HERE, "sa"), str(n), str(R), str(SW), str(seed)],
                          input=" ".join(map(str, S.ravel().tolist())), capture_output=True, text=True,
                          check=True).stdout.strip().splitlines()
-    best = 0
-    for line in out:
-        v = [int(t) for t in line.split()]
-        x = np.array(v[1:], dtype=np.int64)
-        Q = int(x @ S @ x) // 2                      # exact; zero diagonal
-        assert abs(Q) == v[0]
-        best = max(best, abs(Q))
-    return best
+    if len(out) != 2:
+        raise ValueError("expected one result for each orientation")
+    results = []
+    for sign, line in zip((1, -1), out):
+        score, *spins = map(int, line.split())
+        if len(spins) != n or not set(spins) <= {-1, 1}:
+            raise ValueError("invalid spin vector")
+        x = np.array(spins, dtype=np.int64)
+        if int(x @ S @ x) != 2 * sign * score:
+            raise ValueError("reported score disagrees with the original matrix")
+        results.append((abs(score), spins))
+    return max(results, key=lambda item: item[0])
 
 
-rows = []
-for n in (64, 128, 256):
-    for s in range(3):
-        S = sym_recursion(n)
-        assert np.array_equal(S, S.T) and (np.abs(S) + np.eye(n, dtype=np.int64) == 1).all()
-        w = witness(S, s)
-        rows.append({"family": "naive symmetric recursion", "n": n, "sample": s, "Phi_lower": w,
-                     "alpha_lower": round(w / n ** 1.5, 4)})
-        print(rows[-1], flush=True)
-    for s in range(2):
-        A = np.triu(rng.choice([-1, 1], size=(n, n)), 1); A = A + A.T
-        w = witness(A, s)
-        rows.append({"family": "uniform random signing", "n": n, "sample": s, "Phi_lower": w,
-                     "alpha_lower": round(w / n ** 1.5, 4)})
-        print(rows[-1], flush=True)
-w = witness(paley(61), 1)
-rows.append({"family": "Paley C62 (exact value 229 on file)", "n": 62, "Phi_lower": w, "alpha_lower": round(w / 62 ** 1.5, 4)})
-print(rows[-1])
-os.makedirs(OUT, exist_ok=True)
-json.dump({"note": "lower bounds from explicit states (annealing, 30 restarts x 400 sweeps per sign)", "rows": rows},
-          open(os.path.join(OUT, "naive_recursion.json"), "w"), indent=1)
+def sample_record(S, family, seed):
+    n = len(S)
+    if not np.array_equal(S, S.T) or not (np.abs(S) + np.eye(n, dtype=np.int64) == 1).all():
+        raise ValueError("expected a symmetric zero-diagonal signing")
+    score, spins = witness(S, seed)
+    return {"family": family, "n": n, "sample": seed, "Phi_lower": score,
+            "alpha_lower": round(score / n ** 1.5, 4),
+            "witness_x": "".join("+" if v > 0 else "-" for v in spins),
+            "upper_triangle": "".join("+" if v > 0 else "-" for v in S[np.triu_indices(n, k=1)])}
+
+
+def main():
+    rng = np.random.default_rng(11)
+    rows = []
+    for n in (64, 128, 256):
+        for s in range(3):
+            rows.append(sample_record(sym_recursion(n, rng), "naive symmetric recursion", s))
+        for s in range(2):
+            A = np.triu(rng.choice([-1, 1], size=(n, n)), 1)
+            rows.append(sample_record(A + A.T, "uniform random signing", s))
+    rows.append(sample_record(paley(61), "Paley C62 (exact value 229 on file)", 1))
+    for row in rows:
+        print({k: v for k, v in row.items() if k not in {"witness_x", "upper_triangle"}})
+    write_result("naive_recursion.json", {
+        "seed": 11,
+        "note": "Sample-specific lower bounds only, 30 restarts x 400 sweeps per sign. "
+                "Upper triangle in row-major order, diagonal omitted.",
+        "rows": rows,
+    })
+
+
+if __name__ == "__main__":
+    main()

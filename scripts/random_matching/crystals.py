@@ -2,7 +2,7 @@
 
     python3 crystals.py [K]      # K = 4 (default) reaches order 256; K = 5 tries order 1024
 
-Writes evidence/random_matching_20261115/exact_counts.json.
+Writes a fresh exact_counts.json for K=4.
 """
 import json, math, os, sys, time
 from fractions import Fraction
@@ -10,8 +10,7 @@ from math import comb
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rm_lib import full_tables, chain_flat, flat_type, half_flat_type
-
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "evidence", "random_matching_20261115")
+from matching_output import write_result
 
 # Sylvester comparison: y with H y flat  <=>  y = (-1)^f with f bent.  Bent-function counts in 2, 4, 6, 8
 # variables (Rothaus; Preneel; Langevin-Leander 2011, DOI 10.1007/s10623-010-9455-z).
@@ -53,10 +52,8 @@ def main(K: int = 4):
     out["sylvester_bent_counts"] = {str(N): {"count": str(v), "log2": math.log2(v)} for N, v in BENT.items()}
     out["markov"] = {str(N): f"P(max_(x,y) x^T H_N y = N^(3/2)) <= {flat[str(N)]['float']:.4e}" for N in map(int, flat)}
     out["seconds"] = round(time.time() - t0, 1)
-    os.makedirs(OUT, exist_ok=True)
     name = "exact_counts.json" if K == 4 else f"exact_counts_K{K}.json"
-    with open(os.path.join(OUT, name), "w") as f:
-        json.dump(out, f, indent=1)
+    write_result(name, out)
     print(json.dumps({"expected_crystals": {k: v["float"] for k, v in flat.items()},
                       "expected_half_flat": {k: v["float"] for k, v in half.items()}}, indent=1))
 

@@ -1,0 +1,51 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 1021,
+  "input_manifest_sha256": "b9202749413b06e66bfe054d0fa5047f38b78e9fa2e0f2935befe850f6de5329",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "3",
+        "--dist=load",
+        "tests/test_main_chain_docs.py"
+      ],
+      "exit_code": 1,
+      "seconds": 2.3965464670036454,
+      "started_utc": "2026-12-14T03:01:46.025513+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.............FFF.                                                        [100%]\n=================================== FAILURES ===================================\n_______ test_prop15775_closed_tail_and_power_band_keep_global_gates_open _______\n[gw2] linux -- Python 3.14.4 /usr/bin/python3\nsrc/e1_gmin_m4_small_mass_spectrum.py:53: in _fixed_catalog_dependency\n    data = CATALOG_EVIDENCE.read_bytes()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:778: in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:772: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_gmin_m4_prop15751.json'\n\nThe above exception was the direct cause of the following exception:\ntests/test_main_chain_docs.py:661: in test_prop15775_closed_tail_and_power_band_keep_global_gates_open\n    result = proposition_15775()\n             ^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15775.py:425: in proposition_15775\n    rows = [eventual_first_layer_exclusion(p) for p in SAMPLE_PRIMES]\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15775.py:313: in eventual_first_layer_exclusion\n    quotas = first_layer_quota_certificate(p)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15775.py:274: in first_layer_quota_certificate\n    dependency = _capacity_spectrum_dependency()\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15775.py:257: in _capacity_spectrum_dependency\n    old = affine_parity_small_mass_spectrum(37)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:248: in affine_parity_small_mass_spectrum\n    local = small_mass_spectrum(p)\n            ^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:190: in small_mass_spectrum\n    boolean = _boolean_spectrum_certificate(p)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:129: in _boolean_spectrum_certificate\n    catalog = _fixed_catalog_dependency()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:55: in _fixed_catalog_dependency\n    raise ArithmeticError(\"pinned four-bit evidence unavailable\") from exc\nE   ArithmeticError: pinned four-bit evidence unavailable\n_________ test_global_bridge_scope_requires_literal_type_I_hypotheses __________\n[gw1] linux -- Python 3.14.4 /usr/bin/python3\nsrc/e1_gmin_m4_small_mass_spectrum.py:53: in _fixed_catalog_dependency\n    data = CATALOG_EVIDENCE.read_bytes()\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:778: in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:772: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_gmin_m4_prop15751.json'\n\nThe above exception was the direct cause of the following exception:\ntests/test_main_chain_docs.py:703: in test_global_bridge_scope_requires_literal_type_I_hypotheses\n    result = minimal_four_gap_consequences(37)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15774.py:228: in minimal_four_gap_consequences\n    even_cap, no_bridge = capacity_exclusion(p, 4), capacity_exclusion(p, 5)\n                          ^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15774.py:50: in capacity_exclusion\n    spectrum = affine_parity_small_mass_spectrum(p)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:248: in affine_parity_small_mass_spectrum\n    local = small_mass_spectrum(p)\n            ^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:190: in small_mass_spectrum\n    boolean = _boolean_spectrum_certificate(p)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:129: in _boolean_spectrum_certificate\n    catalog = _fixed_catalog_dependency()\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_small_mass_spectrum.py:55: in _fixed_catalog_dependency\n    raise ArithmeticError(\"pinned four-bit evidence unavailable\") from exc\nE   ArithmeticError: pinned four-bit evidence unavailable\n______________________ test_main_chain_L_open_and_docs_ok ______________________\n[gw0] linux -- Python 3.14.4 /usr/bin/python3\nsrc/e1_type_i_small_prime_exact.py:82: in _verify\n    payload = path.read_bytes()\n              ^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:778: in read_bytes\n    with self.open(mode='rb', buffering=0) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/usr/lib/python3.14/pathlib/__init__.py:772: in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_type_i_badcase_farkas_p5.json'\n\nThe above exception was the direct cause of the following exception:\ntests/test_main_chain_docs.py:12: in test_main_chain_L_open_and_docs_ok\n    out = run_main_chain()\n          ^^^^^^^^^^^^^^^^\nsrc/e1_main_chain_status.py:208: in run_main_chain\n    docs = check_docs_L_status()\n           ^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_main_chain_status.py:92: in check_docs_L_status\n    units = four_e1_units_closed()\n            ^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_main_chain_status.py:43: in four_e1_units_closed\n    type_i = bool(type_I_multilevel_bad_case_ND_closed())\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15275.py:3196: in type_I_multilevel_bad_case_ND_closed\n    return bool(type_I_multilevel_bad_case_closed_all_primes())\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_gmin_m4_prop15750.py:553: in type_I_multilevel_bad_case_closed_all_primes\n    small = type_I_badcase_small_primes_exact()\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_type_i_small_prime_exact.py:225: in type_I_badcase_small_primes_exact\n    return all(verify_type_i_badcase_farkas(p)[\"proved\"] for p in (5, 7))\n           ^^^\nsrc/e1_type_i_small_prime_exact.py:225: in <genexpr>\n    return all(verify_type_i_badcase_farkas(p)[\"proved\"] for p in (5, 7))\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_type_i_small_prime_exact.py:219: in verify_type_i_badcase_farkas\n    return dict(_verify_default(p))\n                ^^^^^^^^^^^^^^^^^^\nsrc/e1_type_i_small_prime_exact.py:208: in _verify_default\n    return _verify(p, CERTIFICATES[p], EXPECTED_SHA256[p])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/e1_type_i_small_prime_exact.py:85: in _verify\n    raise ExactCertificateError(\nE   e1_type_i_small_prime_exact.ExactCertificateError: cannot load exact certificate /tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_type_i_badcase_farkas_p5.json: [Errno 2] No such file or directory: '/tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_type_i_badcase_farkas_p5.json'\n----------------------------- Captured stdout call -----------------------------\nProp 15.168 E(1) structure\n  A tight obstruction: True\n  B deep tight empty: True\n  CD type I k=2p-1 fail ND: True\n  CD historical Type-I two-level slices closed: True\n  CD Type-I all classes closed: False\n  EFG auto-freeness: True\n  EFG k=3p-1 fail impossible: True\n  EFG deep all ND: False\n  E1_closed_general=False\n  open: ['current E1 acceptance predicates unavailable']\n  L_status=OPEN\nwrote /tmp/qml-soulkiller-20261214.cRW6C3rd/docs/repo/evidence/e1_gmin_m4_prop15168.json\n=========================== short test summary info ============================\nFAILED tests/test_main_chain_docs.py::test_prop15775_closed_tail_and_power_band_keep_global_gates_open\nFAILED tests/test_main_chain_docs.py::test_global_bridge_scope_requires_literal_type_I_hypotheses\nFAILED tests/test_main_chain_docs.py::test_main_chain_L_open_and_docs_ok - e1...\n3 failed, 14 passed in 2.06s\n",
+      "timeout": 100
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 3
+}

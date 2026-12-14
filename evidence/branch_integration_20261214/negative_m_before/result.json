@@ -1,0 +1,58 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 1,
+  "input_manifest_sha256": "124056034e56784387cbdfc1d2a317983486b3d8b2dd9dc4f8c5aa1a8c4b3e69",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "scripts/parity_ceiling/defect.c",
+        "-o",
+        "defect"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4958558649959741,
+      "started_utc": "2026-12-14T03:09:45.785330+00:00",
+      "stderr": "",
+      "stdout": "",
+      "timeout": 15
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-c",
+        "import os,subprocess,json\nr=subprocess.run([\"./defect\",\"17\",\"5\",\"-1\",\"6\"],text=True,capture_output=True,env={**os.environ,\"FIRST\":\"1\"},check=True)\ns=r.stdout.split(\"SOLUTION x=\")[1].splitlines()[0]\nprint(r.stdout)\nx=[1 if c=='+' else -1 for c in s]\ndef entry(i,j):\n    if i==j:return 0\n    if i*j==0:return 1\n    return 1 if pow(i-j,8,17)==1 else -1\nfields=[x[i]*sum(entry(i,j)*x[j] for j in range(18)) for i in range(18)]\nprint(\"actual fields\",fields,\"expected\",[1]*6+[5]*12)\nassert sorted(fields)==[1]*6+[5]*12"
+      ],
+      "exit_code": 1,
+      "seconds": 0.13085081899771467,
+      "started_utc": "2026-12-14T03:09:46.281217+00:00",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n    assert sorted(fields)==[1]*6+[5]*12\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "stdout": "SOLUTION x=++--+-+------+-+--\nq=17 c=5 first solution after 8 nodes\n\nactual fields [-7, -7, -7, 1, 1, -7, 1, 1, 1, 1, 1, 1, 1, 1, -7, 1, 1, -7] expected [1, 1, 1, 1, 1, 1, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5]\n",
+      "timeout": 15
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 1
+}

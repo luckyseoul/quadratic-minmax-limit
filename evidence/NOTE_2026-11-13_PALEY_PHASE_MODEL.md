@@ -3,8 +3,8 @@
 **Status:** draft session note (2026-11-13). The original MO limit is OPEN;
 nothing here is entered in `src/original_mo_status.py`.
 
-- Sections 1-2 are proved below (elementary, self-contained) and every
-  identity is re-checked in exact integer arithmetic.
+- Sections 1-2 have elementary proofs below. The checker compares
+  floating-point Fourier expressions with exact integer energies.
 - Section 3 is a proof that uses one external theorem (Rojas-León,
   arXiv:2207.12439v3, Theorem 4). Its hypotheses are verified in the text, but
   the application was made from the statement of that theorem, not from its
@@ -63,8 +63,9 @@ and for the conference form
 and `what(-k) = zhat(M-k)`. The border terms are `C_inf,0 = 1`,
 `C_inf,g^s = 1`, `C_0,g^s = chi(-g^s) = (-1)^s`. ∎
 
-So the form couples frequency `k` only to `M-k`, through one unit complex
-number `J_k / sqrt(q) = e(phi_k / 2 pi)`. The self-paired frequencies are
+So the form couples frequency `k` only to `M-k`. Except at `k = 0,M`,
+the coefficient `J_k / sqrt(q) = e(phi_k / 2 pi)` is a unit complex
+number. The self-paired frequencies are
 `k = +-M/2` (the quartic characters); there `|Im J| = a`, `|Re J| = b` for
 `q = a^2 + b^2`, `a` even, which is Theorem Q of `NOTE_2026-11-12`. Every
 other frequency was untouched until now.
@@ -221,8 +222,9 @@ including even `k` and `gcd(k, M) > 1`; largest deviation of the closed formula
 from the exact integer is `9.1e-7` (at `q = 10009`, `Q ~ 5e5`).
 
 `scripts/phase_model/scan.py` -> `evidence/phase_model_20261113/scan.json`.
-For each `q`: the best square-wave state (all odd `k` coprime to `M` and all
-shifts for `q <= 40000`; preselected by 16 harmonics above), its exact integer
+For each `q`, the best state found by numerical ranking (all odd `k`
+coprime to `M` and all shifts for `q <= 40000`, preselected by 16
+harmonics above), its exact integer
 `Q` by Kronecker substitution, and the exact `Q` after a deterministic batch
 1-opt ascent.
 

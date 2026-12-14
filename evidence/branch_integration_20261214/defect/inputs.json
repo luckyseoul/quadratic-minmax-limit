@@ -1,0 +1,10 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/parity_ceiling_20261111/c62_exclusion.json": "b66cc301beecf6e9d08ddedaabd860ad78d40c68fcb3fed927a819dadc4647b8",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/parity_ceiling/ceiling.py": "2494b4ede2ac24a99a2b36fe9ca1bb6569d0770e83d2c8cd8f37bc1f3094b0c3",
+  "scripts/parity_ceiling/defect.c": "6c20160c51bfc5a27ab79d56c3fbf8db963b74f3dfb7eb60d88517063342b53a",
+  "scripts/parity_ceiling/paley_lib.py": "cef257517f44b05ef5dd4558c1b2e30fab793f4c4c170bfa22f7772efbd925a2",
+  "scripts/parity_ceiling/torus.py": "416bfa2f5629b7ece2afc589379d8adaec7842ad2685f008853c1b2b772e5a24",
+  "tests/test_parity_ceiling_note.py": "d8e78e8ae3a25870b3153efb088c942fbac7e7e1e6725a01301fdcac88ed02e6"
+}

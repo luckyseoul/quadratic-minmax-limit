@@ -2,6 +2,23 @@
 
 Updated 2026-12-14. The original MO limit is OPEN.
 
+**Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
+the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
+December drafts would narrow this to $0.407162113429<L\le H\le0.499999$.
+No argument here establishes either $H=L$ or $H>L$. A sufficient next
+step is an upper comparison at all sufficiently large multiples of
+orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
+
+**Integrated November findings.** [All branches](evidence/branch_integration_20261214/README.md)
+are included. The [quartic note](evidence/NOTE_2026-11-12_QUARTIC_RESONANCE.md)
+gives $\Phi(C_{198})=1373$ and verified witnesses for 80 prime windows.
+Its prime-power extension for the two coherent lifts awaits review.
+The [Mathon matrices](evidence/NOTE_2026-11-13_PALEY_PHASE_MODEL.md)
+have score 147 at order 46. These give upper bounds on the minima.
+The [order-16 bracket](evidence/seidel-quadratic-limit-scratch-2026-11-04/INTEGRATION_STATUS.md)
+remains $m_{16}\in\{28,30\}$. [ARTIFACTS.md](ARTIFACTS.md) indexes
+the two quarantined branches.
+
 **Variance comparison, pending review.** Under the strict upper bound,
 [Section 6](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md) proves
 that even sharp per-cell variance charges in (11) leave a strict
@@ -468,7 +485,7 @@ There is no reviewed proof of convergence or nonconvergence. The value
 `1/2` is unproved. These statements are independent of the status of the
 optional Paley research program.
 
-## Latest finite compute checkpoint
+## September 6 finite compute checkpoint
 
 The [2026-09-06 broad CPU/GPU campaign](evidence/original_mo_broad_campaign_20260906/README.md)
 preserves at least 28,555,014 exhaustive candidate-score evaluations using
@@ -518,7 +535,7 @@ Historical proof notes, scoped local theorems, and exact certificates remain
 available; unproved bridges have not been promoted or declared false.
 See `ARTIFACTS.md` for the preserved branches and terminology.
 
-## Fresh mathematical target
+## Earlier source estimates and open comparisons
 
 The [cap-free source milestone](evidence/original_mo_cap_free_source_global_gap_milestone.json)
 contains the [all-law tail theorem](evidence/NOTE_2026-09-06_ALL_LAW_SECOND_MOMENT_TAIL_GAIN.md).

@@ -1,0 +1,56 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 21,
+  "input_manifest_sha256": "f490d32d3ace88258cd5ab4fe43da5a7fe2236553fb48ba38ec085c5aa8900af",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "3",
+        "--dist=loadfile",
+        "tests/test_random_matching_io.py",
+        "tests/test_random_matching_note.py::test_note_states_status_and_numbers",
+        "tests/test_quartic_resonance_note.py::test_gf25_lift_state_equals_the_exact_order_50_value",
+        "tests/test_quartic_resonance_note.py::test_negative_quotient_optimum_is_retained_as_positive_witness",
+        "tests/test_quartic_resonance_note.py::test_analytic_endpoint_ties_retain_a_witness",
+        "tests/test_quartic_resonance_note.py::test_quotient_process_failure_does_not_leave_a_partial_receipt"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0793899049895117,
+      "started_utc": "2026-12-14T03:06:28.201097+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.........                                                                [100%]\n9 passed in 0.75s\n",
+      "timeout": 30
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 3
+}

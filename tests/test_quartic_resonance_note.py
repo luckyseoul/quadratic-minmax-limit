@@ -10,10 +10,13 @@ import cmath
 import hashlib
 import json
 import math
+import random
+import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts" / "parity_ceiling"
@@ -111,6 +114,19 @@ def test_gf25_lift_state_equals_the_exact_order_50_value():
     Q = np.array([[chi[((x[0] - y[0]) % P, (x[1] - y[1]) % P)] for y in els] for x in els], dtype=np.int64)
     assert (Q @ Q == 25 * np.eye(25, dtype=np.int64) - 1).all()
 
+    # At a nonprime core, norm 25 by itself also allows (5,0).
+    # Test the reduction in §3 at the fourth root g^(3h) in GF(25).
+    h = 6
+    fourth_root = next(e for e, k in ind.items() if k == 3 * h)
+    assert fourth_root[1] == 0 and mul(fourth_root, fourth_root) == (4, 0)
+    parts = [0, 0]
+    for (c0, c1), exponent in ind.items():
+        coeff = chi[((1 - c0) % P, -c1 % P)]
+        parts[exponent % 2] += coeff * (-1) ** (exponent // 2)
+    b, a = parts
+    assert (abs(a), abs(b)) == (4, 3) and math.gcd(a, b) == 1
+    assert (b + fourth_root[0] * a) % P == -((-1) ** h) * math.comb(2 * h, h) % P != 0
+
     def wave(rot, s0):
         return np.array([s0 if e == (0, 0) else (1 if ((ind[e] - rot) % 4) <= 1 else -1) for e in els], dtype=np.int64)
 
@@ -185,15 +201,45 @@ def test_windows_receipt():
 
 
 def test_negative_quotient_optimum_is_retained_as_positive_witness():
-    q = 13
-    C = pl.paley(q)
-    # A single negative border spin gives Q = -q because the core sums to zero.
-    state = np.ones(q + 1, dtype=np.int64)
-    state[0] = -1
-    assert int(state @ C @ state) == -2 * q
-    encoded = win.positive_witness(q, C, -q, state)
-    result = np.array([1 if ch == "+" else -1 for ch in encoded], dtype=np.int64)
-    assert int(result @ C @ result) == 2 * q
+    addendum = json.loads((RECEIPTS / "window_witnesses.json").read_text())
+    for row in addendum["rows"]:
+        q = row["q"]
+        C = pl.paley(q)
+        positive = np.array([1 if ch == "+" else -1 for ch in row["witness_x"]], dtype=np.int64)
+        # Invert the signed permutation, then check the original quotient
+        # character as well as the signed objective. No optimizer is needed.
+        original = np.empty_like(positive)
+        original[0] = -positive[0]
+        original[1 + pl.prim_root(q) * np.arange(q) % q] = positive[1:]
+        value = row["signed_Q"]
+        assert int(original @ C @ original) == 2 * value == -2 * row["L"]
+        for gen, sign in zip(row["generators"], row["signs"], strict=True):
+            pi, signs = win.signed_perm(gen, q, pl.chi_table(q))
+            assert np.array_equal(original[pi], original * signs * sign)
+        assert win.positive_witness(q, C, value, original) == row["witness_x"]
+
+
+@pytest.mark.parametrize("q, expected", [(5, "quartic square wave"), (13, "torus (Thm 4)")])
+def test_analytic_endpoint_ties_retain_a_witness(monkeypatch, q, expected):
+    monkeypatch.setattr(win, "cyclic_generators", lambda *_: ())
+    monkeypatch.setattr(win, "sampled_groups", lambda *_: ())
+    row = win.window(q, random.Random(20261112))
+    assert row["L_source"] == expected
+    state = np.array([1 if ch == "+" else -1 for ch in row["witness_x"]], dtype=np.int64)
+    assert int(state @ pl.paley(q) @ state) == 2 * row["L"]
+
+
+def test_quotient_process_failure_does_not_leave_a_partial_receipt(monkeypatch, tmp_path):
+    monkeypatch.setattr(win.tempfile, "tempdir", str(tmp_path))
+
+    def fail(args, **kwargs):
+        assert kwargs["check"] and Path(args[-1]).is_file()
+        raise subprocess.CalledProcessError(1, args)
+
+    monkeypatch.setattr(win.subprocess, "run", fail)
+    with pytest.raises(subprocess.CalledProcessError):
+        win.exact_max(pl.paley(5), np.eye(6, dtype=np.int64))
+    assert not list(tmp_path.iterdir())
 
 
 def test_quartic_receipt():

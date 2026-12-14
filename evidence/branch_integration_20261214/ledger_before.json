@@ -1,0 +1,46 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 959,
+  "input_manifest_sha256": "4de4ff276059ff5f81823c964a2098009c48e0046924f9e0a9e2c2e762b68889",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "tests/test_corrected_proof_ledger_parity.py"
+      ],
+      "exit_code": 1,
+      "seconds": 0.35624572199594695,
+      "started_utc": "2026-12-14T02:54:21.768137+00:00",
+      "stderr": "",
+      "stdout": "..FFF.                                                                   [100%]\n=================================== FAILURES ===================================\n_______ test_canonical_documents_do_not_soft_close_retracted_reductions ________\ntests/test_corrected_proof_ledger_parity.py:77: in test_canonical_documents_do_not_soft_close_retracted_reductions\n    assert \"OPEN_RETRACTED_REDUCTION\" in text, document\nE   AssertionError: PosixPath('/tmp/qml-soulkiller-20261214.cRW6C3rd/ledger_before/repo/STATUS.md')\nE   assert 'OPEN_RETRACTED_REDUCTION' in '# Current mathematical status\\n\\nUpdated 2026-12-14. The original MO limit is OPEN.\\n\\n**Variance comparison, pending...on with sufficient error control is established.\\nFinite exclusions and moment identities do not change that status.\\n'\n__________ test_corrected_chain_is_identical_in_canonical_narratives ___________\ntests/test_corrected_proof_ledger_parity.py:104: in test_corrected_chain_is_identical_in_canonical_narratives\n    assert CORRECTED_CHAIN in normalized, relative\nE   AssertionError: STATUS.md\nE   assert '2503 -> 2219 -> 1744 -> 1481 -> 1368 -> 1228 -> 1215 -> 1213 -> 1020 -> 869 -> 321 -> 19 -> 14 -> 0' in '# Current mathematical status Updated 2026-12-14. The original MO limit is OPEN. **Variance comparison, pending revie...rison with sufficient error control is established. Finite exclusions and moment identities do not change that status.'\n________ test_global_api_prose_separates_bounded_true_from_global_false ________\ntests/test_corrected_proof_ledger_parity.py:120: in test_global_api_prose_separates_bounded_true_from_global_false\n    assert \"residual_ii_bounded_even_k_le_4p_minus_2_closed=True\" in status\nE   AssertionError: assert 'residual_ii_bounded_even_k_le_4p_minus_2_closed=True' in '# Current mathematical status\\n\\nUpdated 2026-12-14. The original MO limit is OPEN.\\n\\n**Variance comparison, pending...on with sufficient error control is established.\\nFinite exclusions and moment identities do not change that status.\\n'\n=========================== short test summary info ============================\nFAILED tests/test_corrected_proof_ledger_parity.py::test_canonical_documents_do_not_soft_close_retracted_reductions\nFAILED tests/test_corrected_proof_ledger_parity.py::test_corrected_chain_is_identical_in_canonical_narratives\nFAILED tests/test_corrected_proof_ledger_parity.py::test_global_api_prose_separates_bounded_true_from_global_false\n3 failed, 3 passed in 0.11s\n",
+      "timeout": 300
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 1
+}

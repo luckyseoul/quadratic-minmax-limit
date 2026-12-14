@@ -1,0 +1,23 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-11-15_RANDOM_MATCHING_CRYSTALS.md": "a001cbc6c478d12a351c3dae6da172e7ab641fec01b2937090ee2ea471a4b751",
+  "evidence/quartic_resonance_20261112/window_witnesses.json": "9a834ff358dfc6b5a37177c6299805dbdea2ebece9b6cf8355fd38706f58372a",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/parity_ceiling/ceiling.py": "2494b4ede2ac24a99a2b36fe9ca1bb6569d0770e83d2c8cd8f37bc1f3094b0c3",
+  "scripts/parity_ceiling/paley_lib.py": "cef257517f44b05ef5dd4558c1b2e30fab793f4c4c170bfa22f7772efbd925a2",
+  "scripts/parity_ceiling/quartic.py": "be137c21827f5b021c72b555ee253e347ccb6ebeb004b8819887549320f9743a",
+  "scripts/parity_ceiling/recover_window_witnesses.py": "f15c11ce98f97e64a2941ae8995e44328be4688c50806f65dac3fd5391fc7e08",
+  "scripts/parity_ceiling/sym.py": "4aa4ac780d898bf9f6c8acfff0ec32d75533216a6490d3d65bddcc5d69ea5dd9",
+  "scripts/parity_ceiling/torus.py": "416bfa2f5629b7ece2afc589379d8adaec7842ad2685f008853c1b2b772e5a24",
+  "scripts/parity_ceiling/windows.py": "bd40ae412739a00001921dcbd8eb699b51282dda94db530395596b464735c182",
+  "scripts/random_matching/crystals.py": "40f273b633609c2ac42e6bffa719e8d6ba59e431d9a8cff2f070a6be37fe3359",
+  "scripts/random_matching/matching_output.py": "2883026d527e83c572d0c6769d24ae96d1b886c8c430f98c09979965a9117c97",
+  "scripts/random_matching/mc_check.py": "acceb880dc2ccf0dadab4597f3c9498c190544e8aef9daa101be012be13c6231",
+  "scripts/random_matching/naive_recursion.py": "579ae5185f7963b391a59a9b67218d90021b742124029bb959eea05c241493e0",
+  "scripts/random_matching/rm_lib.py": "7be640bf2763548065e33ce2f1887d1512450fa3ca2641b04bed74fc9c90b923",
+  "scripts/random_matching/sa.c": "3142a1d22475e827f319c0b03644c45f475d5af850e2e25f3081d6179fa9a97a",
+  "scripts/random_matching/symmetric_checks.py": "11ebde1bd45e237642dd8584465324cbd58567c67b9e2af4f8794a2fe8c55e81",
+  "tests/test_quartic_resonance_note.py": "b14cdfd9365fbef08ba862bb230bae6eb8f910b3f8e50535aa79377622178087",
+  "tests/test_random_matching_io.py": "4993e12d7e84e2895b5e63df51210ae383af55653bedf064d652d13ffd23102e",
+  "tests/test_random_matching_note.py": "980048fa3cc2bd4ab6ae086ccc24217b4f9a7f2a5364415b83ac788da0233625"
+}

@@ -1,0 +1,53 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 1837,
+  "input_manifest_sha256": "6f18e19b6198e916cedfb27871ca3a5ecb26a1a93ac5a1dbf819a0e319e5c4cc",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "3",
+        "--dist=loadfile",
+        "tests/test_corrected_proof_ledger_parity.py",
+        "tests/test_original_mo_status.py",
+        "tests/test_k50_gpu_receipt.py"
+      ],
+      "exit_code": 1,
+      "seconds": 1.2062064210040262,
+      "started_utc": "2026-12-14T03:01:46.219238+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.........................................F........                       [100%]\n=================================== FAILURES ===================================\n________ test_global_api_prose_separates_bounded_true_from_global_false ________\n[gw1] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_corrected_proof_ledger_parity.py:138: in test_global_api_prose_separates_bounded_true_from_global_false\n    assert residual_ii_bounded_even_k_le_4p_minus_2_closed() is True\nE   assert False is True\nE    +  where False = <function residual_ii_bounded_even_k_le_4p_minus_2_closed at 0x7d30d32f7270>()\n=========================== short test summary info ============================\nFAILED tests/test_corrected_proof_ledger_parity.py::test_global_api_prose_separates_bounded_true_from_global_false\n1 failed, 49 passed in 0.88s\n",
+      "timeout": 100
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 3
+}

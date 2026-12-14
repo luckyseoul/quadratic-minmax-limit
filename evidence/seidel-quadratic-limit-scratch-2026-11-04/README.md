@@ -6,6 +6,7 @@ The scoped external software check passed 10 tests; 2 optional language
 checks were skipped because PowerShell and Mono were unavailable. See the
 [raw receipt](integration_20261113/order16_tests.json) and
 [tested input hashes](integration_20261113/order16_inputs.json).
+Both skipped checks [passed on December 14](../branch_integration_20261214/order16_compilers/result.json).
 
 ## Finite conditional arithmetic
 
@@ -54,4 +55,3 @@ Method cards: [METHOD.md](METHOD.md), [METHOD2.md](METHOD2.md),
 - https://github.com/Robby955/mo-413935-research
 - https://oeis.org/A399208
 - https://mathoverflow.net/questions/413935
-

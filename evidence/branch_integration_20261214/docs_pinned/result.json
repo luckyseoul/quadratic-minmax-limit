@@ -1,0 +1,53 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 1024,
+  "input_manifest_sha256": "165e04e3855e2d39a00543a20c3bb4713fc6a70ff4617370dff202ec62d35a33",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "3",
+        "--dist=load",
+        "tests/test_main_chain_docs.py::test_prop15775_closed_tail_and_power_band_keep_global_gates_open",
+        "tests/test_main_chain_docs.py::test_global_bridge_scope_requires_literal_type_I_hypotheses",
+        "tests/test_main_chain_docs.py::test_main_chain_L_open_and_docs_ok"
+      ],
+      "exit_code": 0,
+      "seconds": 2.752338880993193,
+      "started_utc": "2026-12-14T03:02:17.881378+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n...                                                                      [100%]\n3 passed in 2.40s\n",
+      "timeout": 100
+    }
+  ],
+  "schema": "qml_soulkiller_integration_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS"
+  ],
+  "worker_budget": 3
+}

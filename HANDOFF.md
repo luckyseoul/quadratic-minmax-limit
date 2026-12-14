@@ -1,3 +1,31 @@
+## 2026-12-14 — All branches integrated through `e9dca50`
+
+The original MO limit is OPEN. Read [STATUS.md](STATUS.md) for the
+reviewed bounds and the separate December drafts. The [merge record](evidence/branch_integration_20261214/README.md)
+covers the restored November review, the November 12 supplement, the
+November 13 and 15 consultation, and the order-16 fixes. [ARTIFACTS.md](ARTIFACTS.md)
+indexes the archived experiments, conditional notes and corrected ledger.
+The production registry remains empty.
+
+**One sufficient comparison.** Put $L=\liminf\alpha_n$ and
+$H=\limsup\alpha_n$. Choose $n_j\to\infty$ with $\alpha_{n_j}\to L$.
+Find $\varepsilon_j\to0$ and finite thresholds $D_j$ such that for
+every integer $d\ge D_j$ there is a complete signing $B$ of order $n_jd$
+with
+
+$$
+ \max_{x\in\{\pm1\}^{n_jd}}
+ \frac{|x^T B x|}{2(n_jd)^{3/2}}\le\alpha_{n_j}+\varepsilon_j.
+$$
+
+For fixed $j$ take $d=\lceil N/n_j\rceil$. Restrict to $N$ vertices
+and average over omitted spins. This costs at most a factor
+$(n_jd/N)^{3/2}\to1$, so $H\le\alpha_{n_j}+\varepsilon_j$. Now let
+$j\to\infty$. The missing step is the displayed estimate. In the
+replication approach it requires the joint maximum of the old energy
+at the cell means and the residual on that same assignment. The
+selected sources in (1) are not known to approach $L$.
+
 ## 2026-12-14 — Sharp variance charges still lose
 
 [Section 6](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md) after
@@ -2344,6 +2372,10 @@ Checked and left conditional:
   scalar axioms.
 
 ## 2026-10-06 repo layout: main plus two side branches
+
+**Historical layout.** The [December 14 integration](evidence/branch_integration_20261214/README.md)
+made both branches ancestors of `main` and kept their material in
+quarantine. The following describes October 6.
 
 Tracking is `main` only. The limit is still OPEN. Do not reopen a side
 branch as a live attack, and do not recreate the deleted branch names.

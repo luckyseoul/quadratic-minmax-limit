@@ -47,5 +47,9 @@ python3 -m pytest tests/test_parity_ceiling_note.py tests/test_quartic_resonance
 
 `defect` arguments: `q c t1 n1 t2 n2 ...` where `c` is the modal field value
 and the remaining fields are `c + 4 t_k` with multiplicity `n_k`, listed in
-the order the vertices are placed (tightest role first). `FIRST=1` stops at
-the first solution.
+the order the vertices are placed (tightest role first). The fixed arrays
+support prime `q = 1 mod 4` up to 255, odd `c`, at most 16 nonzero roles
+and at most `q+1` support vertices. `FIRST=1` stops at the first solution.
+Leave `SECOND_SIGN` unset to examine both signs, or cover both `+1` and
+`-1` runs. The reported count is after symmetry pins. The printed witness
+is checked against every field, including when `(q-c²)/4` is negative.

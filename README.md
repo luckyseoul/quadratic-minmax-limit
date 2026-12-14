@@ -19,6 +19,14 @@ reported two-step numerical locator is about `0.3258669876`; no new decimal
 is assigned to `B_infty`.
 
 **December 14, pending independent review.** The
+[replication argument](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
+preserves the normalized score of specially chosen signings below
+$1/2$ for every multiplier $d\ge n^4$. For unrestricted minimizers,
+the old energy and the residual must be controlled on the same spins
+to make this approach work. Section 6 shows why optimizing separate
+variance charges still leaves a strict gap if the strict upper bound holds.
+
+The
 [Fourier lift](evidence/NOTE_2026-12-14_FOURIER_SIGN_GRAMS.md)
 has best iterated limit $1/2$ within its own family. At fixed source
 order, allowing several directions per fiber recovers the full real
@@ -68,8 +76,8 @@ family of active stable near-edge states. See
 
 Start with [CORE.md](CORE.md) for the route-neutral mathematics,
 [STATUS.md](STATUS.md) for current claims, and [HANDOFF.md](HANDOFF.md) for
-continuation. [ARTIFACTS.md](ARTIFACTS.md) records the 2026-09-05 reset and
-the complete archived research states.
+continuation. [ARTIFACTS.md](ARTIFACTS.md) records the September reset,
+the December branch merges and the scope of the archived research.
 
 The long [solution.md](solution.md), proof notes under `evidence/`, and
 theorem checkers under `src/` retain scoped mathematical results. They are

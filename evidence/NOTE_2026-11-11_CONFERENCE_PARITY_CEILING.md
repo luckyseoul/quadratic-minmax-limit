@@ -172,7 +172,12 @@ and `m = (q − c²)/4`. Then `(C + c) e = m x`; conversely an integer `e` with
 pattern occurs iff there are a support `S`, values `t_i` and signs `x_i` on
 `S` with
 
-    (Ce)_i = x_i (m − c t_i)  on S,          |(Ce)_i| = m  off S.
+    (Ce)_i = x_i (m − c t_i)  on S,          |(Ce)_i| = |m|  off S.
+
+The off-support sign is `x_i = (Ce)_i / m`. This matters when `m < 0`,
+as in the order-18 control. The December 14 correction to the witness
+printer and row check is documented in the
+[integration record](branch_integration_20261214/README.md).
 
 Here `c = 7`, `m = 3`, `|S| = 12` or `15`: a search over sparse integer
 vectors, not over `2^61` states. `PSL(2,61)` acts 2-transitively by signed

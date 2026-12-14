@@ -1,5 +1,21 @@
 # Preserved research artifacts
 
+## 2026-12-14 branch integration
+
+The [integration record](evidence/branch_integration_20261214/README.md)
+lists the merge parents, backup and checks. All branch histories are on
+`main`. The [November parity review](evidence/parity_ceiling_20261111/REVIEW_2026-11-13.md),
+[quartic witnesses](evidence/NOTE_2026-11-12_QUARTIC_RESONANCE.md),
+[phase model](evidence/NOTE_2026-11-13_PALEY_PHASE_MODEL.md),
+[matching notes](evidence/NOTE_2026-11-15_RANDOM_MATCHING_CRYSTALS.md)
+and [order-16 experiments](evidence/seidel-quadratic-limit-scratch-2026-11-04/INTEGRATION_STATUS.md)
+retain their individual scopes.
+
+The [six speculative files](evidence/quarantined_branch_work/speculative_conditional_notes/README.md)
+and [318 superseded files](evidence/quarantined_branch_work/superseded_experiments/README.md)
+are available with per-file digests. Their historical tests and claims have
+no authority over the global proof registry.
+
 ## Retired research autopilot
 
 The self-steering `research_autopilot.py` controller and its task/dispatch
@@ -53,12 +69,12 @@ branched off, while retaining valid mathematics and returning attention to
 the original convergence question. Nothing in this reset proves or
 disproves the parked lemmas.
 
-| Branch | Commit | Preserved state |
+| Historical branch name | Commit | Preserved state |
 | --- | --- | --- |
 | `archive/2026-09-05-paley-research` | `ad8c6920412af0b3c23629afe2a9e95060c5471e` | Complete pre-reset residual checkout, including all 48 dirty files, scoped corrections through 15.775, diagonal proofs, source, tests, and receipts |
 | `archive/2026-09-05-main-local-edits` | `c2e13218cceb7e1fb36de8f2625bf4c4a7c0a606` | Separate original main checkout at `cf32d21` with its 22 pre-existing dirty files |
 
-The old `residual/p13-u6-common-moments` reference remains at
+The old `residual/p13-u6-common-moments` tip is preserved at
 `a25fe0ab81830438832ec7e581257f257dbe1c5d`. The first archive includes
 its subsequent uncommitted work. No reviewed material was silently dropped.
 The two compatible housekeeping changes from the second archive are
@@ -67,9 +83,9 @@ retained on main; stale documentation expectations are not restored.
 Read an exact old document without switching the working tree:
 
 ```sh
-git show archive/2026-09-05-paley-research:HANDOFF.md
-git show archive/2026-09-05-paley-research:GOAL.md
-git show archive/2026-09-05-main-local-edits:pytest.ini
+git show ad8c6920412af0b3c23629afe2a9e95060c5471e:HANDOFF.md
+git show ad8c6920412af0b3c23629afe2a9e95060c5471e:GOAL.md
+git show c2e13218cceb7e1fb36de8f2625bf4c4a7c0a606:pytest.ini
 ```
 
 ## What is parked
@@ -90,6 +106,13 @@ conditional reductions remain available on main. The long `solution.md`,
 package, and proposition audit are reference collections, not instructions
 to resume a route. Retractions remain explicitly labelled. No blanket
 claim is made that every historical proof has been freshly reviewed.
+
+The [corrected ledger](evidence/PROPOSITION_DEDUP_AUDIT_2026-08-30.md)
+and [proof collection](solution.md) retain the `OPEN_RETRACTED_REDUCTION`
+labels for 15.678 and 15.684. The signed transport of 15.721 supersedes
+their boundary role. In the optional Paley diagnostics,
+`residual_ii_bounded_even_k_le_4p_minus_2_closed=True` covers a bounded
+range only. The larger even orders keep `residual_ii_full_closed=False`.
 
 ## Unambiguous terminology
 

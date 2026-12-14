@@ -180,12 +180,21 @@ def test_defect_solver_controls(tmp_path):
         out = subprocess.run([str(exe), *map(str, args)], env=env,
                              capture_output=True, text=True, check=True).stdout
         if stop_after_first and "SOLUTION x=" in out:
+            q, c, *roles = args
+            x = _x(out.split("SOLUTION x=")[1].splitlines()[0])
+            expected = [c + 4*t for t, count in zip(roles[::2], roles[1::2])
+                        for _ in range(count)]
+            expected.extend([c] * (q + 1 - len(expected)))
+            assert sorted(pl.fields(pl.paley(q), x).tolist()) == sorted(expected)
             return 1
         return int(out.strip().split("solutions_found=")[1])
 
     # patterns that occur: C18 maximiser {1:6, 5:12}; C38 maximiser {1:2, 5:27, 9:9}
     assert solutions(17, 5, -1, 6, stop_after_first=True) > 0
     assert solutions(37, 5, -1, 2, 1, 9, stop_after_first=True) > 0
+    for invalid in ([], [25, 5, 1, 1], [257, 5, 1, 1], [17, 5, -1, 19]):
+        proc = subprocess.run([str(exe), *map(str, invalid)], capture_output=True)
+        assert proc.returncode == 2 and b"solutions_found" not in proc.stdout
     # order 62, first of the two patterns at Q = 235: no solution (the second pattern takes minutes; see receipt)
     assert solutions(61, 7, 2, 1, -1, 2, 1, 9) == 0
     receipt = json.loads((RECEIPTS / "c62_exclusion.json").read_text())
