@@ -2,6 +2,11 @@
 
 Updated 2026-12-14. The original MO limit is OPEN.
 
+**Variance comparison, pending review.** Under the strict upper bound,
+[Section 6](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md) proves
+that even sharp per-cell variance charges in (11) leave a strict
+gap above the unrestricted upper endpoint in (13).
+
 **Replication below one half, pending review.** The
 [replication proof](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
 constructs complete signings that transport the entire old normalized

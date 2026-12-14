@@ -625,6 +625,62 @@ a genuine comparison of individual energy functions, but replacing
 the variance cost by the actual joint maximum remains essential to
 obtain convergence by this approach.
 
+## 6. Even a sharp variance charge leaves a strict gap
+
+The obstruction is independent of the residual construction. Let
+$H=\limsup_N\alpha_N$. Allow arbitrary nonnegative weights $c_i$
+fixed before choosing the spins, with mean $\bar c$. In (11) replace
+the charge by $n^{-1}\sum_i c_i(1-y_i^2)$ and in $T_c$ make the same
+replacement. Write $T_{\bf c}$ for the resulting functional.
+
+**Necessary cost.** If this absolute error comparison holds for one
+source per order along an unbounded subsequence, at every $d\ge n^4$
+with uniform $o(1)$ error, then $\liminf\bar c\ge2H$ along it.
+Indeed $F=M_B-UM_AU^T$ has doubled scalar score at most
+$\bar c+o(1)$. If the mean charge is unbounded we need only consider
+subsequences on which it stays bounded. Off the diagonal the entries
+of $\sqrt N F$ are signs perturbed by at most $1/\sqrt d$, and
+the diagonal vanishes. Divide by $1+1/\sqrt d$ and round independently
+as in Section 4. The variance sum is $O(1/\sqrt d)$ and the operator
+rounding error is $o(1)$ uniformly. The division only decreases the
+scalar score. Restricting from the next multiple as in (13) proves
+the claim. This argument needs no intertwining hypothesis.
+
+**Strict loss.** For every $u>0$ and every source,
+$$
+ 2T_{\bf c}(A)\ge
+ \bar c+e^{-u}\left[\sqrt{1-1/n}\,u-\bar c\sinh u\right].           \tag{14}
+$$
+Use the two correlation matrices
+$G_\pm=(I\pm A/\sqrt{n-1})^2/2$. For each orientation take centered
+Gaussian $Z$ with covariance $G_\pm$ and set
+$y_i=\sin(\sqrt u Z_i)$. Then
+$\mathbb E y_i y_j=e^{-u}\sinh(u(G_\pm)_{ij})$ by the Gaussian
+characteristic function. The expected variance charge is the same
+for both signs. Test the positive quadratic on the first law and
+the negative on the second and average. With $K=(G_++G_-)/2$,
+the averaged quadratic contribution is
+$$
+ \frac{e^{-u}}{n\sqrt n}
+ \sum_{i\ne j}\cosh(uK_{ij})\sinh(u/\sqrt{n-1}).
+$$
+Bounding the hyperbolic cosine by one from below and $\sinh t$
+by $t$ for $t\ge0$ proves (14).
+
+The coefficient of $\bar c$ in (14) is positive. Consequently for
+any such comparisons and their corresponding sources,
+$$
+ \liminf T_{\bf c}(A)\ge H+\tfrac12 e^{-u}(u-2H\sinh u).
+$$
+If $H<1/2$ as in the December 12 draft, any sufficiently small fixed
+$u>0$ gives a **strict** gap above $H$, even with optimally chosen
+weights. This rules out closing the problem by optimizing this
+separate variance bound. It says nothing adverse about the actual
+joint maximum. The two orientations use the same weights, which is
+essential to the stated scope. The earlier
+[soft-spin estimate](NOTE_2026-09-05_SCALAR_TEMPLATE_GAMMA_BOUND.md)
+concerns a bilinear template with a geometric-mean charge.
+
 ## Scope
 
 The normalized optimum of these selected sources is locked to the

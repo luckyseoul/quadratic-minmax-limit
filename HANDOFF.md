@@ -1,3 +1,14 @@
+## 2026-12-14 — Sharp variance charges still lose
+
+[Section 6](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md) after
+`6af196f`. For (11) with fixed nonnegative per-cell charges the
+average charge is at least twice the unrestricted upper endpoint
+asymptotically. Equation (14) then forces the optimized envelope
+strictly above that endpoint assuming the December 12 strict upper
+bound. The old bilinear soft-spin estimate has a different charge.
+Do not iterate or tune (13) to seek convergence. The actual joint
+maximum remains open. This argument is pending review.
+
 ## 2026-12-14 — Replication below one half
 
 The original MO limit is OPEN. Local parent
