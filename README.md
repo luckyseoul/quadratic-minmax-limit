@@ -9,11 +9,16 @@ Someone who sees those signs then assigns a spin $x_i=\pm1$ to each
 vertex to make the absolute score as large as possible. How small can
 you make that worst case?
 
+For a fixed signing, the score and its largest magnitude are
+
 $$
-\begin{aligned}
-Q_A(x)&=\sum_{i<j}A_{ij}x_ix_j, & \Phi(A)&=\max_x |Q_A(x)|,\\
-m_n&=\min_A\Phi(A), & \alpha_n&=\frac{m_n}{n^{3/2}}.
-\end{aligned}
+Q_A(x)=\sum_{i\lt j} A_{ij}x_ix_j,\qquad \Phi(A)=\max_x |Q_A(x)|.
+$$
+
+Minimize over signings and divide by $n^{3/2}$ to get the sequence
+
+$$
+m_n=\min_A \Phi(A),\qquad \alpha_n=\frac{m_n}{n^{3/2}}.
 $$
 
 [Reviewed results](CORE.md) · [Current status](STATUS.md) · [Open steps](HANDOFF.md) · [Research archive](ARTIFACTS.md)
@@ -34,7 +39,7 @@ average of $Q^2$ is 10 for every signing. Each of the ten squared
 terms contributes one, and the cross terms average to zero. Some
 integer score must therefore have magnitude at least $\sqrt{10}$,
 hence at least 4. This proves [the minimum at order five](CORE.md#2-restriction-and-padding)
-is $m_5=4$, so $\alpha_5=4/(5\sqrt5)$.
+is $m_5=4$, so $\alpha_5=4/(5\sqrt{5})$.
 
 ## What the bounds say
 
@@ -47,14 +52,14 @@ A hollow circle excludes the endpoint and a filled circle includes it.
 
 **Reviewed.** [CORE §§4–6](CORE.md#4-a-uniform-gaussian-lower-bound)
 gives $B_\infty\le L\le H\le1/2$. The plot uses the explicit, slightly
-weaker reference $B_{\rm tilt}=0.3258530333538241\ldots$.
+weaker reference $B_{\mathrm{tilt}}=0.3258530333538241\ldots$.
 The [infinite hierarchy](evidence/NOTE_2026-09-24_TIE_RESOLVED_INFINITE_LADDER.md)
 defines $B_\infty$ as a supremum. It gives $B_2\approx 0.3258669876$
-at two steps, and $B_\infty>B_2$.
+at two steps, and $B_\infty\gt B_2$.
 
 **Pending independent review.** The [martingale lower bound](evidence/NOTE_2026-12-14_MARTINGALE_GRID.md)
 and [directed shuffle upper bound](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
-give $0.4153<L\le H<0.499886$. The finite checks verify parts of
+give $0.4153\lt L\le H\lt 0.499886$. The finite checks verify parts of
 each argument. The passages to arbitrarily large orders still need review.
 
 ## What would prove convergence
@@ -144,7 +149,7 @@ The December arguments below also await independent review.
   from using several directions in one fiber.
 - The December 13 [adaptive Gaussian](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
   and [signed shuffle](evidence/NOTE_2026-12-13_GAUSSIAN_SHUFFLE_BOUND.md)
-  drafts gave $0.407162113429<L\le H\le0.499999$. They also bound
+  drafts gave $0.407162113429\lt L\le H\le0.499999$. They also bound
   the product of the two one-sided maxima and give an upper coefficient
   of $0.995$ for the bilinear Gale–Berlekamp problem. The
   [December 12 strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
@@ -156,7 +161,7 @@ The December arguments below also await independent review.
   limits what can be recovered by odd functions on disjoint groups.
 - For single-vertex extensions, the [signed disagreement estimate](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md)
   improves the [conditional entropy bound](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md)
-  to $0.9544n$ for large orders. This still exceeds the $\sqrt n$
+  to $0.9544n$ for large orders. This still exceeds the $\sqrt{n}$
   scale. The [stable-state test](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
   and the [September Komlós criterion](evidence/NOTE_2026-09-24_KOMLOS_ONE_VERTEX_EXTENSION.md)
   give conditional comparisons at that scale.
