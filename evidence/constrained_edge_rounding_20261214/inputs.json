@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md": "1d8a421946dee6036073810dac3bf8d098cab1873a7bd861974ff499570820de",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_constrained_edge_rounding.py": "cb8812dbc48c33ab5b275e883b81aa6ddedfee14f38bbab1312ec2b267142e2e"
+}

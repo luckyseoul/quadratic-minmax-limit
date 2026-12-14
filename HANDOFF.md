@@ -1,3 +1,22 @@
+## 2026-12-14 — Rounding old and new edges with a chosen subspace
+
+The original MO limit is OPEN. The [draft after e5479ab](evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md)
+gives (1) for changes at the same order, (8) for appending vertices,
+and (11)–(13) for many separated spins at **every** sufficiently large
+exact minimizer. The last result uses the same signing throughout the
+packing. It gives approximate stability under collective changes.
+The [14 checks](evidence/constrained_edge_rounding_20261214/result.json)
+on Soulkiller cover finite identities and margins with
+[hashed inputs](evidence/constrained_edge_rounding_20261214/inputs.json).
+Review the Hessian on fractional coordinates, the two union bounds
+in (12), and the order of choosing the penalized center in (13).
+
+The open step is to bound one cross block on all dangerous spins
+at the neutral cost after subtracting their old deficits. The center
+criterion (9) is sufficient. With $u=t/n\to0$ it cannot work with
+$1\le k\le10^{-6}nu^2$ centers. This restriction concerns (9) alone.
+The direct large-multiple comparison remains below.
+
 ## 2026-12-14 — Prescribed means and a better upper bound on growth
 
 The original MO limit is OPEN. The

@@ -9,6 +9,16 @@ No argument here establishes either $H=L$ or $H>L$. A sufficient next
 step is an upper comparison at all sufficiently large multiples of
 orders approaching $L$. [HANDOFF.md](HANDOFF.md) gives the quantifiers.
 
+**All-order packing, pending review.** The
+[rounding proof](evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md)
+gives an extension estimate (8) with the subspace chosen after seeing
+the source. For $10^5\log(en)/n\le\delta\le1/4$ every sufficiently
+large exact minimizer also admits more than
+$\lfloor e^{10^{-4}n\delta}\rfloor$ spins within normalized deficit
+$6\sqrt\delta$, with separation (11) and collective improvement bound
+(13). This requires no monotonicity of the minimum. It leaves open
+the upper bound on the interaction with new vertices.
+
 **Upward comparison via prediction, pending review.** The
 [prescribed-mean estimate](evidence/NOTE_2026-12-14_PREDICTABLE_SPINS.md)
 gives an entropy loss of at least $0.052n-o(n)$ near the maximum.
