@@ -213,6 +213,19 @@ the vertex or a property specific to exact optimization.
 
 ## Last major checkpoint
 
+The [quadratic Bernoulli lower tail](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
+and [README figure](docs/figures/random-completion.svg) were pushed
+to `main` at `0bf4d3ae1ac8b50541b28765868fe470943d9afd`. The input and
+result hashes are in the entry above. The verified full snapshot at
+that HEAD includes the Git directories, all-ref bundle and complete
+worktree on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261215T142852Z-0bf4d3ae1ac8-quadratic-bernoulli-lower-tail.zU68oO`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`ccfcae3792a72895c12ebc5c4e1fb47a86473e66c47976d845f2f7dcf8f20f4b` and
+`ba4482819b2d5bde6c9cf2caf74bf4e013cfb1d005b6da6603eec09e652ee49e`.
+
+## Earlier major checkpoint
+
 The 15 December proof of the spectral bound and joint deletion test
 was pushed to `main` at `f2c1d2ae4c3a418a84a9840e659e03882ddc78fa`.
 The [input manifest](evidence/flip_scores_20261215/inputs.json) and
