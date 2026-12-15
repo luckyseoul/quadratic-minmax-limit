@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md": "a24f0af3dbdc3be12059b9958c66a5fa186b6b9fd4f8d66a0405a33edb776d52",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_spin_agreement.py": "365f5244de384845d64dd25e11ec5969e7116ae8b22e3b1f608570422e9ff1fb"
+}

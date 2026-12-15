@@ -10,6 +10,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Agreement under edge noise, pending review.** The
+[resampling argument](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
+gives one set of $O(\sqrt{n/q})$ exceptional vertices in expectation
+outside which every spin within two points of the maximum agrees
+up to reversal. For $o(\sqrt n)$ deficit, fixed $q$ and bounded
+expected normalized score, all contenders have sublinear distance
+from one winner up to reversal, with high probability. This second
+estimate allows different sets of exceptional vertices.
+[28 checks](evidence/spin_agreement_20261215/result.json).
+
 **After independent sign flips, pending review.** At every fixed
 $q\in(0,1/2]$, the [new draft](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)
 bounds the expected increase in the Boolean maximum by

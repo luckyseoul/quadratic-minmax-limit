@@ -20,6 +20,26 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Agreement after resampling, 15 December.** Building on
+`55e1d6d18e026d99096a9e205014a830151aabe6`, the
+[new calculation](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
+controls every contender with deficit below four by the number
+of edges that can switch preferred product. For growing deficits
+clip the difference of two constrained optima in the resampling
+identity. The argument in (11) uses independent bounded fields
+followed by a deterministic translation towards a contender
+selected **after** the input noise. A split by a single random
+edge could select a nearby contender instead. The direct attempt
+to improve the extension cost to $O(\sqrt{n/q})$ is unproved.
+Almost global reversals can change many spins with few changed
+products. An estimate at deficit a fixed multiple of $\sqrt n$
+still needs additional input. The
+[input manifest](evidence/spin_agreement_20261215/inputs.json) and
+[28 checks](evidence/spin_agreement_20261215/result.json)
+have SHA-256 digests
+`6b3a9134ba3505ff023268e12c50d60b8b8d3b6f5b315050854d18d1a9dceb7b` and
+`a5664365137fcddce30998cf678423b8a9609df415a00440ea727c6cc4e62053`.
+
 **Square-root growth with edge noise, 15 December.** After
 `af60c60b39d0f89b60168cfba49beba6c9ec131e`, the
 [block construction](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)

@@ -1,6 +1,23 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Near-maximizers agree after edge noise
+
+[The agreement proof](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
+uses resampling of a single sign. For deficit below four all
+contenders agree up to reversal off one common set of expected
+size $O(\sqrt{n/q})$. For any deficit $o(\sqrt n)$ at fixed $q$
+and bounded expected normalized score, the whole family lies
+in one Hamming ball of radius $o(n)$ up to reversal with high
+probability. See (11) for the order of limits in the shifted
+test field and [28 checks](evidence/spin_agreement_20261215/result.json).
+
+**Limit of the argument.** A fixed multiple of $\sqrt n$ in (11)
+would require a field which no longer vanishes. The exceptional
+coordinates in (7) need not be common. The derivative of the row
+cost also sees global reversals, even though the edge products
+do not. Keep the $1/q$ dependence in (6) of the extension note.
+
 ## 2026-12-15 — A square-root bound after independent sign flips
 
 Start with [the extension argument](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md).
