@@ -20,6 +20,39 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Next comparison, 15 December.** The [stopping note](HANDOFF.md#next-estimate-to-try)
+gives a sufficient one-vertex inequality (*) at fixed flip rate.
+Here is a way to measure its error. For each noisy signing $B$
+choose a maximizing orientation and spin $(s,x)$ and set
+$$
+ h_i=s x_i(Bx)_i,\qquad
+ r_i=\Phi(B^{-i})-(\Phi(B)-h_i).
+$$
+The restricted spin gives $r_i\ge0$, and $\sum_i h_i=2\Phi(B)$.
+Since flips commute with restriction, $d_i=\mathbb E(h_i-r_i)$.
+For an exact minimizer of $P_q$ it would suffice to prove
+$$
+ \mathbb E\sum_i r_i\le \tfrac12 M_q(n)
+                     + C_q n^{3/2}/\log^2 n .
+$$
+Indeed averaging would then give one fixed $i$ as required.
+This is stronger than (*). It reuses the
+[three-quarter threshold](evidence/NOTE_2026-12-14_VERTEX_PRICES.md#5-the-deletion-threshold-as-a-fraction-of-the-hidden-saving)
+with all expected scores taken at the same $q$.
+
+**Why keep the minimizer hypothesis.** In the hard-score case of
+[the template walk, (12)](evidence/NOTE_2026-12-15_SIGNING_PRICES.md#5-the-entropy-difference-alone-can-miss-the-drift),
+$g(T)=P_q(T)/n^{3/2}$. Fix $0\lt\epsilon\lt0.004$ and
+$q=\epsilon^2/65536$. At arbitrarily large $n$ some template
+has $g(T)\lt L+\epsilon/2$ while the average of $g(T^{-i})$
+exceeds $g(T)$ by at least $\epsilon/(30000n)$. Multiplying by
+$(n-1)^{3/2}$ puts the average saving at least a constant times
+$\epsilon\sqrt n$ below $3P_q(T)/(2n)$, since
+$1-(1-1/n)^{3/2}\le 3/(2n)$. This exceeds the allowed error
+for that fixed $q$.
+This does not exclude a good individual deletion. The comparisons
+at two temperatures below concern a different law on signings.
+
 **Sparse noise, 15 December.** Following
 `e859d4ec41f5a7f11ad54d8a752c1ead12fa17e4`, the
 [entropy and row bounds](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
@@ -339,6 +372,26 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The [extension](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md),
+[spin agreement](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md) and
+[entropy](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md) drafts were
+pushed to `main` through `9d8124be53379083643f1cffc00fce27f5aa7765`.
+The five entries above for this session include the input and result
+hashes. On Soulkiller the five focused runs passed 28, 14, 37, 28 and
+36 checks in chronological order, 143 in total. These finite checks
+leave the asymptotic estimates for independent proof review.
+
+The verified snapshot of that research commit covers the full
+worktree and Git directories. The bundle includes all 13 named refs
+and the three worktree heads. The snapshot is on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261215T170949Z-9d8124be5337-noisy-square-root-extension-and-spin-agreement.iITbLL`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`8294bd1cf65fc2784b1ab4220d9f3fa3f2355bfff4aa0f1f9c7c0320e06a41ec` and
+`41c1151ba19f9367900d2915c527da907851b9436eda2153c6a2d299dfcb903c`.
+This handoff and receipt entry were added after the snapshot.
+
+## Earlier major checkpoint
 
 The [cross-block proof](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md),
 [illustrated paper](paper/quadratic-minimax.pdf) and [writeup](paper/README.md)

@@ -1,6 +1,77 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Stopping point after the independent flip estimates
+
+Resume with [the extension proof, §2](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md#2-the-smoothed-minima-and-the-original-orders).
+The five drafts through `9d8124be53379083643f1cffc00fce27f5aa7765`
+postdate the [paper](paper/README.md). They await independent review.
+The [log](RESEARCH_LOG.md#live-comparison) records 143 focused checks
+and the [verified backup](RESEARCH_LOG.md#last-major-checkpoint).
+No jobs from this session are pending. The bounds on the original
+limit are unchanged.
+
+**What changed.** Flip every edge of a template $A$ independently
+with probability $q$ to get $B$. Write $\Phi(B)=\max_x|x^TBx/2|$
+over sign vectors, $P_q(A)=\mathbb E\Phi(B)$ and $M_q(n)=\min_A P_q(A)$.
+At fixed $0\lt q\le1/2$, adding $t\le n$ vertices with independent
+fair new edges costs $O_q(t\sqrt n)$ in expectation for bounded
+normalized starting scores. This averages over both the old flips
+and the new edges. For one vertex, the multiplier of $M_q(n)/n$
+in the upper bound from (5) with $m=\lceil1/q\rceil$ tends to
+$2m$, above the needed $3/2$. Keep $q$ fixed across orders. The uniform
+error $0\le M_q(n)/n^{3/2}-\alpha_n\le4\sqrt q$ is paid only at the end.
+
+### Next estimate to try
+
+For arbitrarily small fixed $q\gt0$, seek a constant $C_q$ such
+that at every sufficiently large $n$ there is **one exact minimizer**
+$A$ of $P_q$ and one vertex $i$ chosen **before the flips** whose
+deletion gives a template $A^{-i}$ with
+$$
+ d_i=P_q(A)-P_q(A^{-i})
+ \ \ge\ \frac{3M_q(n)}{2n}-C_q\frac{\sqrt n}{\log^2 n}.             \tag{*}
+$$
+This is a sufficient target. Since $M_q(n-1)\le P_q(A^{-i})$,
+the increment of $M_q$ is at least $d_i$. Use
+$1-3/(2n)\le(1-1/n)^{3/2}$ to bound the negative increments of
+$M_q(n)/n^{3/2}$ by $O_q(1/(n\log^2 n))$. They sum to a finite
+number, so the bounded normalized sequence converges. Then
+$H-L\le4\sqrt q$ along these $q$, which would give $H=L$.
+
+One can narrow the search further. If the normalized $M_q$ oscillates,
+apply [the vertex price argument, §2](evidence/NOTE_2026-12-14_VERTEX_PRICES.md#2-what-a-gap-forces-even-under-arbitrarily-slow-drift)
+to $M_q$ in place of $m$. The proof uses monotonicity and the
+two-sided growth bounds, which follow here from (4)–(5) and
+[CORE](CORE.md). With negative bias and $c\gt C_q$, it selects
+orders approaching the lower endpoint of $M_q(n)/n^{3/2}$ with
+$M_q(k)\ge M_q(n)+(3M_q(n)/(2n)-c\sqrt n/\log^2 n)(k-n)$
+for every $k\ge2$. It suffices to establish (*) at one such order,
+since it would contradict this line at $k=n-1$.
+
+**Where exact optimization enters.** Set $D=B^{-i}$,
+$\Delta_D(x)=\Phi(D)-|x^TDx/2|$ and let $\xi_j$ be independent signs
+of mean $1-2q$, independent of $D$. For every $i$,
+$$
+ d_i=\min_{a\in\{\pm1\}^{n-1}}\mathbb E_{D,\xi}
+       \max_x\left(\left|\sum_j a_j\xi_j x_j\right|-\Delta_D(x)\right).
+$$
+For each $x$, optimizing the deleted spin uses
+$\max_{\pm}|u\pm v|=|u|+|v|$. This gives the expression for the
+original row. Replacing the template row by any fixed $a$ cannot improve
+$P_q(A)$, giving the minimum. One row must work across all realizations
+of $D$. Choosing the best deletion separately for each $B$ would
+also reverse the required order of optimization and expectation.
+
+The [agreement estimate](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
+controls distances at deficits $o(\sqrt n)$ for fixed $q$. The row
+test can involve deficits of order $\sqrt n$ or larger. The
+[entropy bound](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md) limits the
+count but gives no lower bound on the displayed minimum. The
+[earlier counterexample, (12)](evidence/NOTE_2026-12-15_SIGNING_PRICES.md#5-the-entropy-difference-alone-can-miss-the-drift)
+also shows why a small fixed tolerance above $L$ can be too coarse
+for the **average** version of (*). See the [quantifiers in the log](RESEARCH_LOG.md#live-comparison).
+
 ## 2026-12-15 — Sparse noise and row cost
 
 [The entropy and row calculation](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
