@@ -8,6 +8,15 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**One temperature at a selected order, pending review.** The
+[cubic penalty](evidence/NOTE_2026-12-15_CUBIC_TEMPERATURE.md)
+keeps a common temperature for additions, replacements and deletions
+and preserves optimality for the symmetric pressure. Under oscillation
+it gives a signed bias in (8) and a subtraction of the relative
+entropy per vertex in (9). The proof also gives an unconditional
+comparison with a vanishing error of uncontrolled sign and rate.
+[23 finite checks](evidence/cubic_temperature_20261215/result.json).
+
 **Testing the new tensor comparison, pending review.** The
 [family 385 scan](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
 derives the exact loss of information for two restored rows.

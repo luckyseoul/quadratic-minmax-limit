@@ -20,6 +20,23 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**One temperature across orders, 15 December.** Starting from the
+[preprint review](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md) pushed
+at `5bfe3c9bc44a3db0c836731b82f3fc126b00fa8b`, the
+[cubic temperature comparison](evidence/NOTE_2026-12-15_CUBIC_TEMPERATURE.md)
+minimizes the symmetric pressure in energy units plus $K^2 T^3/3$.
+The penalty cancels between orders at common $T$. Its derivative
+selects the entropy. Equation (4) retains the cost of using that
+temperature on each competitor. The missing estimate concerns one
+deletion in (9) on an actual minimizing signing with the common
+temperature and its prescribed entropy. The reference comparison
+at the end shows why a vanishing error without a rate is insufficient.
+The [input manifest](evidence/cubic_temperature_20261215/inputs.json)
+and [23 passing checks](evidence/cubic_temperature_20261215/result.json)
+have respective SHA-256 digests
+`027476369188742ddaed68d505b99c06eb72986634466d3b4182b95325a547cd` and
+`fcaca10570c40fc340c8bd8d60f9f7d0b978fa0d4659eed4bd46ccd4cd2f566b`.
+
 **OpenAI Math delta, 15 December.** The [scan and proof](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
 compare `0a7d702` with `d8a83e95f2784780115951f4e26343f0de305676`.
 Four manuscripts were added and all 779 earlier preprint directories

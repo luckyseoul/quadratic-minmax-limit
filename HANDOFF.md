@@ -1,6 +1,27 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Comparing orders at a common temperature
+
+After 5bfe3c9 the [temperature note](evidence/NOTE_2026-12-15_CUBIC_TEMPERATURE.md)
+applies the idea of choosing a stage before the next test. It uses
+the vertex price argument with a cubic penalty independent of the
+order. A selected signing minimizes the ordinary symmetric pressure
+at its chosen temperature. Equation (8) tests every competing signing
+at that same raw temperature, including changes in the number of
+vertices. The normalized inverse temperature lies in $[K,20K]$ for
+fixed sufficiently large $K$. The warm spectral bound for the
+different objective in the two-spin note does not follow here.
+
+**Next implication.** In (9), prove a lower bound of
+$3\bar e_A/4-d_A-C_K/(\log n)^2$ on the left for one deletion at
+each sufficiently large order, for arbitrarily large fixed $K$.
+The opposing bias is available under oscillation. An uncontrolled
+$o(1)$ has no such implication, as the final paragraph shows.
+The [23 checks](evidence/cubic_temperature_20261215/result.json)
+on [these inputs](evidence/cubic_temperature_20261215/inputs.json)
+cover the exact algebra and numerical temperature identities.
+
 ## 2026-12-15 — Four new preprints and a test on the two restored rows
 
 After b02f383 the [differential scan](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
