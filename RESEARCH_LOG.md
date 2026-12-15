@@ -20,6 +20,17 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Weighted code, 15 December.** The [weighted cut code comparison](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md)
+uses one site per edge and two anchors shared by all sites. A single
+ratio now includes the minimum over complete signings. The ordinary
+abelian code tensor is invariant under translating the code, so the
+weights matter. In (4) the order change is exact, including the joining
+edge. An estimate at the scale of the [price comparison](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
+would have to control the two complementary supports. The two-row
+cost need not be the product of separate minima even when the joining
+edge is removed. [15 tests](evidence/weighted_cut_code_20261215/result.json)
+on [these inputs](evidence/weighted_cut_code_20261215/inputs.json).
+
 **Tensor prices, 15 December.** [Fixed-order identities and explicit routing](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)
 give a comparison within $n\log_2 3$ bits on any power for a prescribed
 signing. The [finite checks](evidence/tensor_prices_20261215/result.json)

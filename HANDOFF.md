@@ -1,6 +1,27 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — The full minimum and the two-row comparison
+
+The [weighted code calculation](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md)
+after 8c56e8a realizes the full pressure minimum by a tensor ratio,
+gives the explicit rate error (2) and recovers $m_n$ by integer
+extraction. The number of terms in the code sum is exponential.
+See [15 passing checks](evidence/weighted_cut_code_20261215/result.json)
+on [these inputs](evidence/weighted_cut_code_20261215/inputs.json).
+
+The [manuscript map](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/CONTENTS.md)
+led to the Gaussian cut formula in the arithmetic tensor paper and
+the two-pattern argument in the perceptron paper. Sections 1–3 are
+elementary. The Haar or independent Gaussian assumptions in the spin
+glass and perceptron papers do not hold by optimality alone.
+
+**Next implication.** Equation (4) gives a genuine change of order
+for each base. Bound the gain after deleting a pair from an exact
+minimum, or produce a split of the old vertices permitting two
+whole new rows at the target price. Keep both branches and their
+common base. The elementary product bound fails already at order two.
+
 ## 2026-12-15 — Tensor comparisons for a fixed signing
 
 After 71227d8 the [tensor note](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)

@@ -8,6 +8,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.499886$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Weighted cut code, pending review.** The
+[code ratio](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md) includes
+the minimization over signings. Its spectral minimum is attained at
+a cut. Formula (4) separates the exact two-vertex extension into two
+sign choices on complementary supports. Controlling their common
+split at the required price remains unresolved.
+[15 finite checks](evidence/weighted_cut_code_20261215/result.json).
+
 **Tensor prices, pending review.** [Paired wires](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)
 recover both one-sided maxima from Euclidean prices. The all-spectral
 wire comparison (1) uses the four-point inequality from the linked
