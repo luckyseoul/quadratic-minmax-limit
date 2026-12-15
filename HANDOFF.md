@@ -1,6 +1,27 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Deleting vertices and editing the remaining edges
+
+After ed69a90 the [diagonal comparison](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
+uses the original Boolean maximum plus the minimum trace of a
+diagonal dominating both signs of the signing, weighted by
+$1/(\log n)^2$. Under oscillation, at selected orders the same
+signing has operator norm at most $\sqrt n(\log n)^2$ and exact
+Boolean optimality for changes of fewer than $(\log n)^2/2$ edges.
+Equation (4) includes every multiplicity of each vertex and edits
+of the resulting edges. See [25 exact checks](evidence/diagonal_prices_20261215/result.json)
+and [their inputs](evidence/diagonal_prices_20261215/inputs.json).
+
+**Next implication.** For one minimizer of (2) at each large order,
+find one deletion and up to $ct\sqrt n$ edits attaining a saving
+of at least $(3\Phi(A)/(2n)-C\sqrt n/(\log n)^2)t$ with fixed
+$c,C$. This would contradict (7) with $a>C$. Exact global Boolean
+optimality at the selected orders cannot be assumed. For the
+opposite bias (8) covers copies of inexpensive vertices. The
+quadratic cost in their multiplicities is sharp before filling
+the internal edges even for a two-vertex base.
+
 ## 2026-12-15 — Comparing orders at a common temperature
 
 After 5bfe3c9 the [temperature note](evidence/NOTE_2026-12-15_CUBIC_TEMPERATURE.md)

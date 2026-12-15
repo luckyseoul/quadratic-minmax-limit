@@ -20,6 +20,23 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Pricing the diagonal, 15 December.** Following the temperature
+argument at `ed69a901e03539eaa186ad2d38ba5348d82f67df`, the
+[diagonal estimate](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
+charges the trace at the same scale as the bias. Restriction acts
+on a single certificate. This gives a spectral cap and a Boolean
+deletion inequality with room for $O(t\sqrt n)$ edge edits in (7).
+Copying a vertex $r$ times charges $r^2$ times its diagonal entry.
+The lift of a single edge shows why a linear charge fails. For
+progress use the common optimizing signing to find a cheap extension
+or an edited deletion saving the neutral price to within the bias.
+This is a different objective from both the two-temperature penalty
+and same-order trimming. The [input manifest](evidence/diagonal_prices_20261215/inputs.json)
+and [25 passing checks](evidence/diagonal_prices_20261215/result.json)
+have SHA-256 digests
+`6595ec449425bb969baa6df60a6f16c10c30f8d7161588ae564a10800b3c1fc6` and
+`7614e28310863f4e9f54443165f7640e283eca1f7358fa63dc92207e224c2534`.
+
 **One temperature across orders, 15 December.** Starting from the
 [preprint review](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md) pushed
 at `5bfe3c9bc44a3db0c836731b82f3fc126b00fa8b`, the

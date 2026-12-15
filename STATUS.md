@@ -8,6 +8,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Boolean deletion with edits, pending review.** The
+[diagonal price](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
+gives a necessary condition under oscillation. On a sequence tending
+to $L$, minimizers of (2) have operator norm at most
+$\sqrt n(\log n)^2$ and retain (7) even for edited restrictions.
+At fixed order they minimize the Boolean maximum against any change
+of fewer than $(\log n)^2/2$ edges. A bound on the saving in the
+opposite direction for one edited restriction would suffice.
+[25 exact checks](evidence/diagonal_prices_20261215/result.json).
+
 **One temperature at a selected order, pending review.** The
 [cubic penalty](evidence/NOTE_2026-12-15_CUBIC_TEMPERATURE.md)
 keeps a common temperature for additions, replacements and deletions
