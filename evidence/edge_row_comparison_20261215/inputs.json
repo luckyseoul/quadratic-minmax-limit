@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md": "2884220171078693773e3b69d4454c609cf897ec1d9a2ee767ac9860ea542abc",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_edge_row_comparison.py": "4ba9be09118dad572bc338a3439f14273427bea0caec1690cbb747bb4a979f48"
+}

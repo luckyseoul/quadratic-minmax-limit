@@ -10,6 +10,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Sharper noise dependence, pending review.** For any template
+the [new row comparison](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
+bounds the expected cost of adding $t\le n$ fair vertices after
+independent flips by $O(\min\{t\sqrt{n/q},n\sqrt t\})$. This holds
+also for the increments of the smoothed minima $M_q$.
+The first estimate improves the earlier grouping and entropy
+bounds as $q$ decreases with $t=o(nq)$. The initial flips still
+cost up to $4\sqrt q\,n^{3/2}$ on a minimizing input.
+[51 checks](evidence/edge_row_comparison_20261215/result.json).
+
 **Sparse edge noise, pending review.** For every template and
 $nq\to\infty$, the [entropy calculation](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
 gives subexponentially many spins within $n$ of the maximum

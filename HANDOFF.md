@@ -1,6 +1,24 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Row cost from changes on old edges
+
+[The comparison proof](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
+establishes the previously missing $O(\sqrt{n/q})$ expected cost
+of a fair row for any template after independent flips at rate $q$.
+For $t$ new vertices use (1). Equation (2) works conditionally on
+any even score. It pays for global reversals by concentration and
+a packing of Hamming balls. Then (6)–(7) average over the noisy
+signing using a product switch for each random edge change.
+[51 checks](evidence/edge_row_comparison_20261215/result.json).
+
+**Next estimate.** The [deletion target below](#next-estimate-to-try)
+still calls for the coefficient $3/2$. For a direct transfer the
+initial flip cost would need improvement at $q$ of order $t/n$
+or larger. The two current estimates balance at $n\sqrt t$.
+Inspect which products change on reversing a template edge at an
+exact minimum of $P_q$.
+
 ## 2026-12-15 — Stopping point after the independent flip estimates
 
 Resume with [the extension proof, §2](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md#2-the-smoothed-minima-and-the-original-orders).

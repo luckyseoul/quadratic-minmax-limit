@@ -20,6 +20,23 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Comparing the fair row with old edges, 15 December.** After `f63fd2a6029a3aee1111b53c64b44bcfc9556acb`
+the [new comparison](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
+resolves the dependence on $q$ left unproved in the agreement entry.
+A fixed reference spin can itself move. Instead compare a linear
+coordinate to a product with a uniform second coordinate inside
+a ball, keeping the deficit. The product tests bound the number
+of separated centers at each deficit. Finally, at every stage of
+the edge process, the accumulated changes are independent of the
+old flips, so the switch bound applies with that potential.
+For $q\asymp t/n$ the cost of the initial flips and the row estimate
+still balance at $n\sqrt t$. The fixed-$q$ deletion test remains relevant.
+The [input manifest](evidence/edge_row_comparison_20261215/inputs.json) and
+[51 checks](evidence/edge_row_comparison_20261215/result.json)
+have SHA-256 digests
+`b593eff0c30d3a13eed3a87072ac25e69a0dc886009f34e5e658fad157d2d9cc` and
+`08e2eacf860839db21bb44f1cb115a171a0718c936d8f998361a973a398038fe`.
+
 **Next comparison, 15 December.** The [stopping note](HANDOFF.md#next-estimate-to-try)
 gives a sufficient one-vertex inequality (*) at fixed flip rate.
 Here is a way to measure its error. For each noisy signing $B$

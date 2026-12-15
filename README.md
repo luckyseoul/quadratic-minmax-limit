@@ -130,23 +130,25 @@ and [the missing construction](HANDOFF.md).
 
 ### What if the old edges have a little noise?
 
-Take an optimal signing and flip each edge independently with fixed
+Take an optimal signing and flip each edge independently with
 probability $0\lt q\le1/2$. Call the result $B$. Then add a vertex
-with independent fair incident signs to obtain $B^+$. The
-[extension draft](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)
-after the paper gives
+with independent fair incident signs to obtain $B^+$. The drafts on
+[row cost](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md) and
+[initial noise](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md) give
 
 $$
-  \mathbb E[\Phi(B^+)-\Phi(B)]=O_q(\sqrt n),\qquad
+  \mathbb E[\Phi(B^+)-\Phi(B)]=O(\sqrt{n/q}),\qquad
   0\le\frac{\mathbb E\Phi(B)}{n^{3/2}}-\alpha_n\le4\sqrt q .
 $$
 
-The proof groups about $1/q$ old vertices and constrains their
-spins to move together. Their random edges can then simulate a
-fresh vertex. This reaches the right growth scale for each fixed
-noise level. The coefficient is still too large, and the cost of
-the initial perturbation prevents applying the first bound directly
-to $m_{n+1}-m_n$.
+The first estimate works even if we start from an arbitrary signing.
+It compares the new row with random changes on old edges. At each
+orientation, adding a fair sign times two to an edge increases the
+expected maximum only if two spin vectors less than four points
+below the maximum have different products on that edge.
+This gives the square-root scale at each fixed noise level. The
+coefficient and the cost of the initial flips still prevent the
+desired comparison for the original minima.
 
 ## How rare are good signings?
 
