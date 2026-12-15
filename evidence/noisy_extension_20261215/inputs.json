@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_NOISY_EXTENSION.md": "2da8eeabdc580d44221416f8e6b89c19e4e479e0ac42e9d522759385cc51b8fa",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_noisy_extension.py": "a5bb18e0e9cf87f8473bdbed89ff6df842f3c9e3ebc7aac46e453dbefd059b1f"
+}

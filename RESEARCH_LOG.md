@@ -20,6 +20,26 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Square-root growth with edge noise, 15 December.** After
+`af60c60b39d0f89b60168cfba49beba6c9ec131e`, the
+[block construction](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)
+uses the Boolean maximum with independent flips on old signs.
+The lazy walk gives a fair sign by conditional expectation even
+for biased old rows. Conditional on the masks the output signs
+are fair, but the mean identity needs averaging over the masks.
+The same comparison controls the spin family at every deficit
+through (8) and (11). Fixed noise excludes the bounded-index
+case of the [earlier packing obstruction](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
+with high probability. The test still allows sublinear separation.
+To transport this progress to convergence keep the same $q$
+through a sequence of comparisons of $M_q$. The additive error
+in (4) cannot be reintroduced at each step. The
+[input manifest](evidence/noisy_extension_20261215/inputs.json)
+and [37 checks](evidence/noisy_extension_20261215/result.json)
+have SHA-256 digests
+`518ffe4551a33a476ef9625467377920d7d75839a134798a74c63e06503877d7` and
+`4a3e196b2a3c67529c35daaa2b013258a2a3740b30a6d282c9f3ff10ee034373`.
+
 **Conditional cost of a new block, 15 December.** Building on
 `e24e794d2e2cf1a41d6b99083f7480e7f9afa2a3`, the
 [two temperatures](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md)

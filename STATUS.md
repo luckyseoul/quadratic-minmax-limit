@@ -10,6 +10,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**After independent sign flips, pending review.** At every fixed
+$q\in(0,1/2]$, the [new draft](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)
+bounds the expected increase in the Boolean maximum by
+$O_q(t\sqrt n)$ for $t\le n$ fair new vertices after flipping
+old signs at rate $q$. It also bounds the logarithm of the number
+of spins within $o(n^{3/2})$ of that maximum by $o(n)$ in mean,
+for bounded normalized starting scores. The smoothed minima are
+within $4\sqrt q$ after normalization of the original minima.
+This does not give square-root increments at zero noise.
+[37 checks](evidence/noisy_extension_20261215/result.json).
+
 **Restoring and adding rows, pending review.** The
 [common-temperature argument](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md)
 integrates over the missing signs. Under oscillation, restoring

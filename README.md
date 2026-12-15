@@ -128,6 +128,26 @@ $H\le\alpha_n+\varepsilon_n$, and letting $n$ grow would give $H\le L$.
 See [the restriction proof](CORE.md#5-transfer-along-ratio-dense-subsequences)
 and [the missing construction](HANDOFF.md).
 
+### What if the old edges have a little noise?
+
+Take an optimal signing and flip each edge independently with fixed
+probability $0\lt q\le1/2$. Call the result $B$. Then add a vertex
+with independent fair incident signs to obtain $B^+$. The
+[extension draft](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md)
+after the paper gives
+
+$$
+  \mathbb E[\Phi(B^+)-\Phi(B)]=O_q(\sqrt n),\qquad
+  0\le\frac{\mathbb E\Phi(B)}{n^{3/2}}-\alpha_n\le4\sqrt q .
+$$
+
+The proof groups about $1/q$ old vertices and constrains their
+spins to move together. Their random edges can then simulate a
+fresh vertex. This reaches the right growth scale for each fixed
+noise level. The coefficient is still too large, and the cost of
+the initial perturbation prevents applying the first bound directly
+to $m_{n+1}-m_n$.
+
 ## How rare are good signings?
 
 ### Can we choose both halves to offset the random edges?

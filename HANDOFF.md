@@ -1,6 +1,24 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — A square-root bound after independent sign flips
+
+Start with [the extension argument](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md).
+The Boolean objective is exact after noise. Group $m=\lceil1/q\rceil$
+old vertices for each new one. Auxiliary signs make the residual
+terms cancel. Equation (3) simulates all new edges simultaneously,
+and (1) pays for the grouped vertices by deleting only from the
+old ones. Equation (6) gives $O_q(t\sqrt n)$ in expectation.
+The cap count in (9) and the packing test in (12) apply to the
+perturbed signings. [37 checks](evidence/noisy_extension_20261215/result.json).
+
+**Next implication.** Compare the smoothed minima in (5) at a
+fixed noise level, keeping track of the coefficient. Charging
+(4) on every addition is too expensive. For a fair row the
+fixed maximizing spin already gives $\sqrt{2n/\pi}+o(\sqrt n)$.
+One can choose the template row before its flips, or try the
+lower comparison by deleting a vertex from a minimizing template.
+
 ## 2026-12-15 — Restoration and extension at common temperatures
 
 Use [the new comparison](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md).
