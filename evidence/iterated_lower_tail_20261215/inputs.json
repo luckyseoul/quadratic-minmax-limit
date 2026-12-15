@@ -1,0 +1,9 @@
+{
+  "CORE.md": "b438a58c44f7eb5b0f4d6d098df10ecb6d6d050f4c74dfeaa011fe6a900c6e1c",
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-09-05_IID_QUENCHED_CROSS_OBSTRUCTION.md": "97e1aeb3ac25c2570072d9f0ebdb0c4387f739ed3c005ec7b43d30409dd7ade4",
+  "evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md": "ee464d215aa2a5aaae306c0ec6bcef0d9689661c894d6321b703e6b00ad1b7c2",
+  "evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md": "dc49e50b3aa933c579cab59befeaf380a9697fbd289d3191ad0c14997aff2a5e",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_iterated_lower_tail.py": "11d4248e0bdf8c761a0a5af87af6187bb49d360ecc18d1b5b2c4f132bc4b0a85"
+}

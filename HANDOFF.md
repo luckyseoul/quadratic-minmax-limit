@@ -1,6 +1,24 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Stopping point after the cross-block estimate
+
+In [the new draft](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md) only the $m^2$ signs
+between two halves need be random. With probability at least
+$1-\exp(-c m^2)$, **every** choice of the interiors has normalized
+score above $1/2$, eventually. The key is the $O(n)$ bound on the
+sum of squared spin correlations in §3. The coefficient in §4
+is a threshold for the random test. It does not raise $L$.
+See [19 checks](evidence/iterated_lower_tail_20261215/result.json)
+on [these inputs](evidence/iterated_lower_tail_20261215/inputs.json).
+
+**Next implication.** Try to bound the actual saving after a deletion
+and a joint edit of the surviving edges, for one minimizer of
+[the penalized objective](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md#3-consequences-for-the-boolean-maximum).
+The last paragraph there states a sufficient estimate. A restriction
+can have different maximizing spins. The estimates on random completions
+give no control of that change. Do not restart the uniform search.
+
 ## 2026-12-15 — A quadratic exponent for the Bernoulli lower tail
 
 After f22df6e, [the path proof](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)

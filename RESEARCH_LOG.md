@@ -20,6 +20,24 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Cross block alone, 15 December.** After
+`0222d756eb6a16170e9346649eab7cd032725fb0`, the
+[iterated test](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md) reuses the entropy coupling
+at `0bf4d3ae1ac8b50541b28765868fe470943d9afd`. The finite history of
+each vertex excludes the immediate return along an edge. In the
+fourth moment of its derivative matrix the four marked seed
+occurrences connect the whole diagram. This keeps the sum of
+squared correlations linear while the coefficient passes
+$1/\sqrt2$. The [September cross-block obstruction](evidence/NOTE_2026-09-05_IID_QUENCHED_CROSS_OBSTRUCTION.md)
+now holds even for proposals costing $o(m^2)$ in relative entropy.
+This rules out a search strategy. It does not supply a comparison
+of optimal signings. Resume with the edited deletion in
+[the diagonal argument](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md#3-consequences-for-the-boolean-maximum).
+The [input manifest](evidence/iterated_lower_tail_20261215/inputs.json) and
+[19 passing checks](evidence/iterated_lower_tail_20261215/result.json) have SHA-256 digests
+`9c17b65795a5bb673102afd5c934110a532ee7a379c1b50880f5a8dbedf5b01a` and
+`6b7df22a147e146e5d7e2ab2c00e7aa1334acaf81dbae22ab76b8c24d7ed621d`.
+
 **Quadratic lower tail, 15 December.** After the pressure comparison
 at `f22df6e4c9d74822b3c93e73c687e10265dde9d8`, the
 [new proof](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)

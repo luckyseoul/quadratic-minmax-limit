@@ -1,0 +1,52 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 7,
+  "input_manifest_sha256": "9c17b65795a5bb673102afd5c934110a532ee7a379c1b50880f5a8dbedf5b01a",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "12",
+        "--dist=load",
+        "tests/test_iterated_lower_tail.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8604,
+      "started_utc": "2026-12-15T14:43:58.420678+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n...................                                                      [100%]\n19 passed in 1.55s\n",
+      "timeout": 140
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 12
+}

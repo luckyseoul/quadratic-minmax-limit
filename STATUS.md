@@ -8,6 +8,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Random edges between halves, pending review.** For an $m$ by $m$
+matrix $B$ of fair independent signs, the
+[iterated spin test](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)
+gives $\Pr\{\max_{x,y}x^TBy\le z m^{3/2}\}\le\exp(-c_z m^2)$
+eventually at every fixed $z\lt 2K$, with $K\gt0.76275$.
+Even when both interiors are chosen after $B$, the full absolute
+maximum dominates this cross score. Since $\sqrt2\lt 2K$, reaching
+$1/2$ at order $2m$ costs a positive fraction of the entropy of
+the cross block. The value of $c_z$ is unspecified.
+[19 exact checks](evidence/iterated_lower_tail_20261215/result.json).
+
 **Quadratic lower tail, pending review.** For every $z<2/\pi$ the
 [path and entropy bound](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
 gives $\Pr\{\Phi(A)\le z n^{3/2}\}\le\exp(-c_z n^2)$ eventually for
