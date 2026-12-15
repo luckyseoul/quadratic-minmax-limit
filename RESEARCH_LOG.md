@@ -246,6 +246,20 @@ the vertex or a property specific to exact optimization.
 
 ## Last major checkpoint
 
+The [cross-block proof](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md),
+[illustrated paper](paper/quadratic-minimax.pdf) and [writeup](paper/README.md)
+are together on `main` at `6bcc51f53c6309dcbdd4837e7f587ad61caeead9`.
+The full worktree, Git directories, all-ref bundle and checksums
+were verified on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261215T150757Z-6bcc51f53c63-cross-block-theorem-and-research-paper.NPhIXh`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`20bd9e2813ad6bb7efddbda26b58e2f86a60e07d0c4c50c619f812436ce31ee1` and
+`31511c9f115aa98b13f3e4ef8d306954a964fe1856c642c510398baab32e74c7`. The paper
+and test hashes are in the entries above. The joint edit required by
+equation (13) on page 14 remains the proposed next comparison.
+
+## Earlier major checkpoint
+
 The [quadratic Bernoulli lower tail](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
 and [README figure](docs/figures/random-completion.svg) were pushed
 to `main` at `0bf4d3ae1ac8b50541b28765868fe470943d9afd`. The input and
