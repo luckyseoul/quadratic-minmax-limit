@@ -1,6 +1,24 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — What an edited deletion saves in pressure
+
+After 4b65254 the [pressure calculation](evidence/NOTE_2026-12-15_DELETION_REPAIR.md)
+uses the cubic objective at its common temperature. Maximize (3) on
+the surviving edges of a restriction. Formula (4) produces an actual
+signing saving at least the value in (5). Under oscillation this
+leaves one spin law for each deletion with a bound on the cost of
+changing the law and the number of edges exceeding the flip threshold.
+The law in (7) can differ from the Gibbs law on the restriction.
+See [24 checks](evidence/deletion_repair_20261215/result.json)
+on [these inputs](evidence/deletion_repair_20261215/inputs.json).
+
+**Next implication.** For one deletion prove the lower bound at the
+end of §3 using the optimum in (3), or just one feasible vector in
+(4). Retain the joint normalization. Summing the separate gains
+can overcount even on four vertices. Maximizing over all anchors
+in (9) recovers the complete discrete problem.
+
 ## 2026-12-15 — Deleting vertices and editing the remaining edges
 
 After ed69a90 the [diagonal comparison](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)

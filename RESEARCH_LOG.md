@@ -20,6 +20,23 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Editing a restriction at a common temperature, 15 December.**
+Following the Boolean comparison at
+`4b65254b7c6a5530fcc81f56c4267bd375e01abc`, the
+[pressure calculation](evidence/NOTE_2026-12-15_DELETION_REPAIR.md)
+uses edge probabilities from the weighted cut code and the
+September pressure flip test. The single optimization in (3)
+accounts for interference and supplies the squared strength cost
+and relative entropy in (7). Its lower bound is strictly between
+the unedited saving and the full optimum on a four-vertex example.
+Use (4) for a feasible change attaining the target in §3. Simply
+opening the outer maximization in (9) leaves the discrete optimum
+unevaluated. The [input manifest](evidence/deletion_repair_20261215/inputs.json)
+and [24 passing checks](evidence/deletion_repair_20261215/result.json)
+have SHA-256 digests
+`cda2310d6aeec92bf9ab2bad44195a2b63b31b1af8d227c68fdaeb3a6106effb` and
+`ad2b0ed020401d9558d1a349ed60ec7d212b4a3148306a7868f46b80a7be5f95`.
+
 **Pricing the diagonal, 15 December.** Following the temperature
 argument at `ed69a901e03539eaa186ad2d38ba5348d82f67df`, the
 [diagonal estimate](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
