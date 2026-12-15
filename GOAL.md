@@ -1,16 +1,62 @@
-# Goal
+# The convergence question on one page
 
-Resolve whether `alpha_n = m_n / n^(3/2)` converges, for the quadratic
-minimax problem defined in `CORE.md`.
+For each complete signing $A$, let $\Phi(A)$ be the largest absolute
+score a player can obtain by choosing spins. Put $m_n=\min_A\Phi(A)$.
+Does $\alpha_n=m_n/n^{3/2}$ converge? [See the game](README.md#a-game-on-five-vertices).
 
 The original MO limit is OPEN. Either a complete convergence proof or a
 complete nonconvergence proof answers the question. Identifying a value
 is a separate claim and is not required for an existence proof.
 
-No proof architecture is prescribed. In particular, residual (ii), E1,
-uniform gap two, Paley optimality, and multiplier-two/three amplification
-are not known necessary conditions. The old value-specific plan is
-preserved on the artifact branch recorded in `ARTIFACTS.md`.
+## One deletion that would suffice
+
+Allow each edge to flip independently with a small fixed probability
+$q$. Write $P_q(A)$ for the expected maximum **after** the player
+sees the flips. Choose $A$ minimizing it and write $M=M_q(n)=P_q(A)$.
+Let $A^{-i}$ delete vertex $i$ and its incident edges.
+
+| Quantity | Why it matters |
+| --- | --- |
+| $2M/n$ | Average loss on deleting a vertex if the player keeps the old spins and overall sign. Each edge has two endpoints. |
+| $3M/(2n)$ | Loss that preserves the normalization to first order. It is the slope of $M(s/n)^{3/2}$ at $s=n$. |
+| $M/(2n)$ | If the player recovers at most this much on average, some vertex works. A larger average still leaves individual choices. |
+
+**Missing inequality.** For arbitrarily small fixed $q>0$ and all
+sufficiently large $n$, find one exact minimizer and one vertex $i$
+chosen **before** the flips such that, after the player chooses again,
+
+$$
+ P_q(A)-P_q(A^{-i})\ \ge\ \frac{3M}{2n}-C_q\frac{\sqrt n}{\log^2 n}.
+$$
+
+**Why this would finish.** The left side is at most $M_q(n)-M_q(n-1)$.
+After normalization all downward steps would sum to a finite amount,
+since $\sum_n 1/(n\log^2 n)$ converges from $n=2$ onward. The bounded
+normalized minima would converge for each such $q$. Their
+[uniform distance](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md#2-the-smoothed-minima-and-the-original-orders)
+from $\alpha_n$ is at most $4\sqrt q$. Let $q$ decrease to zero **last**.
+[Full implication and weaker hypotheses](HANDOFF.md#next-estimate-to-try).
+
+## Which evidence changes the next move?
+
+* [Five vertices](README.md#what-would-prove-convergence) show how the
+  player can recover every lost point. Track the new maximum.
+* [A counterexample at arbitrarily large orders, equation (12)](evidence/NOTE_2026-12-15_SIGNING_PRICES.md#5-the-entropy-difference-alone-can-miss-the-drift)
+  defeats averaging over deletions of arbitrary near-minimizers.
+  Keep the exact optimizer and the freedom to choose one vertex.
+* [Adding a random vertex](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
+  gives an upper estimate of order $\sqrt n$ for fixed $q$.
+  It does not supply the lower estimate or the coefficient above.
+
+These recent arguments are drafts. The [reviewed bounds](CORE.md)
+locate the possible limits. [Building larger signings](README.md#can-we-build-up-from-a-good-order-instead)
+would also suffice if the error stayed small for **all** large multiples.
+No proof architecture is prescribed.
+
+Keep this page short. Change it when a result proves a needed implication,
+changes its hypotheses or rules out the proposed step. Keep supporting
+calculations and other attempts in the [log](RESEARCH_LOG.md) and
+[archive](ARTIFACTS.md).
 
 Completion requires a self-contained, reviewed proof whose actual
 conclusion answers the original question. Finite computations, conditional

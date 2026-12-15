@@ -1,5 +1,23 @@
-For the current target, paused attempts, evidence and criteria for
+Start with the [one-page proof map](GOAL.md). The entries below are
+dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
+
+## 2026-12-15 — Testing the cost of an extension at a single order
+
+[The transfer draft](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)
+turns random new rows into independent flips of the given old signing.
+For $t=o(n)$, (2) pays $O(t\sqrt n)$ plus $M_q(n)-m_n$ at a
+specified $q\sim 131072t/n$. At scale $n\sqrt t$, counting nearly
+winning spins, testing all fixed multiples of the rows, and testing all
+fixed multiples of the noise are equivalent for a given template
+sequence. Do not run three searches. Section 5 explains why the
+many ties at the start need not last long enough.
+[47 checks](evidence/flip_transfer_20261215/result.json).
+
+**Next step.** Return to [the sharper comparison](#next-estimate-to-try).
+At a minimizing template use the effect of replacing a whole row
+or changing a group of edges. Can optimizing the surviving signs
+offset the recovery that makes the average deletion fail?
 
 ## 2026-12-15 — Row cost from changes on old edges
 

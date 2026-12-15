@@ -1,6 +1,7 @@
 # Current attempts at the convergence comparison
 
-This is a working index for resuming the proof, started 14 December 2026.
+Start with the [one-page proof map](GOAL.md). This working index of
+attempts began on 14 December 2026.
 The goal is $H=L$ or $H>L$ for the actual minima. [CORE](CORE.md)
 and [STATUS](STATUS.md) distinguish reviewed claims from drafts.
 [HANDOFF](HANDOFF.md) gives the history and [the prior audit](evidence/PROPOSITION_DEDUP_AUDIT_2026-08-30.md)
@@ -19,6 +20,26 @@ retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
 ## Live comparison
+
+**From additive changes to genuine flips, 15 December.** After
+`15d0107f57659dace2e62487028f345730c2d100` the
+[transfer argument](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)
+removes the initial noise from the extension comparison. A subgroup
+average gives the sign of a weighted sum of gaps. A monotone clipped
+response pays for the remaining additive perturbation. Integrating
+(7) now produces an actual signing drawn by independent flips.
+Reuse (9) to count the ties and two-point gaps contributing to this
+cost. At orders congruent to one modulo four, every single flip
+at an exact minimum raises the score by two. Controlling the time
+over which that persists is a separate question. At the larger
+scale, the three conditions in §4 describe one issue. A small
+answer there would still leave the sharp normalized increment.
+The
+[input manifest](evidence/flip_transfer_20261215/inputs.json) and
+[47 checks](evidence/flip_transfer_20261215/result.json)
+have SHA-256 digests
+`c75cfe471b7e91181ead3055160c94ff7ed83132151c2c57cb212bddcd5b399a` and
+`e55d75b041aa66fc03d4a8ba0f7b7c069934bf232607c2d5b64caca51bfec1f6`.
 
 **Comparing the fair row with old edges, 15 December.** After `f63fd2a6029a3aee1111b53c64b44bcfc9556acb`
 the [new comparison](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)

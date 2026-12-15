@@ -4,7 +4,7 @@
 [MathOverflow question 413935](https://mathoverflow.net/questions/413935).
 The key difficulty is comparing the best scores at different orders.
 
-**[Read the paper (PDF)](paper/quadratic-minimax.pdf)** · [Short writeup](paper/) · [LaTeX](paper/quadratic-minimax.tex) · [Where the proof stops](#what-would-prove-convergence)
+**[One-page proof map](GOAL.md)** · [Paper (PDF)](paper/quadratic-minimax.pdf) · [Short writeup](paper/) · [LaTeX](paper/quadratic-minimax.tex)
 
 The December 15 paper collects the bounds, proves a new estimate for
 random extensions, and explains the case for trying one carefully chosen
@@ -28,7 +28,12 @@ $$
 m_n=\min_A \Phi(A),\qquad \alpha_n=\frac{m_n}{n^{3/2}}.
 $$
 
-[Reviewed results](CORE.md) · [Current status](STATUS.md) · [Open steps](HANDOFF.md) · [Research archive](ARTIFACTS.md)
+**The question that guides the search.** Can we remove a vertex and
+keep three quarters of the average saving after the player chooses
+again? [See the move on five vertices](#what-would-prove-convergence)
+or [read the precise test and its limits](GOAL.md#one-deletion-that-would-suffice).
+
+[Reviewed results](CORE.md) · [Current status](STATUS.md) · [Research log](RESEARCH_LOG.md) · [Research archive](ARTIFACTS.md)
 
 ## A game on five vertices
 

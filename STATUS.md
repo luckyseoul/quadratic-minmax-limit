@@ -1,6 +1,7 @@
 # Current mathematical status
 
 Updated 2026-12-15. The original MO limit is OPEN.
+The [one-page proof map](GOAL.md) explains the active question.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
 collect the main findings and the proposed deletion test.
@@ -9,6 +10,14 @@ collect the main findings and the proposed deletion test.
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**Transfer to a single order, pending review.** For $t=o(n)$
+[the new comparison (2)](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)
+bounds $m_{n+t}-m_n$ by $M_q(n)-m_n+O(t\sqrt n)$ at a specified
+$q\asymp t/n$. Its §4 identifies three equivalent smallness conditions
+for random extensions at scale $n\sqrt t$. These would still fall
+short of the coefficient in the [deletion test](GOAL.md).
+[47 checks](evidence/flip_transfer_20261215/result.json).
 
 **Sharper noise dependence, pending review.** For any template
 the [new row comparison](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
