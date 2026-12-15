@@ -1,0 +1,6 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_SIGNING_PRICES.md": "525bdd3ca1fc84a63982c0eee858a1e9506b806178b7b6bec40417e158fce792",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_signing_prices.py": "b89203a00badd026a170eb1f6aff825719799ff052e6a429513d0f6d779c7dde"
+}

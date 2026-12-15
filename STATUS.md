@@ -10,6 +10,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Weights on signings, pending review.** The
+[adaptive comparison (6)](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
+uses one conditional entropy per edge. Under oscillation, (9)
+must hold on exponentially many signings near the lower limit.
+It allows every deletion in a fixed fractional range, followed
+by edits with few possible preimages. Section 5 constructs
+abundant low-score laws for which the mean score increase on
+deleting a vertex dominates the entropy correction.
+[28 checks](evidence/signing_prices_20261215/result.json).
+
 **Random edges between halves, pending review.** For an $m$ by $m$
 matrix $B$ of fair independent signs, the
 [iterated spin test](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)

@@ -20,6 +20,24 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Choosing restrictions from a weighted law, 15 December.** After
+`664fa9283bff27533a8b2cb44d1348e07fabb55c`, the
+[new comparison](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
+applies to the law on signings weighted by their spin pressure.
+In (4), conditional probabilities on the lost edges sum to one
+with the retained signs fixed. This permits choosing a deletion
+and editing the remaining signs after seeing the input. The
+centering in (6) makes the average charge exactly zero on designs
+with equal pair inclusion. A law obtained by adding independent
+noise to a template can have both positive entropy density and
+an adverse average deletion drift in (10). It need not have the
+specified pressure weights. The remaining test is to offset
+the drift on that weighted law, allowing inexpensive changes
+in the sense of (7). The [input manifest](evidence/signing_prices_20261215/inputs.json)
+and [28 checks](evidence/signing_prices_20261215/result.json) have SHA-256 digests
+`7dda38a2e6174fe62e6ed7d398b3030c56a4f7d292d929414d17ced9175e5efb` and
+`171e7a22d9f5c31d2d9966ab497cfe31e8855f946158b9e4954e7e6afe1c869d`.
+
 **Stopping point and paper, 15 December.** The
 [16-page synthesis](paper/quadratic-minimax.pdf) draws on research
 revision `ae0fe04d33e3eb59f887225113b99c3e5ae7b696`, pushed to `main`.

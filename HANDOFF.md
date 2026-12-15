@@ -1,6 +1,24 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Comparing weighted signings after deletion
+
+[The new calculation](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
+uses separate weights on spins and on signings. See (9) for what
+oscillation forces. The same entropy list works for every deletion
+and every prescribed relation with few possible inputs per output.
+One may choose after seeing the signing. The law has exponentially
+many completions even conditional on the retained signs. See
+[28 checks](evidence/signing_prices_20261215/result.json).
+
+**Next implication.** Find one deletion with low total charge and
+a rewrite of the surviving signs that offsets the increase of the
+normalized pressure. An invertible map on the retained signing
+can change many signs for free. If the choice of map uses the
+deleted row, count how many retained inputs could produce the same
+output. Section 5 rules out relying on abundance and the entropy
+change alone near a minimum.
+
 ## 2026-12-15 — Stopping point after the cross-block estimate
 
 Start with the [short writeup](paper/README.md) or pages 14–15 of
