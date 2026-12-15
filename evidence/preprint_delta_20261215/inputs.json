@@ -1,0 +1,11 @@
+{
+  "CORE.md": "b438a58c44f7eb5b0f4d6d098df10ecb6d6d050f4c74dfeaa011fe6a900c6e1c",
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-14_VERTEX_PRICES.md": "e3e3b1909bcc2765acfdec58fb1495626078c68c8f190cad18c1028fdaf6ce97",
+  "evidence/NOTE_2026-12-15_FLIP_SCORES.md": "784bbf5b4be1ce1ebbf5b6d274f029e51d9f1755fd0054290573d0c79e0ed0ad",
+  "evidence/NOTE_2026-12-15_PREPRINT_DELTA.md": "4e2dba14ade4ef4c206e788b2cea002809b685bc00a372bff6825e9b9e2b4d20",
+  "evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md": "d1c8e70a287174a14e847f364a8f2343aa3d0521ddb904ee59c55b5354ec0572",
+  "evidence/preprint_delta_20261215/scan.json": "b32edf6ad1be0e2dab35bb16f80be21f671a83fde58a1620202baf8161028a25",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_preprint_delta.py": "f8ad60d5d7fb3af923a04f5e9cb8c6cf7ccbced158f303882b8a4184fa77e6ea"
+}

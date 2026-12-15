@@ -8,6 +8,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Testing the new tensor comparison, pending review.** The
+[family 385 scan](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
+derives the exact loss of information for two restored rows.
+Column flips preserve all absolute minors of the restored block
+while changing its interaction with the base. For a block of size
+$\lfloor n/5\rfloor$ this can change the normalized maximum by more
+than $0.017$ even starting with an exact minimizer, for large $n$.
+This measures the range over competing extensions of the same base.
+It gives no gap between optimal values at different orders.
+[17 finite checks](evidence/preprint_delta_20261215/result.json).
+
 **Gaussian comparison, pending review.** With unit marginal variances
 the [paired Gaussian pressure](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md)
 has the exact limiting minimum (2) at every fixed inverse temperature.

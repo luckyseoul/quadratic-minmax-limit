@@ -20,6 +20,26 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**OpenAI Math delta, 15 December.** The [scan and proof](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
+compare `0a7d702` with `d8a83e95f2784780115951f4e26343f0de305676`.
+Four manuscripts were added and all 779 earlier preprint directories
+were unchanged. Family 385 gives a simultaneous comparison of
+measurements and a method for choosing a level before a test. The
+local loss on our earlier direct sums of wires is zero. The new
+linear measurement on the restored block alone loses all common
+column signs. At a supported minimum, completions with the same
+block data can differ by at least $n-2-2p$ on every restored pair.
+For pressure see (4), including partial revelation of the signs.
+Return to this method with a bound on the joint tests with the
+base or with a way to exploit optimization over the remaining signs.
+The [scan](evidence/preprint_delta_20261215/scan.json),
+[input manifest](evidence/preprint_delta_20261215/inputs.json)
+and [17 passing checks](evidence/preprint_delta_20261215/result.json)
+have respective SHA-256 digests
+`b32edf6ad1be0e2dab35bb16f80be21f671a83fde58a1620202baf8161028a25`,
+`118e5c5a65090160e7c1a1bf7b2d365d6a7f55b1510aab5890aba04fa26dbebb` and
+`43490782f776f945c52ff76f35189347e3c2048db7877b9ec67b2b0902557c15`.
+
 **Unit-variance Gaussian pressure, 15 December.** The
 [new calculation](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md) keeps
 the coefficients fixed and optimizes two Gaussian covariances with

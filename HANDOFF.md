@@ -1,6 +1,32 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Four new preprints and a test on the two restored rows
+
+After b02f383 the [differential scan](evidence/NOTE_2026-12-15_PREPRINT_DELTA.md)
+compares the old catalogue with OpenAI Math at
+`d8a83e95f2784780115951f4e26343f0de305676`. Use that revision for the
+next scan. [All four additions](evidence/preprint_delta_20261215/scan.json)
+belong to family 385. None of the existing preprint subtrees changed.
+
+The joint linear test detects the split in the two-row formula,
+but cannot tell how the signs on the two supports align with the
+base. Equations (3) and (4) bound the resulting ambiguity in the
+maximum and in the pressure. Even the complete absolute minor data
+of the restored block can be identical for very different extensions.
+The comparison is with a competitor. It does not apply the exact
+optimality assumption to that competitor. Mixed minors of the full
+signing recover its switching class up to overall sign.
+[17 checks](evidence/preprint_delta_20261215/result.json) on
+[these inputs](evidence/preprint_delta_20261215/inputs.json).
+
+**Next implication.** Use exact optimality and the common base in
+[the deletion test (11)](evidence/NOTE_2026-12-15_FLIP_SCORES.md).
+The level selection argument in the two new height papers needs
+uniform control of the accumulated error and the cost of the reference
+extension. No such estimate for changes of order is supplied by the
+linear test.
+
 ## 2026-12-15 — Stopping point after the Gaussian comparison
 
 After f2c1d2a, the [unit-variance calculation](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md)
