@@ -8,6 +8,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**All pairs of deletions, pending review.** The [two-spin score proof](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
+gives a dimension-independent operator cap for $A/\sqrt n$ at
+edge-local minima of the half-product pressure at fixed critical
+temperature. This strengthens the [September global result](evidence/NOTE_2026-09-05_EXACT_HALFPRODUCT_SUBCRITICAL_SPECTRAL.md).
+In (7) all double deletions enter the same covariance matrix.
+Applying it at a second temperature in (11) gives the spectral
+restriction $\|A\|_{\rm op}\le80\sqrt n(\log n)^4$ in a necessary
+test under oscillation. Exact optimality there is for the sum
+of two pressures, with a common signing. No slope estimate in
+the needed direction follows yet. [19 finite checks](evidence/flip_scores_20261215/result.json).
+
 **Weighted cut code, pending review.** The
 [code ratio](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md) includes
 the minimization over signings. Its spectral minimum is attained at

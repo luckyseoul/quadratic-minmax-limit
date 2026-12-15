@@ -1,0 +1,52 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 8,
+  "input_manifest_sha256": "dfffc72c5b18f3c9a080e57ee258c9267b57d3bc01a710e067069113a88b2154",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "12",
+        "--dist=load",
+        "tests/test_flip_scores.py"
+      ],
+      "exit_code": 1,
+      "seconds": 1.9697,
+      "started_utc": "2026-12-15T04:01:20.578047+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n........FF.........                                                      [100%]\n=================================== FAILURES ===================================\n______________________ test_all_pairs_in_one_law[False-2] ______________________\n[gw10] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_flip_scores.py:119: in test_all_pairs_in_one_law\n    assert yy[i][j] == -tanh(e)*ww[i][j] == -sinh(e)*pair\nE   assert (-Fraction(41, 841) * Fraction(1, 1)) == (-Fraction(41, 840) * 0.9988109393579072)\nE    +  where Fraction(41, 841) = tanh(Fraction(21, 20))\nE    +  and   Fraction(41, 840) = sinh(Fraction(21, 20))\n______________________ test_all_pairs_in_one_law[True-2] _______________________\n[gw5] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_flip_scores.py:118: in test_all_pairs_in_one_law\n    assert ww[i][j] == cosh(e)*pair\nE   assert Fraction(760, 761) == (Fraction(841, 840) * 0.9974984414086853)\nE    +  where Fraction(841, 840) = cosh(Fraction(21, 20))\n=========================== short test summary info ============================\nFAILED tests/test_flip_scores.py::test_all_pairs_in_one_law[False-2] - assert...\nFAILED tests/test_flip_scores.py::test_all_pairs_in_one_law[True-2] - assert ...\n2 failed, 17 passed in 1.66s\n",
+      "timeout": 160
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 12
+}

@@ -20,6 +20,22 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Joint deletion scores, 15 December.** The [two-spin proof](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
+after f5603f0 uses a bounded multiplier on the conditional score.
+The spectral result in §§1–2 concerns even edge-local minima of the
+average of the two log partition functions. This improves on
+[sparse pinning](evidence/NOTE_2026-09-05_EXACT_HALFPRODUCT_SUBCRITICAL_SPECTRAL.md).
+The exact matrix in (7) retains the joining edge of each pair.
+For the original question use (11). One signing minimizes the
+sum of two pressures, obeys a polylogarithmic operator bound after
+normalization and, under oscillation, has small deletion gains for
+every set of size at most $n/2$. The next test is to contradict the
+last inequality for one set. The [initial checks](evidence/flip_scores_20261215/initial_result.json)
+on [these inputs](evidence/flip_scores_20261215/initial_inputs.json)
+failed in two empty restrictions due to float division. Using exact
+fractions, [all 19 passed](evidence/flip_scores_20261215/result.json)
+on [the revised inputs](evidence/flip_scores_20261215/inputs.json).
+
 **Priority on 15 December.** Compare the cost of simultaneously
 restoring two rows to the supported slope, with a split depending
 on the base and independent of the spin. At a negatively biased
@@ -71,6 +87,7 @@ the vertex or a property specific to exact optimization.
 
 | Attempt | What was obtained | What would change the conclusion |
 | --- | --- | --- |
+| Direct covariance bound on the symmetric pressure | In the [two-spin argument](evidence/NOTE_2026-12-15_FLIP_SCORES.md), (5) only controls a weighted mean. The less likely phase may evade the estimate. The half-product pressure alone approximates half the energy range. | Section 5 uses an additional warm half-product term. The cold affinity alone may be very small. Applying (8) to that law would need its own lower bound in both phases. |
 | First sending split, 15 December | [New entropy calculation](evidence/NOTE_2026-12-15_FIRST_SPLIT.md) gives the draft $H<0.49978$, improving 0.499886 by 0.000106. [273 terminal boxes](evidence/first_split_20261215/result.json) and [14 checks](evidence/first_split_20261215/tests.json). | A construction linked to a near-minimizing input or a matching floor. Further parameter tuning has no known implication for convergence. |
 | Alternative wiring, 15 December | A four-coordinate orthogonal split with three nonzero entries per row keeps full sign inputs active. The direct replacement leaves missing edges. Splitting group offsets into digits can interleave pooling with splitting, but no sufficient quantitative cost was obtained. These were exploratory ideas, excluded from the bound. | A complete signing and a lower bound on the extra cost for *all* input types. |
 | External tensor and spin-glass papers, 15 December | [The manuscript map](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/CONTENTS.md) lists 748 manuscripts. Families 379 and 382 informed the two tensor notes. Family 222 suggested restoring a pair. Family 234 assumes Haar eigenvectors. Family 076 rounds coefficients after constructing low-defect waves with disjoint intervals on a circle. | No independent-pattern or random-eigenvector premise follows from optimization. Applying the wave construction would need a corresponding low-defect signing with control over the Boolean cube. |

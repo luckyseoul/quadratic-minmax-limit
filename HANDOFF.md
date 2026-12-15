@@ -1,6 +1,34 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Joint deletion scores and a uniform spectral bound
+
+After f5603f0 the [two-spin argument](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
+gives $\|A\|_{\rm op}=O_b(\sqrt n)$ at **every edge-local minimum**
+of the average log partition function for the signs $\pm b/\sqrt n$,
+at fixed $b>0$. This strengthens the September $o(n^{3/4})$ bound
+for global minima. Equations (3)–(4) use the conditional two-spin
+law. Equation (7) puts every single and double deletion in one
+positive semidefinite matrix. Neither argument assumes independent rows.
+
+For the original objective use §5. The two pressures must use the
+same signing. Under oscillation, for every fixed $D>0$ we can impose
+both $\|A\|_{\rm op}\le80\sqrt n(\log n)^4$ and the simultaneous
+upper bound (11) on all cold deletion gains at exact minima of
+$G_{c_n,8}$. The proof even keeps the positive warm deletion gains.
+The changed temperatures in the comparison cost $O(t\sqrt n/\log^4 n)$.
+Do not assume that the selected signing separately minimizes either
+pressure or the Boolean norm.
+
+**Next implication.** Use the common matrix and exact optimality to
+contradict (11) for one deletion. The pair formula for the unmodified
+pressure still holds, but its separate branch optimizers need not
+minimize the modified objective. See [19 checks](evidence/flip_scores_20261215/result.json)
+on [these inputs](evidence/flip_scores_20261215/inputs.json).
+The [first run](evidence/flip_scores_20261215/initial_result.json)
+used float division on the empty restriction. The replay uses
+fractions throughout and explicitly checks that type.
+
 ## 2026-12-15 — Keeping the first split
 
 After bbe45c3 the [first split draft](evidence/NOTE_2026-12-15_FIRST_SPLIT.md)
