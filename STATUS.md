@@ -8,6 +8,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Gaussian comparison, pending review.** With unit marginal variances
+the [paired Gaussian pressure](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md)
+has the exact limiting minimum (2) at every fixed inverse temperature.
+Equation (4) recovers the Boolean pressure. Its density correction
+changes sign even on a single conference matrix, so the Gaussian
+bound does not transfer by deleting that term.
+[17 finite checks](evidence/unit_variance_20261215/result.json).
+
 **All pairs of deletions, pending review.** The [two-spin score proof](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
 gives a dimension-independent operator cap for $A/\sqrt n$ at
 edge-local minima of the half-product pressure at fixed critical

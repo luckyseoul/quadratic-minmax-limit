@@ -20,6 +20,24 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Unit-variance Gaussian pressure, 15 December.** The
+[new calculation](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md) keeps
+the coefficients fixed and optimizes two Gaussian covariances with
+unit diagonals and a log determinant. This differs from the earlier
+random coefficient replacements and the November vector product.
+Inverting the two precision matrices together gives the exact
+nonnegative derivative difference (3). The proposed direct transfer
+by a nonnegative density correction fails at order six. A calculation
+using only the expansion at zero also lacks uniform control in order.
+Resume this line only with an estimate for the density term in (4)
+that retains the other costs on the same signing. The alternative
+direct test remains (11) of the two-spin note below.
+The [input manifest](evidence/unit_variance_20261215/inputs.json)
+and [17 passing checks](evidence/unit_variance_20261215/result.json)
+have SHA-256 digests
+`88800eb7ff552ee09c2c037fa6aa365d093c1a2eb4179ac82aa6b37fabedaee7` and
+`77731858e7eb1c06a1f9999cefa1db25a8b0137b240758918244f98ac1f3b60d`.
+
 **Joint deletion scores, 15 December.** The [two-spin proof](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
 after f5603f0 uses a bounded multiplier on the conditional score.
 The spectral result in §§1–2 concerns even edge-local minima of the
@@ -104,6 +122,19 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The 15 December proof of the spectral bound and joint deletion test
+was pushed to `main` at `f2c1d2ae4c3a418a84a9840e659e03882ddc78fa`.
+The [input manifest](evidence/flip_scores_20261215/inputs.json) and
+[19 passing checks](evidence/flip_scores_20261215/result.json) have SHA-256 digests
+`5ace1ffcd03a853b898178983ab109788980718eb49c8a6cbbdc75bbda2e1ca5` and
+`cb5bea795c02e760de71178e1f74591eab6062be5f6f9508b3ab87647d90118d`.
+The full worktree, Git directories, all-ref bundle and checksums were verified at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261215T041223Z-f2c1d2ae4c3a-flip-score-spectral-bound.v99oPr`.
+The SHA-256 digest of `SHA256SUMS` is
+`91e8ed360ffd89490f0b70666f69b8b4a536f23b6c9daef5f34113be4ed95e30`.
+
+## Earlier major checkpoint
 
 The 14 December fixed-orientation and terminal-region draft was pushed to
 `main` at `5051c31943ac4f6d3deb034cc7336ca9a5977545`.

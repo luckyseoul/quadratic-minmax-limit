@@ -1,6 +1,26 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Stopping point after the Gaussian comparison
+
+After f2c1d2a, the [unit-variance calculation](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md)
+gives a sharp Gaussian minimum at all fixed inverse temperatures.
+Equation (3) expresses the excess derivative as three nonnegative
+terms. Equality at positive inverse temperature requires $M^2=I$.
+The proof uses $M=A/\sqrt{n-1}$. See the [17 checks](evidence/unit_variance_20261215/result.json)
+and [input hashes](evidence/unit_variance_20261215/inputs.json).
+
+For spins, use (4) of that note. The signed density correction is
+positive near zero at each fixed order and negative at $b=240/31$
+for the six-vertex conference example. Do not drop it or assume the
+Taylor remainder in (5) is uniform. The Gaussian comparison alone
+does not change the bounds on the original limit.
+
+**Resume here.** For the direct route, use the simultaneous test
+(11) below. For a pressure comparison, the unresolved step is
+control of the change with order of the optimized correction in
+(4), with all terms on the same signing. No search is pending.
+
 ## 2026-12-15 — Joint deletion scores and a uniform spectral bound
 
 After f5603f0 the [two-spin argument](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
