@@ -20,6 +20,25 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Quadratic lower tail, 15 December.** After the pressure comparison
+at `f22df6e4c9d74822b3c93e73c687e10265dde9d8`, the
+[new proof](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
+addresses the scale of the [September rate question](evidence/NOTE_2026-09-02_DIRECT_LIMIT_LITERATURE_AUDIT.md).
+Couple a uniform signing to an arbitrary law. Build spin correlations
+on the uniform side by simple paths. A path of length $l\ge3$ can
+contribute only when all its edges precede the tested edge. This
+gives (2) and the uniform completion bound in (7). The [old greedy
+estimate](evidence/NOTE_2026-09-05_INDUCED_OPTIMIZER_RESTRICTIONS.md)
+has an exponent linear in order. A preliminary two-run greedy idea
+is superseded by the path proof, which also handles irregular sets
+of free edges. The question left is propagation of a nonempty
+low-score event. A positive lower bound on its rate permits empty
+events. The [input manifest](evidence/quadratic_lower_tail_20261215/inputs.json)
+and [22 passing checks](evidence/quadratic_lower_tail_20261215/result.json)
+have SHA-256 digests
+`aafbc02cb7671a9e4f51a2fd82604fd3d1015a57e3e67df8d612c711598d8cbc` and
+`8d1c466c8c0a67f7c03d068032a86245de1ef1ffb3c718a6c9a1e1044ec0e937`.
+
 **Editing a restriction at a common temperature, 15 December.**
 Following the Boolean comparison at
 `4b65254b7c6a5530fcc81f56c4267bd375e01abc`, the

@@ -1,6 +1,27 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — A quadratic exponent for the Bernoulli lower tail
+
+After f22df6e, [the path proof](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
+gives a rate bounded away from zero below $2/\pi$. It includes
+arbitrary fixed signs outside a dense graph of free edges and
+has a uniform conditional bound for extending an order-$\lfloor n/2\rfloor$
+signing. Use the law of a fair signing and the perturbed signing
+**together** in (2). Edge exposure order is independent of the
+fair signing. The odd path expansion (5) removes all even paths.
+See [22 checks](evidence/quadratic_lower_tail_20261215/result.json)
+on [these inputs](evidence/quadratic_lower_tail_20261215/inputs.json).
+
+**Next implication.** At a threshold between putative endpoints,
+the September counting lemma gives positive entropy at infinitely
+many orders. Here the entropy is also bounded strictly below full
+entropy. Transfer positive entropy, or just nonemptiness with a
+small fixed threshold increase, to every sufficiently large order.
+Equation (7) is a lower bound on the rate, allowing infinity.
+It gives no such transfer on its own. The conditional bound rules
+out subexponential lists of uniform completions on the $n^2$ scale.
+
 ## 2026-12-15 — What an edited deletion saves in pressure
 
 After 4b65254 the [pressure calculation](evidence/NOTE_2026-12-15_DELETION_REPAIR.md)

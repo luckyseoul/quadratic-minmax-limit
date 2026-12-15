@@ -8,6 +8,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Quadratic lower tail, pending review.** For every $z<2/\pi$ the
+[path and entropy bound](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
+gives $\Pr\{\Phi(A)\le z n^{3/2}\}\le\exp(-c_z n^2)$ eventually for
+independent fair signs. At $z=1/2$ take $c_z=1/750$, or $1/30000$
+even with the first half's internal signs fixed arbitrarily. Equation
+(2) covers arbitrary laws on a dense set of free edges. This sharpens
+the old linear exponent throughout the range of the two endpoints.
+Existence of the rate as an extended real number at thresholds between
+them would still require a cross-order argument.
+[22 exact checks](evidence/quadratic_lower_tail_20261215/result.json).
+
 **Changing the surviving edges, pending review.** At the common
 temperature the [deletion calculation](evidence/NOTE_2026-12-15_DELETION_REPAIR.md)
 gives one spin law satisfying (7) simultaneously on all remaining

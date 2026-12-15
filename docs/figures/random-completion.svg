@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+  <title id="title">How rare is a normalized score at or below one half?</title>
+  <desc id="desc">Two symmetric sign matrices. When every off-diagonal edge is a fair independent sign, the upper bound is exp of minus n squared divided by 750. Prescribing the signing on the first half still leaves an upper bound of exp of minus n squared divided by 30000. Both statements hold for sufficiently large orders.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 20px; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .head { font-size: 22px; font-weight: bold; }
+    .small { font-size: 18px; fill: #465e71; }
+    .result { font-size: 24px; font-weight: bold; fill: #006e67; }
+    .center { text-anchor: middle; }
+    .rule { stroke: #c4d2dc; stroke-width: 1.5; }
+    .random { fill: #007870; }
+    .fixed { fill: #ad491b; }
+    .diag { fill: #a9bac8; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .small { fill: #b3c9d9; }
+      .rule { stroke: #394f62; }
+      .random { fill: #5adbc5; }
+      .result { fill: #5adbc5; }
+      .fixed { fill: #ffad78; }
+      .diag { fill: #627e93; }
+    }
+  </style>
+  <defs>
+    <g id="zero">
+      <rect width="12" height="12" rx="2" class="diag"/>
+    </g>
+    <g id="pair">
+      <circle cx="6" cy="6" r="5.6" class="random"/>
+    </g>
+    <g id="known">
+      <rect width="12" height="12" rx="1" class="fixed"/>
+    </g>
+    <g id="matrix">
+      <use href="#zero" x="0" y="0"/>
+      <use href="#pair" x="16" y="0"/>
+      <use href="#pair" x="32" y="0"/>
+      <use href="#pair" x="48" y="0"/>
+      <use href="#pair" x="64" y="0"/>
+      <use href="#pair" x="80" y="0"/>
+      <use href="#pair" x="96" y="0"/>
+      <use href="#pair" x="112" y="0"/>
+      <use href="#pair" x="128" y="0"/>
+      <use href="#pair" x="144" y="0"/>
+      <use href="#pair" x="0" y="16"/>
+      <use href="#zero" x="16" y="16"/>
+      <use href="#pair" x="32" y="16"/>
+      <use href="#pair" x="48" y="16"/>
+      <use href="#pair" x="64" y="16"/>
+      <use href="#pair" x="80" y="16"/>
+      <use href="#pair" x="96" y="16"/>
+      <use href="#pair" x="112" y="16"/>
+      <use href="#pair" x="128" y="16"/>
+      <use href="#pair" x="144" y="16"/>
+      <use href="#pair" x="0" y="32"/>
+      <use href="#pair" x="16" y="32"/>
+      <use href="#zero" x="32" y="32"/>
+      <use href="#pair" x="48" y="32"/>
+      <use href="#pair" x="64" y="32"/>
+      <use href="#pair" x="80" y="32"/>
+      <use href="#pair" x="96" y="32"/>
+      <use href="#pair" x="112" y="32"/>
+      <use href="#pair" x="128" y="32"/>
+      <use href="#pair" x="144" y="32"/>
+      <use href="#pair" x="0" y="48"/>
+      <use href="#pair" x="16" y="48"/>
+      <use href="#pair" x="32" y="48"/>
+      <use href="#zero" x="48" y="48"/>
+      <use href="#pair" x="64" y="48"/>
+      <use href="#pair" x="80" y="48"/>
+      <use href="#pair" x="96" y="48"/>
+      <use href="#pair" x="112" y="48"/>
+      <use href="#pair" x="128" y="48"/>
+      <use href="#pair" x="144" y="48"/>
+      <use href="#pair" x="0" y="64"/>
+      <use href="#pair" x="16" y="64"/>
+      <use href="#pair" x="32" y="64"/>
+      <use href="#pair" x="48" y="64"/>
+      <use href="#zero" x="64" y="64"/>
+      <use href="#pair" x="80" y="64"/>
+      <use href="#pair" x="96" y="64"/>
+      <use href="#pair" x="112" y="64"/>
+      <use href="#pair" x="128" y="64"/>
+      <use href="#pair" x="144" y="64"/>
+      <use href="#pair" x="0" y="80"/>
+      <use href="#pair" x="16" y="80"/>
+      <use href="#pair" x="32" y="80"/>
+      <use href="#pair" x="48" y="80"/>
+      <use href="#pair" x="64" y="80"/>
+      <use href="#zero" x="80" y="80"/>
+      <use href="#pair" x="96" y="80"/>
+      <use href="#pair" x="112" y="80"/>
+      <use href="#pair" x="128" y="80"/>
+      <use href="#pair" x="144" y="80"/>
+      <use href="#pair" x="0" y="96"/>
+      <use href="#pair" x="16" y="96"/>
+      <use href="#pair" x="32" y="96"/>
+      <use href="#pair" x="48" y="96"/>
+      <use href="#pair" x="64" y="96"/>
+      <use href="#pair" x="80" y="96"/>
+      <use href="#zero" x="96" y="96"/>
+      <use href="#pair" x="112" y="96"/>
+      <use href="#pair" x="128" y="96"/>
+      <use href="#pair" x="144" y="96"/>
+      <use href="#pair" x="0" y="112"/>
+      <use href="#pair" x="16" y="112"/>
+      <use href="#pair" x="32" y="112"/>
+      <use href="#pair" x="48" y="112"/>
+      <use href="#pair" x="64" y="112"/>
+      <use href="#pair" x="80" y="112"/>
+      <use href="#pair" x="96" y="112"/>
+      <use href="#zero" x="112" y="112"/>
+      <use href="#pair" x="128" y="112"/>
+      <use href="#pair" x="144" y="112"/>
+      <use href="#pair" x="0" y="128"/>
+      <use href="#pair" x="16" y="128"/>
+      <use href="#pair" x="32" y="128"/>
+      <use href="#pair" x="48" y="128"/>
+      <use href="#pair" x="64" y="128"/>
+      <use href="#pair" x="80" y="128"/>
+      <use href="#pair" x="96" y="128"/>
+      <use href="#pair" x="112" y="128"/>
+      <use href="#zero" x="128" y="128"/>
+      <use href="#pair" x="144" y="128"/>
+      <use href="#pair" x="0" y="144"/>
+      <use href="#pair" x="16" y="144"/>
+      <use href="#pair" x="32" y="144"/>
+      <use href="#pair" x="48" y="144"/>
+      <use href="#pair" x="64" y="144"/>
+      <use href="#pair" x="80" y="144"/>
+      <use href="#pair" x="96" y="144"/>
+      <use href="#pair" x="112" y="144"/>
+      <use href="#pair" x="128" y="144"/>
+      <use href="#zero" x="144" y="144"/>
+    </g>
+  </defs>
+  <rect width="900" height="330" rx="14" class="bg"/>
+  <path d="M450 20 V249 M28 265 H872" class="rule"/>
+  <g class="center">
+    <text x="225" y="34" class="head">Every edge random</text>
+    <text x="675" y="34" class="head">First half fixed</text>
+    <g transform="translate(147 55)"><use href="#matrix"/></g>
+    <g transform="translate(597 55)">
+      <use href="#matrix"/>
+      <use href="#known" x="16" y="0"/>
+      <use href="#known" x="32" y="0"/>
+      <use href="#known" x="48" y="0"/>
+      <use href="#known" x="64" y="0"/>
+      <use href="#known" x="0" y="16"/>
+      <use href="#known" x="32" y="16"/>
+      <use href="#known" x="48" y="16"/>
+      <use href="#known" x="64" y="16"/>
+      <use href="#known" x="0" y="32"/>
+      <use href="#known" x="16" y="32"/>
+      <use href="#known" x="48" y="32"/>
+      <use href="#known" x="64" y="32"/>
+      <use href="#known" x="0" y="48"/>
+      <use href="#known" x="16" y="48"/>
+      <use href="#known" x="32" y="48"/>
+      <use href="#known" x="64" y="48"/>
+      <use href="#known" x="0" y="64"/>
+      <use href="#known" x="16" y="64"/>
+      <use href="#known" x="32" y="64"/>
+      <use href="#known" x="48" y="64"/>
+    </g>
+    <text x="225" y="246" class="result">P ≤ exp(−n² / 750)</text>
+    <text x="675" y="246" class="result">P ≤ exp(−n² / 30,000)</text>
+    <text x="450" y="315" class="small">Each pair of reflected entries is one edge. The bounds hold for sufficiently large n.</text>
+  </g>
+  <use href="#pair" x="196" y="277"/>
+  <text x="218" y="290" class="small">Fair random sign</text>
+  <use href="#known" x="399" y="277"/>
+  <text x="421" y="290" class="small">Fixed sign</text>
+  <use href="#zero" x="557" y="277"/>
+  <text x="579" y="290" class="small">Zero diagonal</text>
+</svg>

@@ -79,6 +79,28 @@ $H\le\alpha_n+\varepsilon_n$, and letting $n$ grow would give $H\le L$.
 See [the restriction proof](CORE.md#5-transfer-along-ratio-dense-subsequences)
 and [the missing construction](HANDOFF.md).
 
+## How rare are good signings?
+
+Let $P$ be the chance of getting $\Phi(A)\le n^{3/2}/2$ when each
+free edge gets an independent fair sign. On the right below, choose
+the signs among the first $\lfloor n/2\rfloor$ vertices however you
+like, even using the best signing at that smaller order.
+
+![Upper bounds on P for large n. All edges random gives exp of minus n squared over 750. Fixing the first half gives exp of minus n squared over 30000.](docs/figures/random-completion.svg)
+
+The [December 15 proof draft](evidence/NOTE_2026-12-15_QUADRATIC_LOWER_TAIL.md)
+uses random spins built from paths. It shows that getting a low
+maximum costs a positive fraction of the randomness in the edge signs.
+This rules out finding a good extension by trying even
+$\exp(o(n^2))$ uniform completions with appreciable success probability.
+The bounds await independent review.
+
+The [counting criterion](evidence/NOTE_2026-09-13_BERNOULLI_COUNTING_ENTROPY.md)
+explains why the distinction between *rare* and *impossible* matters.
+If the endpoints differ, some fixed threshold between them admits
+exponentially many signings on one sequence of orders and none on
+another. The probability bound is compatible with both outcomes.
+
 ## Inside the December 14 drafts
 
 ### Lower bound · when a second coordinate changes the spin
