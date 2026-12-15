@@ -1,12 +1,21 @@
 # Current mathematical status
 
-Updated 2026-12-14. The original MO limit is OPEN.
+Updated 2026-12-15. The original MO limit is OPEN.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.499886$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**Tensor prices, pending review.** [Paired wires](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)
+recover both one-sided maxima from Euclidean prices. The all-spectral
+wire comparison (1) uses the four-point inequality from the linked
+preprint. The independent routing proof (2) costs at most $n\log_2 3$
+extra bits for any tensor power. [17 finite checks](evidence/tensor_prices_20261215/result.json)
+cover cuts, the matching inequality and simultaneous use of wires.
+The power acts on fixed sites. A transfer to new vertices still needs
+a choice of one signing working against every cut.
 
 **Random restrictions, pending review.** The
 [walk estimate](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md)

@@ -20,6 +20,15 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Tensor prices, 15 December.** [Fixed-order identities and explicit routing](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)
+give a comparison within $n\log_2 3$ bits on any power for a prescribed
+signing. The [finite checks](evidence/tensor_prices_20261215/result.json)
+use [these inputs](evidence/tensor_prices_20261215/inputs.json).
+The wire-only version uses curvature from the November preprint.
+The direct-sum version uses integer routing. Neither interchanges
+the minimum over signings and the maximum over cuts. A new step
+must connect independent choices at different numbers of sites.
+
 **Deletion with the spin reoptimized.** The [vertex-price argument, §§2–5](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
 at `806b2de` reduces a possible gap to two sequences of supported
 orders. At the negative bias it suffices to find a deletion saving

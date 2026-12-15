@@ -1,0 +1,7 @@
+{
+  "CORE.md": "b438a58c44f7eb5b0f4d6d098df10ecb6d6d050f4c74dfeaa011fe6a900c6e1c",
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_TENSOR_PRICES.md": "b7b827f98894ef04d9a7a24b5e7f9fd129e14aabc5015d9d4bd06d5960c7c480",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_tensor_prices.py": "a745c0422fdd4b3c00dc6ef1d64d87cccf11f1180046f80c8a80ad217ef47e67"
+}

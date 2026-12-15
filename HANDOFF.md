@@ -1,6 +1,22 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Tensor comparisons for a fixed signing
+
+After 71227d8 the [tensor note](evidence/NOTE_2026-12-15_TENSOR_PRICES.md)
+identifies the convex hull of the Euclidean paired-wire tests and
+derives two tensor realizations of a one-sided maximum. Section 3 is
+self-contained. Its excess log cost is $O(n)$ even on a single copy.
+The [17 checks](evidence/tensor_prices_20261215/result.json) on
+[hashed inputs](evidence/tensor_prices_20261215/inputs.json) include
+all signings at order five for the first power. The proof draft is
+separate from the author-reviewed bounds.
+
+**Next implication.** Preserve a single signing across independent new
+spin sites. A tensor power alone preserves the original site set, and
+linear prices of products of shared labels already average over cuts.
+Use the actual optimization over signings in a comparison of orders.
+
 ## 2026-12-14 — Typical restriction and a failed deletion shortcut
 
 After 90976f6 the [walk proof](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md)
