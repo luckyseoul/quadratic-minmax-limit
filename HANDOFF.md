@@ -1,6 +1,25 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Keeping the first split
+
+After bbe45c3 the [first split draft](evidence/NOTE_2026-12-15_FIRST_SPLIT.md)
+gives $H<0.49978$. This changes the draft endpoint only. The
+predecessor used the sending support and discarded the first
+generation's increase in information. We charge the first type
+and retain both child laws. The receiving proof still needs
+independent review. The [integer certificate](evidence/first_split_20261215/result.json)
+on [these inputs](evidence/first_split_20261215/inputs.json) covers
+273 terminal boxes. The [14 checks](evidence/first_split_20261215/tests.json)
+on [these test inputs](evidence/first_split_20261215/test_inputs.json)
+include a separate Gaussian series and all output bins. An initial
+Python forkserver socket denial occurred before subdivision. The
+authorized local run used the same inputs.
+
+**Priority.** The bound does not compare distinct minima. Focus
+on (4) of the weighted code note below and the biased vertex prices.
+The earlier proof notes retain their original constants for provenance.
+
 ## 2026-12-15 — The full minimum and the two-row comparison
 
 The [weighted code calculation](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md)

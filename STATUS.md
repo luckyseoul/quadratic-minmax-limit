@@ -5,7 +5,7 @@ The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
-December drafts would narrow this to $0.4552<L\le H<0.499886$.
+December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
 **Weighted cut code, pending review.** The
@@ -58,13 +58,14 @@ Neither is proved. [16 finite checks](evidence/vertex_prices_20261214/result.jso
 cover examples and identities. The all-large-multiples approach
 remains a separate sufficient condition.
 
-**Improved upper bound, pending review.** The
-[directed shuffles](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
-give $H<0.499886$ using 2049 groups of pairs. Equation (15) combines
-the support choices and internal random signs in one exponential
-sum. The [rational checks](evidence/directed_shuffles_20261214/result.json)
-cover the scalar inequalities. The asymptotic proof and its use of
-the earlier shuffle argument need independent review.
+**Improved upper bound, pending review.** Retaining the
+[first split](evidence/NOTE_2026-12-15_FIRST_SPLIT.md) gives
+$H<0.49978$ using 1025 groups of pairs. This sharpens the
+[directed shuffle](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+draft at 2049 groups. The [integer bound](evidence/first_split_20261215/result.json)
+covers the scalar inequalities on 273 boxes, with
+[14 checks](evidence/first_split_20261215/tests.json). The passage
+to large orders still depends on the earlier receiving estimate.
 
 **Affine lift, pending review.** The [allocation proof](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
 gives a sharp cross-score formula when retaining $q^{o(1)}$

@@ -46,7 +46,7 @@
     <path d="M218 208H842"/>
   </g>
   <text x="30" y="109" class="bold">Reviewed</text>
-  <text x="30" y="178" class="bold">Dec 14 drafts</text>
+  <text x="30" y="178" class="bold">Dec drafts</text>
   <g class="note center">
     <text class="note" x="218" y="240">0.30</text>
     <text class="note" x="374" y="240">0.35</text>
@@ -62,10 +62,10 @@
   <text x="299" y="80" class="small bold">0.325853…</text>
   <text x="842" y="80" class="small right bold">1/2</text>
   <g class="draft">
-    <path d="M702.224 171H841.644" stroke-dasharray="14 6"/>
+    <path d="M702.224 171H841.314" stroke-dasharray="14 6"/>
     <circle class="bg" cx="702.224" cy="171" r="8" stroke-width="4"/>
-    <circle class="bg" cx="841.644" cy="171" r="8" stroke-width="4"/>
+    <circle class="bg" cx="841.314" cy="171" r="8" stroke-width="4"/>
   </g>
   <text x="702" y="149" class="small center bold">0.4552</text>
-  <text x="842" y="149" class="small right bold">0.499886</text>
+  <text x="842" y="149" class="small right bold">0.49978</text>
 </svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="338" viewBox="0 0 900 338" role="img" aria-labelledby="title desc">
   <title id="title">How one group sends and receives</title>
-  <desc id="desc">The two spins in each pair determine its role. Equal signs send, opposite signs receive. For five groups, A sends to B and C, while A receives from D and E. Its arriving pieces are shuffled together. The proof uses 2049 groups.</desc>
+  <desc id="desc">The two spins in each pair determine its role. Equal signs send, opposite signs receive. For five groups, A sends to B and C, while A receives from D and E. Its arriving pieces are shuffled together. The revised proof uses 1025 groups.</desc>
   <style>
     text { font-family: "Liberation Sans", Arial, sans-serif; font-size: 21px; fill: #152e46; }
     .bg { fill: #f5f8fa; }

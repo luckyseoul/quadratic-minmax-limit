@@ -45,10 +45,10 @@ is $m_5=4$, so $\alpha_5=4/(5\sqrt{5})$.
 
 Let $L=\liminf_n\alpha_n$ and $H=\limsup_n\alpha_n$. Convergence means
 **$L=H$**. Both endpoints lie in the reviewed interval below. The second
-row shows where both would lie if the December 14 drafts pass review.
+row shows where both would lie if the December drafts pass review.
 A hollow circle excludes the endpoint and a filled circle includes it.
 
-![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4552 and 0.499886.](docs/figures/bounds.svg)
+![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4552 and 0.49978.](docs/figures/bounds.svg)
 
 **Reviewed.** [CORE §§4–6](CORE.md#4-a-uniform-gaussian-lower-bound)
 gives $B_\infty\le L\le H\le1/2$. The plot uses the explicit, slightly
@@ -58,8 +58,8 @@ defines $B_\infty$ as a supremum. It gives $B_2\approx 0.3258669876$
 at two steps, and $B_\infty\gt B_2$.
 
 **Pending independent review.** The [two-coordinate lower bound](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
-and [directed shuffle upper bound](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
-give $0.4552\lt L\le H\lt 0.499886$. The finite checks verify parts of
+and [first split upper bound](evidence/NOTE_2026-12-15_FIRST_SPLIT.md)
+give $0.4552\lt L\le H\lt 0.49978$. The finite checks verify parts of
 each argument. The passages to arbitrarily large orders still need review.
 
 ## What would prove convergence
@@ -126,11 +126,13 @@ have zero sum and nonzero difference, so the pair receives.
 
 ![In a five-group example, group A sends pieces to B and C and mixes incoming pieces from D and E. The pair’s spin choices determine which role is active.](docs/figures/directed-shuffle.svg)
 
-The example uses five groups for readability. The [proof](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
-uses 2,049. Knowing who sends determines who receives. The proof
-uses that information to bound how much the same spin assignment
-can gain from edges within a group. The [rational checks](evidence/directed_shuffles_20261214/result.json)
-cover the scalar inequalities, including all sending fractions.
+The example uses five groups for readability. The [updated proof](evidence/NOTE_2026-12-15_FIRST_SPLIT.md)
+uses 1,025. Knowing who sends determines who receives. The
+[directed shuffle](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md)
+uses that information to bound the contribution from edges within
+a group. Keeping track of the first split also tells us how often
+two sending symbols agree, disagree or vanish. The [integer check](evidence/first_split_20261215/result.json)
+covers all these frequencies.
 This construction chooses the signing from scratch. It gives no
 guarantee of matching a score near $L$.
 

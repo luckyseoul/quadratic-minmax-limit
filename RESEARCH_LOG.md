@@ -20,6 +20,16 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Priority on 15 December.** Compare the cost of simultaneously
+restoring two rows to the supported slope, with a split depending
+on the base and independent of the spin. At a negatively biased
+order, find a deleted pair with gain at least
+$3m_n/n-O(\sqrt n/\log^2 n)$, or obtain the corresponding construction
+above a positively biased order. This would contradict (3)–(4)
+of the [vertex prices note](evidence/NOTE_2026-12-14_VERTEX_PRICES.md)
+for sufficiently large fixed bias. A gain in a fixed bound alone
+does not yield either comparison.
+
 **Weighted code, 15 December.** The [weighted cut code comparison](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md)
 uses one site per edge and two anchors shared by all sites. A single
 ratio now includes the minimum over complete signings. The ordinary
@@ -61,6 +71,11 @@ the vertex or a property specific to exact optimization.
 
 | Attempt | What was obtained | What would change the conclusion |
 | --- | --- | --- |
+| First sending split, 15 December | [New entropy calculation](evidence/NOTE_2026-12-15_FIRST_SPLIT.md) gives the draft $H<0.49978$, improving 0.499886 by 0.000106. [273 terminal boxes](evidence/first_split_20261215/result.json) and [14 checks](evidence/first_split_20261215/tests.json). | A construction linked to a near-minimizing input or a matching floor. Further parameter tuning has no known implication for convergence. |
+| Alternative wiring, 15 December | A four-coordinate orthogonal split with three nonzero entries per row keeps full sign inputs active. The direct replacement leaves missing edges. Splitting group offsets into digits can interleave pooling with splitting, but no sufficient quantitative cost was obtained. These were exploratory ideas, excluded from the bound. | A complete signing and a lower bound on the extra cost for *all* input types. |
+| External tensor and spin-glass papers, 15 December | [The manuscript map](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/CONTENTS.md) lists 748 manuscripts. Families 379 and 382 informed the two tensor notes. Family 222 suggested restoring a pair. Family 234 assumes Haar eigenvectors. Family 076 rounds coefficients after constructing low-defect waves with disjoint intervals on a circle. | No independent-pattern or random-eigenvector premise follows from optimization. Applying the wave construction would need a corresponding low-defect signing with control over the Boolean cube. |
+| Direct sum of all signings | Each flattening sees all the summands. Taking the minimum separately per spin would also reverse the order of play. | [Weighted code (1)](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md) resolves the quantifiers by putting the signing into the cut, with the sum over spins only. |
+| Multiplying one-row costs | The two-vertex base in [§3](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md#3-two-restored-vertices) has strictly negative covariance for the optimal two rows without a joining edge. | Use the actual law at the minimizing base, keeping both complementary supports. |
 | Average deletion near the minimum | [Counterexample (9)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#3-what-this-rules-out-for-deleting-one-vertex) for complete signings, including the actual Gibbs law. The arbitrary-cavity example from September is unnecessary. | Best vertex or exact minimizer. A universal average bound on near-minimizers is false. |
 | Uniform draws from a host | [Walk estimate (1)–(8)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md) replaces the small-sample total variation argument. [13 checks](evidence/walk_restrictions_20261214/result.json) on [hashed inputs](evidence/walk_restrictions_20261214/inputs.json). The first harness used a float for an empty walk. The corrected one is rational throughout. | Selection exploiting the host is needed to find exceptional low-score sets with few draws. Increasing the count of uniform draws subexponentially cannot evade (7). |
 | Fixed sign, centered Gaussian test, `5051c31` | [Two-root expansion and exact optimization at a fixed mean](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md). The deletion gain has order $t^{3/2}$ for $t=o(n)$. | A bound for the interaction of retained and deleted spins on the larger scale $t\sqrt n$. Improving the fixed coefficient alone cannot supply this. |
