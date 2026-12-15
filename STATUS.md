@@ -10,6 +10,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Sparse edge noise, pending review.** For every template and
+$nq\to\infty$, the [entropy calculation](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
+gives subexponentially many spins within $n$ of the maximum
+in probability. Its separate second-moment argument gives
+expected fair row cost $O(n(nq)^{-1/4})$. These statements
+are about the perturbed signing. The initial flips can cost
+more than the saving. [36 checks](evidence/noisy_entropy_20261215/result.json).
+
 **Agreement under edge noise, pending review.** The
 [resampling argument](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
 gives one set of $O(\sqrt{n/q})$ exceptional vertices in expectation

@@ -20,6 +20,24 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Sparse noise, 15 December.** Following
+`e859d4ec41f5a7f11ad54d8a752c1ead12fa17e4`, the
+[entropy and row bounds](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
+compare two actual Gibbs samples after edge noise. Use (5) to
+convert the sum convention to an average. The deficit range in
+(4) improves to $o(n^{3/2}\sqrt q)$ under $nq\to\infty$.
+For a fair row, (7) uses the **square** of its field at a
+maximizing spin. Global reversal disappears from products, but
+the exceptional coordinates still cost $O(nb)$ in the square.
+This gives a sublinear row estimate even for
+$1/n\ll q\ll1/\sqrt n$. Keep the grouping bound for fixed $q$.
+No per-step transfer to the original minima follows. The
+[input manifest](evidence/noisy_entropy_20261215/inputs.json) and
+[36 checks](evidence/noisy_entropy_20261215/result.json)
+have SHA-256 digests
+`2ec6c8909241fd48f67ad76543616e05453a2b92e447876de2e7477c56750461` and
+`f42e2e613f6b7460736b25d333bfe21553568ed42eed19e2b3b089ce7029d581`.
+
 **Agreement after resampling, 15 December.** Building on
 `55e1d6d18e026d99096a9e205014a830151aabe6`, the
 [new calculation](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)

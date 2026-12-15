@@ -1,6 +1,18 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Sparse noise and row cost
+
+[The entropy and row calculation](evidence/NOTE_2026-12-15_NOISY_ENTROPY.md)
+works on every deterministic template after independent flips. For
+$nq\to\infty$ it gives $\mathbb E\log N_n=o(n)$ and expected fair
+row cost $O(n(nq)^{-1/4})$. The new argument uses two independent
+Gibbs samples for (1)–(4), then **exact** maximizing spins for
+(6)–(7). Squaring the optimized row contribution cancels reversals
+on the large set from the agreement result. The bound
+$O_q(\sqrt n)$ from grouping is stronger at fixed $q$ on bounded
+normalized inputs. [36 checks](evidence/noisy_entropy_20261215/result.json).
+
 ## 2026-12-15 — Near-maximizers agree after edge noise
 
 [The agreement proof](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md)
