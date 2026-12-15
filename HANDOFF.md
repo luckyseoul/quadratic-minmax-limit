@@ -1,6 +1,22 @@
 For the current target, paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-15 — Restoration and extension at common temperatures
+
+Use [the new comparison](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md).
+Equation (8) holds on one law of signings, in both directions and
+at the same raw temperatures. Equation (9) allows changing the
+surviving signs. The cost in (6) averages over **all** possible new
+rows with a penalty for deviating from fair signs. It does not
+depend on which rows were deleted. The scale of the edge temperature
+uses the quadratic lower tail. [14 checks](evidence/completion_costs_20261215/result.json)
+include exact rational sums with two new blocks.
+
+**Keep the bias.** The identity in (12) compares two extensions of
+one base to their union. It gives an exponential tail on scale
+$t^2$ but drops the slope. It holds on some sequences even
+without oscillation. Seek a one-sided inequality as in §5.
+
 ## 2026-12-15 — Comparing weighted signings after deletion
 
 [The new calculation](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)

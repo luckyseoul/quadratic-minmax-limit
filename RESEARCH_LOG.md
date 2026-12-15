@@ -20,6 +20,24 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Conditional cost of a new block, 15 December.** Building on
+`e24e794d2e2cf1a41d6b99083f7480e7f9afa2a3`, the
+[two temperatures](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md)
+use a cubic in the spin temperature and an inverse cubic in
+the edge temperature. The latter remains on scale $1/\sqrt n$
+by the quadratic lower tail. Integrating over the missing signs
+gives (8)–(9), with the same law at both sides of the selected
+order. Two independent extensions of a common base give (12).
+The base changes law, which contributes the likelihood ratio
+there. The two relative entropies in (10) increase the required
+mean difference. This symmetric comparison loses the bias,
+so use §5 for the intended one-sided target. The
+[input manifest](evidence/completion_costs_20261215/inputs.json) and
+[14 checks](evidence/completion_costs_20261215/result.json)
+have SHA-256 digests
+`e4fbbbeeac646042e90af579fb693acf1714be37a8f0b406dff8e57a1e2445e6` and
+`e224cbdbdd06818912fe75e2395d6abea9a2e4a877186345eaa2f5eedf7df99a`.
+
 **Choosing restrictions from a weighted law, 15 December.** After
 `664fa9283bff27533a8b2cb44d1348e07fabb55c`, the
 [new comparison](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)

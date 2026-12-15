@@ -10,6 +10,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Restoring and adding rows, pending review.** The
+[common-temperature argument](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md)
+integrates over the missing signs. Under oscillation, restoring
+any deleted block is cheap and adding a new one expensive in
+the precise sense of (8). Both statements hold together on
+one weighted population. Equation (13) bounds the lower tail
+of the interaction of two blocks drawn independently given
+the same base. The bias cancels in this last comparison.
+[14 checks](evidence/completion_costs_20261215/result.json).
+
 **Weights on signings, pending review.** The
 [adaptive comparison (6)](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
 uses one conditional entropy per edge. Under oscillation, (9)
