@@ -3,6 +3,12 @@ reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
 ## 2026-12-15 — Stopping point after the cross-block estimate
 
+Start with the [short writeup](paper/README.md) or pages 14–15 of
+the [paper](paper/quadratic-minimax.pdf). The mathematical snapshot
+is `ae0fe04d33e3eb59f887225113b99c3e5ae7b696`. Equation (13) is a
+sufficient target. Equation (14) shows which signed inequalities
+must hold together. The target has no known proof.
+
 In [the new draft](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md) only the $m^2$ signs
 between two halves need be random. With probability at least
 $1-\exp(-c m^2)$, **every** choice of the interiors has normalized

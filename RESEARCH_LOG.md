@@ -20,6 +20,21 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Stopping point and paper, 15 December.** The
+[16-page synthesis](paper/quadratic-minimax.pdf) draws on research
+revision `ae0fe04d33e3eb59f887225113b99c3e5ae7b696`, pushed to `main`.
+The [short writeup](paper/README.md) includes the build instructions.
+The [source](paper/quadratic-minimax.tex) and PDF have SHA-256 digests
+`1cdf1bc5c0bfd735b40a9aeaeac4c23dbe0aded53a2449c9cdb70662c413bfa2` and
+`3f750be147a49bf06ea91568179f2df270053b81a76dd858ddcc33750664523b`.
+Two independent build directories produced identical bytes on this
+host. The review of the December estimates remains outstanding.
+For the next comparison, keep both signs in equation (14). Seek
+one deletion and a common set of edits that reach (13), or a
+structural obstruction at an exact minimum of (10). The
+[average over vertices near a minimum](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#3-what-this-rules-out-for-deleting-one-vertex)
+can fall short. The paper changes no proof status.
+
 **Cross block alone, 15 December.** After
 `0222d756eb6a16170e9346649eab7cd032725fb0`, the
 [iterated test](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md) reuses the entropy coupling

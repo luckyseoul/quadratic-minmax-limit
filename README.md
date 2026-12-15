@@ -1,8 +1,15 @@
 # Quadratic minimax limit
 
-**Does the sequence $\alpha_n$ converge as $n$ grows?** This MathOverflow
-problem is open. A proof of convergence could leave the value of the
-limit unknown.
+**Does the sequence $\alpha_n$ converge as $n$ grows?** This is
+[MathOverflow question 413935](https://mathoverflow.net/questions/413935).
+The key difficulty is comparing the best scores at different orders.
+
+**[Read the paper (PDF)](paper/quadratic-minimax.pdf)** · [Short writeup](paper/) · [LaTeX](paper/quadratic-minimax.tex) · [Where the proof stops](#what-would-prove-convergence)
+
+The December 15 paper collects the bounds, proves a new estimate for
+random extensions, and explains the case for trying one carefully chosen
+deletion. It is a research draft. Convergence and the value of a
+possible limit are separate questions.
 
 Give every edge of the complete graph on $n$ vertices a sign $A_{ij}$.
 Someone who sees those signs then assigns a spin $x_i=\pm1$ to each
@@ -64,7 +71,49 @@ each argument. The passages to arbitrarily large orders still need review.
 
 ## What would prove convergence
 
-One sufficient approach starts with orders $n$ along a sequence where
+### How much can we save by removing vertices?
+
+Return to the five-vertex game. Delete vertex 4, at the lower left.
+All four terms that disappear were positive. Keep the other spins
+fixed and the score falls from 4 to 0. Now let the player choose again.
+
+![On the signed five-cycle, removing vertex 4 drops the score from 4 to 0. Flipping spins 2 and 5 brings it back to 4.](docs/figures/deletion.svg)
+
+The player recovers all four points. Of the 16 remaining assignments,
+two score $+4$ and two score $-4$. The **maximum stays at 4**.
+This is the obstacle to estimating the saving from a single maximizing
+assignment.
+
+How much would we need to save? Choose a maximizing assignment and
+the overall sign that makes its score positive. Holding both fixed,
+deleting a uniformly random vertex costs $2\Phi(A)/n$ points on average.
+Each edge disappears at either of its two endpoints.
+
+At $s=n$, the slope of the curve $s\mapsto\Phi(A)(s/n)^{3/2}$
+is $3\Phi(A)/(2n)$. That is **three quarters** of the average loss
+above. We want to save nearly this much per deleted vertex after the
+player chooses again. The [average can fall short](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#3-what-this-rules-out-for-deleting-one-vertex)
+even close to the optimum. The proposed test needs one good choice.
+
+The following estimate would suffice for fixed constants $C,c\ge0$.
+
+$$
+\frac{\Phi(A)-\Phi(B)}{t}
+\ge \frac{3\Phi(A)}{2n}-\frac{C\sqrt n}{(\log n)^2}.
+$$
+
+At every sufficiently large order take one minimizer $A$ of the
+[penalized score](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md#1-the-diagonal-cost).
+Find one set of $1\le t\le n/2$ vertices to remove and change at most
+$ct\sqrt n$ surviving edge signs to obtain $B$. The same $B$ must
+work against all spins. **Finding such a deletion and edit is open.**
+[The paper](paper/quadratic-minimax.pdf) explains the logarithmic error
+and why this comparison would suffice. It would establish existence
+without giving the value.
+
+### Can we build up from a good order instead?
+
+Another sufficient approach starts with orders $n$ along a sequence where
 $\alpha_n$ approaches $L$. For each such $n$, build signings on **every
 sufficiently large multiple** $dn$ whose normalized scores are at most
 $\alpha_n+\varepsilon_n$. The same error must work for all those $d$,
@@ -81,6 +130,28 @@ and [the missing construction](HANDOFF.md).
 
 ## How rare are good signings?
 
+### Can we choose both halves to offset the random edges?
+
+Split $2m$ vertices into equal halves. Draw just the $m^2$ signs $B$
+between them independently and uniformly. Choose the two internal
+signings $A,D$ **after** seeing $B$. Can those choices keep the
+normalized score at or below $1/2$?
+
+For spins $x,y$ in the two halves, put $I=Q_A(x)+Q_D(y)$ and
+$C=x^TBy$. The player can reverse the second half.
+
+![The upper and lower off-diagonal blocks are B and its transpose. Reversing y preserves I and negates C, so the larger absolute score is the sum of their magnitudes.](docs/figures/cross-block.svg)
+
+The player can always get at least $\max_{x,y}x^TBy$. To meet the
+target, this maximum must be at most $\sqrt{2}\,m^{3/2}$. The
+[new proof draft](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)
+bounds the probability of that event by $\exp(-c m^2)$ for some
+$c\gt0$ and all sufficiently large $m$. It even works with any fixed
+coefficient below $2K$, where $K\gt0.76275$. This is a statement about
+random blocks. A designer is free to choose a very unusual $B$.
+
+### When we can give an explicit exponent
+
 Let $P$ be the chance of getting $\Phi(A)\le n^{3/2}/2$ when each
 free edge gets an independent fair sign. On the right below, choose
 the signs among the first $\lfloor n/2\rfloor$ vertices however you
@@ -95,13 +166,21 @@ This rules out finding a good extension by trying even
 $\exp(o(n^2))$ uniform completions with appreciable success probability.
 The bounds await independent review.
 
-The [counting criterion](evidence/NOTE_2026-09-13_BERNOULLI_COUNTING_ENTROPY.md)
-explains why the distinction between *rare* and *impossible* matters.
-If the endpoints differ, some fixed threshold between them admits
-exponentially many signings on one sequence of orders and none on
-another. The probability bound is compatible with both outcomes.
+### How could a rare event decide convergence?
 
-## Inside the December 14 drafts
+Count the labeled signings with $\Phi(A)\le t n^{3/2}$. The
+[counting argument](evidence/NOTE_2026-09-13_BERNOULLI_COUNTING_ENTROPY.md)
+shows that even a single signing strictly below the threshold by a
+fixed margin gives exponentially many nearby examples.
+
+![If L is smaller than H, a fixed threshold strictly between them admits exponentially many signings at infinitely many orders and none at infinitely many others. Below L the count is eventually zero and above H it is eventually exponential.](docs/figures/counting.svg)
+
+There are $2^{\binom n2}$ signings in total. An exponentially small
+fraction can still contain exponentially many examples. Ruling out
+the middle column would prove convergence. A probability upper bound
+alone allows both outcomes in that column.
+
+## Inside the December bounds
 
 ### Lower bound · when a second coordinate changes the spin
 

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" role="img" aria-labelledby="title desc">
+  <title id="title">One assignment loses four points. The maximum stays at four.</title>
+  <desc id="desc">Start with spins plus, plus, minus, minus, minus in clockwise order. Remove vertex four at lower left. The score drops from four to zero. Changing spins two and five gives four again. Solid edges contribute plus one and broken edges minus one.</desc>
+  <style>
+    text { font: 20px "Liberation Sans", Arial, sans-serif; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .heading { font-size: 23px; font-weight: bold; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .bold { font-weight: bold; }
+    .note { font-size: 18px; fill: #455f73; }
+    .big { font-size: 26px; font-weight: bold; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .ink { fill: #183b56; }
+    .white { fill: #fff; }
+    .wash { fill: #d7efeb; }
+    .warm { fill: #fae6d9; }
+    .rule { stroke: #bdceda; stroke-width: 1.5; fill: none; }
+    .line { stroke: #526b80; stroke-width: 2; fill: none; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #bdd0df; }
+      .ink { fill: #c5dbee; }
+      .white { fill: #0d1a26; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .wash { fill: #143f40; }
+      .warm { fill: #492e2a; }
+      .rule { stroke: #41556a; }
+      .line { stroke: #aec7d8; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+    }
+  </style>
+  <rect class="bg" width="900" height="346" rx="16"/>
+  <path d="M300 22V290 M600 22V290 M28 295H872" class="rule"/>
+  <text class="heading mid" x="150" y="38">Start with five spins</text>
+  <text class="heading mid" x="450" y="38">Remove vertex 4</text>
+  <text class="heading mid" x="750" y="38">Flip spins 2 and 5</text>
+  <g class="mid" transform="translate(150 153)">
+    <path class="neg" d="M0 -80L-76 -25 M76 -25L47 65 M47 65L-76 -25"/>
+    <path class="pos" d="M0 -80L76 -25 M0 -80L47 65 M0 -80L-47 65 M76 -25L-47 65 M76 -25L-76 -25 M47 65L-47 65 M-47 65L-76 -25"/>
+    <circle class="ink" cx="0" cy="-80" r="18"/>
+    <text class="heading white" x="0" y="-72">+</text>
+    <circle class="ink" cx="76" cy="-25" r="18"/>
+    <text class="heading white" x="76" y="-17">+</text>
+    <circle class="ink" cx="47" cy="65" r="18"/>
+    <text class="heading white" x="47" y="73">−</text>
+    <circle class="ink" cx="-47" cy="65" r="18"/>
+    <text class="heading white" x="-47" y="73">−</text>
+    <circle class="ink" cx="-76" cy="-25" r="18"/>
+    <text class="heading white" x="-76" y="-17">−</text>
+  </g>
+  <g class="mid" transform="translate(450 153)">
+    <path class="neg" d="M0 -80L-76 -25 M76 -25L47 65 M47 65L-76 -25"/>
+    <path class="pos" d="M0 -80L76 -25 M0 -80L47 65 M76 -25L-76 -25"/>
+    <circle class="ink" cx="0" cy="-80" r="18"/>
+    <text class="heading white" x="0" y="-72">+</text>
+    <circle class="ink" cx="76" cy="-25" r="18"/>
+    <text class="heading white" x="76" y="-17">+</text>
+    <circle class="ink" cx="47" cy="65" r="18"/>
+    <text class="heading white" x="47" y="73">−</text>
+    <circle class="rule" cx="-47" cy="65" r="18" stroke-dasharray="4 4"/>
+    <text class="note" x="-47" y="71">4</text>
+    <circle class="ink" cx="-76" cy="-25" r="18"/>
+    <text class="heading white" x="-76" y="-17">−</text>
+  </g>
+  <g class="mid" transform="translate(750 153)">
+    <path class="neg" d="M0 -80L76 -25"/>
+    <path class="pos" d="M0 -80L47 65 M0 -80L-76 -25 M76 -25L47 65 M76 -25L-76 -25 M47 65L-76 -25"/>
+    <circle class="ink" cx="0" cy="-80" r="18"/>
+    <text class="heading white" x="0" y="-72">+</text>
+    <circle class="ink" cx="76" cy="-25" r="18"/>
+    <text class="heading white" x="76" y="-17">−</text>
+    <circle class="ink" cx="47" cy="65" r="18"/>
+    <text class="heading white" x="47" y="73">−</text>
+    <circle class="rule" cx="-47" cy="65" r="18" stroke-dasharray="4 4"/>
+    <text class="note" x="-47" y="71">4</text>
+    <circle class="ink" cx="-76" cy="-25" r="18"/>
+    <text class="heading white" x="-76" y="-17">+</text>
+  </g>
+  <text class="mid bold" x="150" y="274">Q = 7 − 3 = 4</text>
+  <text class="mid bold" x="450" y="274">Q = 3 − 3 = 0</text>
+  <text class="mid bold teal" x="750" y="274">Q = 5 − 1 = 4</text>
+  <path d="M45 319H86" class="pos"/>
+  <text x="97" y="326" class="note">+1</text>
+  <path d="M156 319H197" class="neg"/>
+  <text x="208" y="326" class="note">−1</text>
+  <text x="866" y="327" class="end bold">Maximum |Q| before and after deletion = 4</text>
+</svg>

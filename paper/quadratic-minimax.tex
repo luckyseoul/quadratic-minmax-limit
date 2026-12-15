@@ -1,0 +1,518 @@
+% Build with "make" in paper/. The evidence links refer to a fixed research snapshot.
+\newcommand{\DoNotLoadEpstopdf}{}
+% Keep temporary build locations out of the PDF and make builds repeatable.
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=462pt,top=0.94in,bottom=0.93in,headheight=23pt,headsep=13pt,footskip=31pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,color,array,fancyhdr}
+\definecolor{navy}{rgb}{0.073,0.17,0.254}
+\definecolor{teal}{rgb}{0,0.37,0.34}
+\definecolor{rust}{rgb}{0.61,0.226,0.082}
+\definecolor{slate}{rgb}{0.25,0.35,0.42}
+\definecolor{cloud}{rgb}{0.93,0.965,0.966}
+\definecolor{pale}{rgb}{0.79,0.85,0.86}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+  pdfauthor={Quadratic minimax research project},
+  pdftitle={Does the quadratic minimax sequence converge?},
+  pdfsubject={Bounds, rare signings and the cost of deleting vertices},
+  pdfkeywords={MathOverflow 413935, Boolean quadratic forms, sign matrices, relative entropy}]{hyperref}
+\newcommand{\rev}{ae0fe04d33e3eb59f887225113b99c3e5ae7b696}
+\newcommand{\rooturl}{https://github.com/luckyseoul/quadratic-minmax-limit/blob/\rev}
+\newcommand{\source}[2]{\href{\rooturl/#1}{#2}}
+\newcommand{\note}[2]{\source{evidence/NOTE_2026-#1.md}{#2}}
+\newcommand{\outside}[2]{\href{https://github.com/Robby955/mo-413935-research/blob/bc7206c82f0eae586bc1b2a97275d2ecba597001/paper/#1.tex}{#2}}
+\newcommand{\MO}{\href{https://mathoverflow.net/questions/413935}{MathOverflow 413935}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\mathrm{op}}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diag}{\operatorname{diag}}
+
+\newcommand{\sect}[2]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1.\space #2}%
+{\large\bfseries\sffamily\color{teal}#1\hspace{0.7em}}{\fontsize{19}{23}\bfseries\sffamily\color{navy}#2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\addvspace{5pt}{\sffamily\bfseries\large\color{navy}#1\par}\nobreak\vspace{-2pt}}
+\newcommand{\key}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\warn}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\panel}[1]{\par\addvspace{5pt}\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{cloud}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{navy}#1}}\par\endgroup\addvspace{4pt}}
+\newcommand{\diagram}[3]{\par\addvspace{5pt}\noindent\makebox[\linewidth]{\includegraphics[width=#1\linewidth]{#2.pdf}}\par\nobreak\vspace{-2pt}
+{\sffamily\small\color{slate}#3\par}\addvspace{4pt}}
+\newcommand{\ruleline}{\par{\color{pale}\hrule height 0.65pt}\vspace{4pt}}
+\setlength\parindent{0pt}
+\setlength\parskip{6pt plus 1pt minus 1pt}
+\setlength\abovedisplayskip{6pt plus 2pt minus 2pt}
+\setlength\belowdisplayskip{6pt plus 2pt minus 2pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{4pt}
+\setlength{\emergencystretch}{1.3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy}QUADRATIC MINIMAX}
+\fancyhead[R]{\sffamily\small\color{slate}MathOverflow 413935\hspace{1em}/\hspace{1em}15 December 2026}
+\fancyfoot[L]{\sffamily\small\color{slate}Research draft\hspace{0.8em}/\hspace{0.8em}Independent review pending}
+\fancyfoot[R]{\sffamily\color{navy}\bfseries\thepage}
+\renewcommand{\headrulewidth}{0.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{pale}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{first}{\fancyhead[L]{}\fancyhead[R]{}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\begin{document}
+\color{navy}
+\thispagestyle{first}\phantomsection
+\addcontentsline{toc}{section}{Overview}
+{\sffamily\small\bfseries\color{teal}QUADRATIC MINIMAX RESEARCH PROJECT\hfill 15 DECEMBER 2026\par}
+\vspace{5pt}
+{\fontsize{27}{30}\selectfont\bfseries Does the quadratic minimax\\[2pt]sequence converge?\par}
+{\sffamily\large\color{slate}Bounds, rare signings and the cost of deleting vertices\par}
+\vspace{5pt}\ruleline
+\textbf{Abstract.}
+Assign a sign to every edge of a complete graph. A second player then assigns signs to the vertices to maximize the magnitude of the resulting quadratic form. How small can the first player keep this maximum? Its order is $n^{3/2}$. The question in \MO{} is whether the optimal coefficient converges.
+
+We present two results that bear on this question in different ways. First, even if only the edges between equal halves are random, the chance of achieving coefficient $1/2$ is at most $\exp(-c n^2)$, allowing arbitrary subsequent choices inside the halves. We give a proof using a spin test built on a fair signing and an entropy estimate. Second, we derive a sufficient comparison between nearby orders. It asks for one deletion with a lower bound on the saving \emph{after the other player optimizes again}. We do not know how to prove that bound.
+
+\sub{What can the answer be?}
+Write $m_n$ for the minimum of the worst absolute score, $\alpha_n=m_n/n^{3/2}$, $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$. A limit exists exactly when $L=H$.
+\diagram{1}{bounds}{Figure 1.\enspace Both endpoints lie in the first interval. The second depends on two December arguments awaiting review. The horizontal scale is shared. A hollow marker excludes its endpoint.}
+
+\key{How to read the intervals.}
+The first row uses an explicit lower reference strictly below the strongest author-reviewed bound. Neither row locates an observed minimum. Even the narrower interval permits distinct endpoints. We have no justified point estimate for the limit.
+\par
+\key{Where to look next.} Figure 2 shows why a deletion may save nothing. The boxed question on page~\pageref{sec:target} makes the missing comparison precise, and equation~\eqref{eq:joint} expresses it as simultaneous constraints on a single set of changes.
+
+\smallskip
+\ruleline
+{\sffamily\small\color{slate}
+\hyperref[sec:game]{Game and example, p.\,\pageref*{sec:game}}\hfill
+\hyperref[sec:bounds]{Bounds, p.\,\pageref*{sec:bounds}}\hfill
+\hyperref[sec:counts]{Counting, p.\,\pageref*{sec:counts}}\hfill
+\hyperref[sec:cross]{Random blocks, p.\,\pageref*{sec:cross}}\hfill
+\hyperref[sec:target]{Deletion test, p.\,\pageref*{sec:target}}\par}
+
+\sect{1}{What changes when one vertex disappears?}\label{sec:game}
+For $n\ge2$ let $\mathcal S_n$ consist of symmetric $n$ by $n$ matrices with zero diagonal and off-diagonal entries in $\{-1,1\}$. For $A\in\mathcal S_n$ and $x\in\{-1,1\}^n$ write
+\begin{equation}
+ Q_A(x)=\sum_{i<j}A_{ij}x_ix_j=\tfrac12x^TAx,\qquad
+ \Phi(A)=\max_x |Q_A(x)|,\qquad m_n=\min_{A\in\mathcal S_n}\Phi(A).
+ \label{eq:def}
+\end{equation}
+The same definitions of $Q$ and $\Phi$ apply to real symmetric matrices with zero diagonal. We count each edge once. A factor of two in this convention would change every reported coefficient.
+
+\sub{A small optimum}
+Take the cycle $1,2,3,4,5,1$ with positive edges and negative diagonals. An assignment with $k$ negative spins and $b$ changes of sign around the cycle has
+\[
+ Q=2k(5-k)-4b.
+\]
+Indeed, $b$ of the $k(5-k)$ crossing edges are cycle edges. Reversing all spins reduces the check to $k\le2$. The possibilities are $0$ for $k=0$ or $1$, and $4$ or $-4$ for $k=2$ according as the two vertices are adjacent or separated. For \emph{any} signing, independent fair spins give $\E Q^2=\binom52=10$ by orthogonality. As scores are integers, the maximum magnitude is at least four. Thus $m_5=4$.
+
+\diagram{1}{deletion}{Figure 2.\enspace Spins in clockwise order, starting at the top. Solid edges contribute $+1$, dashed edges $-1$. The deleted vertex is shown in outline. Only the last step changes the surviving spins.}
+
+\sub{Why the saving can vanish}
+For a subset $T$, fix the spins on $T$ and average over independent fair spins elsewhere. The expected full score is the induced score, so $\Phi(A[T])\le\Phi(A)$. In Figure 2 the left assignment loses four positive terms. The right assignment shows that the actual saving is zero. At the new order it attains the upper bound from restriction.
+
+Minimizing proves $m_k\le m_n$ for $k\le n$. Conversely, adding one arbitrary row and its column costs at most $n$. Thus $0\le m_{n+1}-m_n\le n$. Since $\alpha_n$ is bounded by Section 2, its successive differences tend to zero. The set of subsequential limits is therefore the whole interval $[L,H]$, by taking crossings of each interior value. It could still have positive length.
+
+\sect{2}{Bounds that hold for every large order}\label{sec:bounds}
+\sub{The elementary lower bound}
+Fix $n\ge3$, $A\in\mathcal S_n$ and a standard Gaussian vector $g$. Set $v=(n-1)^{-1/2}$ and take the signs $x^\pm$ of $(I\pm vA)g$ coordinatewise. Each variance is two. If $r_{ij}^\pm$ are the correlations, then
+\[
+ A_{ij}r_{ij}^\pm=\frac{A_{ij}(A^2)_{ij}}{2(n-1)}\pm v
+                   =u_{ij}\pm v .
+\]
+For two standard normals with correlation $r$, the expectation of the product of their signs is $2\arcsin(r)/\pi$. Indeed the normals can be represented by two projections of a planar Gaussian, with angle $\arccos r$ between their directions. The probability of opposite signs is that angle divided by $\pi$. By oddness and the slope bound $(\arcsin)'\ge1$,
+\[
+ 2\Phi(A)\ \ge\ \E[Q_A(x^+)-Q_A(x^-)]
+   =\frac2\pi\sum_{i<j}\big[\arcsin(u_{ij}+v)-\arcsin(u_{ij}-v)\big]
+   \ \ge\ \frac{2n\sqrt{n-1}}{\pi}.
+\]
+The case $n=2$ follows by inspection. In particular $L\ge1/\pi$.
+
+\sub{An upper bound on a sequence of orders suffices}
+If $n_j$ increases and $n_{j+1}/n_j\to1$, then for $n_j\le N\le n_{j+1}$,
+\begin{equation}
+ \alpha_{n_j}(n_j/N)^{3/2}\le\alpha_N\le
+ \alpha_{n_{j+1}}(n_{j+1}/N)^{3/2}.                    \label{eq:ratio}
+\end{equation}
+For a prime $q\equiv1\pmod4$ take the quadratic character $\chi$ on $\mathbb F_q$, with $\chi(0)=0$. Use the matrix $A_{uv}=\chi(u-v)$ and adjoin one vertex connected by all positive signs. Symmetry follows from $\chi(-1)=1$. The character sums $\sum_u\chi(u)=0$ and $\sum_u\chi(u)\chi(u-a)=-1$ for $a\ne0$ give $A^2=qI$ for the enlarged matrix. To verify the second sum, scale to $a=1$ and count $y^2=u(u-1)$. The equation $(2u-1-2y)(2u-1+2y)=1$ has $q-1$ solutions, giving the claim.
+
+At $n=q+1$ the spectral bound is $\Phi(A)\le n\sqrt{n-1}/2$. The prime number theorem in the progression $1\bmod 4$ gives consecutive ratios tending to one. Hence \eqref{eq:ratio} yields $H\le1/2$. This construction need never minimize $\Phi$.
+
+\sub{The strongest author-reviewed statement}
+The \source{CORE.md}{project's reviewed core} sharpens the floor by correlated spin updates. Its \note{09-24_TIE_RESOLVED_INFINITE_LADDER}{increasing sequence of lower bounds} has supremum $B_\infty$. At each stage one fixes the number of updates before sending $n$ to infinity. In particular
+\[
+ 0.3258530333538241\ldots=B_{\rm tilt}<B_2<B_\infty\le L\le H\le\tfrac12.
+\]
+The displayed decimal is a \note{09-23_TILTED_PAIRED_FIELD_LOWER}{reference value} for a tilted Gaussian test. The hierarchy has no known matching construction.
+
+\sect{3}{What the December arguments would add}
+\warn{Results under review.} The two arguments below would give
+\[
+                       0.4552<L\le H<0.49978.
+\]
+We summarize their dependencies. The remaining sections use only the elementary bounds in Section 2. In particular they do not assume either improvement.
+
+\sub{Lower endpoint. A second coordinate changes the spin}
+Write $P_s(A)=\max_x sQ_A(x)$ for $s=\pm1$. For signings with $\Phi(A)=O(n^{3/2})$, the \note{12-14_CENTERED_FIELDS}{centered Gaussian field argument} gives, for each fixed admissible test,
+\[
+ \frac{P_s(A)}{n^{3/2}}\ge g+s h\,\frac{\tr A^3}{n^{5/2}}-o(1).
+\]
+The trace counts signed triangles with multiplicity six. Maximizing over the orientation $s$ retains the absolute value of this term when $h>0$. The cap covers every minimizing sequence by Section 2.
+
+The test builds on the \outside{paired_rows}{four-slope threshold} and \outside{terminal_flip}{terminal decision} of Rob Sneiderman with Astra 6.3. With $U$ uniform on $[-1,1]$ and a Gaussian coordinate $G$, the first choice is $\sgn(p(G)-U)$ for a fixed odd polygonal function $p$. A second, orthogonal normal coordinate $W$ changes the choice to $+1$ throughout $[-0.6,1.238]\times[3,4.5]$ in $(G,W)$ and to $-1$ on the reflected rectangle. Integrating out $U$ gives the \note{12-14_TERMINAL_REGION}{two-coordinate estimate}. Its \source{evidence/centered_fields_20261214/result.json}{arithmetic certificate} bounds the limiting coefficients by $g>0.4552234$ and $h>0.1907656$. A sufficiently close fixed test would give the strict lower bound. The approximation by fixed tests and the passage from Gaussian fields to uniform graph estimates both require analytic justification.
+
+\sub{Upper endpoint. A construction that uses pairs}
+Group the spins in pairs and set $a_i=(x_{i1}+x_{i2})/2$, $b_i=(x_{i1}-x_{i2})/2$. Precisely one is nonzero. A directed block from pair $i$ to pair $j$ contributes $\pm4a_i b_j$. Thus the sender support determines the receiver support. The \note{12-14_DIRECTED_SHUFFLES}{directed shuffle} distributes pieces among groups and mixes arrivals. The \note{12-15_FIRST_SPLIT}{first split refinement} uses $1{,}025$ groups and records how often the first two sending symbols agree, disagree, or vanish. Keeping this information raises the cost of concentrating energy in one branch.
+
+The \source{evidence/first_split_20261215/result.json}{integer calculation} covers the distribution of these types by 273 terminal boxes. Combined with the receiving estimate, the resulting squared upper coefficient is at most
+\[
+       \frac{332716168579081}{1332090000000000}< (0.49978)^2 .
+\]
+The estimate on the receiving side is an analytic input. The construction supplies orders to which \eqref{eq:ratio} applies at each fixed depth. It starts from scratch, so it gives no guarantee of reproducing a score tending to $L$.
+
+\sect{4}{What counting signings could settle}\label{sec:counts}
+Let $E_n=\binom n2$. For a real threshold $t$ count \emph{labeled} signings, with no quotient by symmetries. Define their normalized logarithmic count by
+\[
+ C_n(t)=\#\{A\in\mathcal S_n:\Phi(A)\le t n^{3/2}\},\qquad
+ s_n(t)=E_n^{-1}\log(1+C_n(t)).
+\]
+We use natural logarithms. The added one makes $s_n(t)=0$ exactly at empty events.
+
+\key{Abundance lemma.}
+For each $0<\delta\le1$, put $q=\delta^2/64$ and $h(q)=-q\log q-(1-q)\log(1-q)$. For all sufficiently large $n$,
+\begin{equation}
+           C_n(\alpha_n+\delta)\ge\exp\big(E_n h(q)/2\big).
+           \label{eq:count}
+\end{equation}
+\emph{Proof.} Independently flip every edge of a minimizer $A$ with probability $q$ to obtain $B$. For each spin assignment the centered score of $B-(1-2q)A$ is a sum of independent terms of magnitude at most two and total variance $4q(1-q)E_n$. Bernstein's inequality and a union bound over both signs and all spins bound its absolute maximum, except with probability at most $1/n$, by
+\[
+ \sqrt{8q(1-q)E_n d_n}+\tfrac43d_n,\qquad d_n=(n+1)\log2+\log n .
+\]
+Since $d_n\le2n$, this is at most $\delta n^{3/2}$ eventually. The entropy of $B$ is $E_n h(q)$. Conditioning on success or failure bounds it above by $\log2+\log C_n(\alpha_n+\delta)+E_n\log(2)/n$. Rearrangement proves \eqref{eq:count}.\hfill$\square$
+
+\diagram{0.93}{counting}{Figure 3.\enspace The consequences of a hypothetical gap. No assertion is made at $t=L$ or $t=H$. The two middle alternatives need not occur at adjacent orders.}
+
+For $t>L$ take $\delta>0$ with $L<t-\delta$. Apply \eqref{eq:count} infinitely often. For $t>H$ the same reasoning applies eventually. Below either endpoint use emptiness directly. Hence
+\[
+ L=\inf\{t:\limsup_n s_n(t)>0\},\qquad
+ H=\inf\{t:\liminf_n s_n(t)>0\}.
+\]
+This \note{09-13_BERNOULLI_COUNTING_ENTROPY}{criterion} makes convergence of $s_n$ on a dense set sufficient. Even more directly, it suffices that witnesses at infinitely many orders imply witnesses at all large orders with any fixed positive slack. The next result only bounds their frequency \emph{within} an order.
+
+\sect{5}{How rare is a usable block of random signs?}\label{sec:cross}
+Partition $2m$ vertices into two equal halves. Sample an $m$ by $m$ matrix $B$ of independent fair signs between them. Let the first player choose both interiors $A,D\in\mathcal S_m$ after seeing $B$. For spins $x,y$ put $I=Q_A(x)+Q_D(y)$ and $C=x^TBy$.
+
+\diagram{0.95}{cross-block}{Figure 4.\enspace Each random sign occurs twice in the symmetric matrix and once in the score. The first player cannot use the interior terms to cancel the cross term in both orientations.}
+
+Taking the better of $y$ and $-y$ and then maximizing gives
+\begin{equation}
+ \Phi\begin{pmatrix} A&B\\ B^T&D\end{pmatrix}
+       =\max_{x,y}\big(|Q_A(x)+Q_D(y)|+|x^TBy|\big)
+       \ge \beta(B),\qquad \beta(B)=\max_{x,y}x^TBy.             \label{eq:block}
+\end{equation}
+\panel{\key{Theorem 1.}\enspace Define
+\[
+ K=\frac2\pi\int_0^1(1-u^2)^{-1/4}\,\dd u>0.76275.
+\]
+For each fixed $z<2K$ there is a constant $c_z>0$ such that for all sufficiently large $m$,
+\[
+                  \Pr\{\beta(B)\le z m^{3/2}\}\le e^{-c_z m^2}.
+\]
+The proof in Sections 6--10 gives no numerical value of $c_z$ or finite cutoff.}
+
+The target at order $2m$ is $(2m)^{3/2}/2=\sqrt2\,m^{3/2}$. Since $\sqrt2<2K$, \eqref{eq:block} proves the claim in the abstract. Even a list of $\exp(o(m^2))$ proposals, each with the uniform cross marginal, has vanishing success probability by the union bound. The proposals may be dependent.
+
+For any distribution supported on full signings meeting the target, the entropy of the cross matrix at \emph{each} balanced cut is at most $m^2(\log2-c_{\sqrt2})$, by counting the allowed matrices. This identifies a restriction on the distribution of successful constructions. A highly structured choice of $B$ is entirely compatible with the theorem.
+
+\sect{6}{Moving a spin test between two laws}
+We prove a more general result. Let $G=([n],E)$ be a simple graph of free edges with degrees $d_i\ge\delta n$ for fixed $\delta>0$. Give every other edge a fixed sign or zero. Write $U$ for the fair product law on the free signs, $P$ for any other law, and $D(P\Vert U)$ for their relative entropy. Here $M(A)=\max_x Q_A(x)$ is the \emph{one-sided} maximum.
+
+\key{Theorem 2.} For every $\eps>0$ there exists $C_{\eps,\delta}<\infty$ such that uniformly for large enough $n$, all such graphs, fixed entries and laws satisfy
+\begin{equation}
+ \frac{\E_P M}{n^{3/2}}\ge
+ K\mu_G-\eps-C_{\eps,\delta}\sqrt{\frac{D(P\Vert U)}{n^2}},
+ \qquad \mu_G=\frac1n\sum_i\sqrt{d_i/n}.                       \label{eq:entropy}
+\end{equation}
+
+\sub{Why this proves Theorem 1}
+For an event $E_0$ of positive probability, conditioning $U$ on it costs $D(U(\,\cdot\,|E_0)\Vert U)=-\log U(E_0)$. Thus if $E_0$ forces $M/n^{3/2}$ below $K\mu_G$ by a fixed gap, take $\eps$ less than half that gap in \eqref{eq:entropy}. The probability is at most $\exp(-c n^2)$ for some $c>0$. Empty events already satisfy this bound. For the complete bipartite graph with zero interiors, $n=2m$, $\mu_G=1/\sqrt2$ and $M=\beta(B)$. Multiplying $K/\sqrt2$ by $2^{3/2}$ gives $2K$.
+
+\sub{A coupling paid for by relative entropy}
+Generate $J\sim U$ and construct $Y\sim P$ in a fixed order of the edges. Let $a_e$ be the conditional mean under $P$ given the earlier $Y$'s. If $a_e>0$, change $J_e=-1$ to $+1$ with probability $a_e$ and otherwise retain its value. Reverse the signs when $a_e<0$. Use fresh independent coins and leave $J_e$ alone at zero. This gives the required conditional laws. Averaging the fresh coin conditional on the past and all of $J$ gives
+\[
+                 \E[Y_e-J_e\mid\text{past},J]=a_e-|a_e|J_e.
+\]
+The entropy of a sign relative to a fair sign is at least half its squared mean, by two differentiations. The chain rule gives $\sum_e \E a_e^2\le2D(P\Vert U)$. Thus for any functions $C_e$ of $J$, Cauchy--Schwarz yields
+\begin{equation}
+ \left|\E\sum_{e\in E}(Y_e-J_e)C_e(J)\right|
+ \le2\sqrt{2D(P\Vert U)}\left(\sum_{e\in E}\E_U C_e(J)^2\right)^{1/2}.
+ \label{eq:couple}
+\end{equation}
+We will construct spin correlations $C_e(J)$ with total squared size $O(n)$ and expected score on $J$ arbitrarily close to $K\mu_G n^{3/2}$. The spins may depend on $J$ because the maximum on $Y$ dominates the score of every possible test.
+
+\sub{Why the squared correlations matter}
+A trivial bound $|C_e|\le1$ in \eqref{eq:couple} would allow a cost of order $n\sqrt{D(P\Vert U)}$. The target score has size $n^{3/2}$, so that estimate only makes the cost negligible for entropy $o(n)$. Reducing the sum of squares from order $n^2$ to order $n$ lets us control the cost all the way to a small fixed multiple of $n^2$.
+
+\sect{7}{A test built from short histories}
+Fix a positive integer $k$. Let $g_0,\ldots,g_k$ be independent standard normals. For $0\le j<k$, choose a polynomial $f_j$ in $g_0,\ldots,g_j$, odd under simultaneous sign reversal. Require $\E f_j(g) f_l(g)=\mathbf 1_{\{j=l\}}$. Take a smooth odd $F$ on $\R^{k+1}$ bounded in absolute value by one, with bounded first and second derivatives. Put
+\begin{equation}
+              h=\sum_{r=1}^k \E[g_r F(g)]\,\E[F(g) f_{r-1}(g)]. \label{eq:h}
+\end{equation}
+
+\sub{Excluding the immediate return}
+Take independent standard normal seeds $\xi_i$, independent of $J$. At each directed free edge $i\to j$ start with $Z_{i\to j}^0=\xi_i$. For $r=1,\ldots,k$ set
+\begin{equation}
+ Z_{i\to j}^r=\frac1{\sqrt{d_i}}
+   \sum_{\substack{a\sim i\\a\ne j}}J_{ia}
+            f_{r-1}(Z_{a\to i}^0,\ldots,Z_{a\to i}^{r-1}).         \label{eq:rec}
+\end{equation}
+The full vertex history $Z_i$ uses all neighbors in this outer sum and starts at $\xi_i$. Draw independent spins conditional on $J,\xi$ with means $F(Z_i)$. Write $C_{ij}(J)=\E_\xi F(Z_i)F(Z_j)$, the spin correlation for $i\ne j$. Multiplying $\xi_i$ and all free signs incident to $i$ by $-1$ negates just the histories rooted at $i$, by oddness and induction. Hence $\E_U C_{ij}=0$ for distinct vertices, including fixed edges.
+
+\sub{The limiting histories}
+At any fixed number $p$ of distinct roots, the histories converge jointly in moments and in law to independent copies of $g$. This remains true with one prescribed neighbor excluded at each root or a bounded number of signs set to zero, retaining the denominators.
+
+To see this, expand a fixed product of coordinates by \eqref{eq:rec}. Each use contributes a step of weight $J_{ia}/\sqrt{d_i}$. Polynomial factors may branch. Depth, degrees and the number of patterns of identified labels are bounded independently of $n$. With $m$ steps, the weight apart from signs and seed powers is $O(n^{-m/2})$. Seed moments are bounded at fixed degree. Each distinct undirected edge must occur an even number of times for a nonzero expectation. If the union has $v$ vertices, $e$ edges and $c$ components including isolated roots, each component contains a root. Each pattern has size
+\[
+          O(n^{v-p-m/2}),\qquad v\le e+c,\quad e\le m/2,\quad c\le p.
+\]
+Only disjoint rooted trees with every edge doubled can contribute at order one. A walk on a tree with no immediate reversal goes strictly away from its root. First steps must therefore pair, with different pairs using different children. Each pair contributes a sum of $1/d_i$ over permitted children, equal to $1+O(1/n)$ after avoiding the bounded list of used or disabled labels.
+
+A pair of rounds $r,s$ has child weight $\E f_{r-1}(g)f_{s-1}(g)=\mathbf1_{\{r=s\}}$ by induction on the largest round. Seed powers at a root supply independent normal moments. Pairing occurrences gives precisely the Gaussian moments, separately at every root. The count bounds every higher even moment, so there is tightness and uniform integrability. Gaussian moments determine the law. The estimates are uniform since the proof applies along every sequence of graphs and roots.
+
+\sect{8}{Reading one edge and controlling all edges}
+An edge affects its endpoints directly, through its own sign in \eqref{eq:rec}, and indirectly, through paths returning to them. The direct response is of order $n^{-1/2}$. To sum it over a quadratic number of edges, we need the indirect part to be smaller uniformly.
+
+\sub{The response to a free sign}
+Disable edge $ij$ by setting it to zero. Denote the new full histories by $U_i,U_j$. In $Z_{i\to j}-U_i$ every surviving term has a walk using $ij$ after leaving $i$ by a different edge. Such a walk must contain a cycle. In the second moment the union is connected, contains the fixed labels $i,j$, and has $v\le e\le m/2$. The total is $O(n^{v-2-m/2})=O(n^{-2})$. The same argument applies to $f_l(Z_{i\to j})-f_l(U_i)$, since the first-step exclusion is unchanged.
+
+With $V=(0,f_0,\ldots,f_{k-1})$, the exact full minus excluded difference is $J_{ij}V(Z_{j\to i})/\sqrt{d_i}$. Hence
+\[
+ Z_i=U_i+J_{ij}V(U_j)/\sqrt{d_i}+O_{L^2}(n^{-1}),
+\]
+and likewise for $j$. Expand $F(Z_i)F(Z_j)$ about the disabled histories and multiply by $J_{ij}$. The constant term averages to zero. The bounded Hessian and moment bounds cost $O(1/n)$. The joint limit and uniform integrability of the polynomial factors give first-factor numerator $\sum_r\E[\partial_r F(g)]\,\E[F(g)f_{r-1}(g)]=h$ by normal integration by parts. Thus
+\begin{equation}
+ \E_U J_{ij} C_{ij}=h(d_i^{-1/2}+d_j^{-1/2})+o(n^{-1/2}).    \label{eq:signal}
+\end{equation}
+
+\sub{A fourth moment of derivatives}
+Write $W_{(i,r),a}=\partial Z_i^r/\partial \xi_a$. We claim $\E\tr((W^TW)^2)=O(n)$. The trace expands as a sum of
+\[
+ W_{(i,r),a}W_{(i,r),b}W_{(j,s),b}W_{(j,s),a}.
+\]
+Differentiating marks a seed occurrence at a vertex and reduces its power by one. Keep that vertex in the pattern even if its power falls to zero. Each factor connects its root to the marked vertex, possibly by a path of length zero. Thus the four factors connect $i,a,j,b,i$ and their union is connected, even when some labels coincide. Here \emph{all} labels are summed. Each surviving term has $v\le e+1\le m/2+1$, so its contribution over labels is $O(n)$. The finite number of patterns proves the claim.
+
+\panel{\key{The three counts.} With fixed roots, paired trees give the order-one limit. With two prescribed endpoints, a return cycle gives a second moment of order at most $n^{-2}$. With all labels summed, connectedness of the four derivative factors allows just one free power of $n$. These counts concern fixed rules and depth. No estimate uniform in depth is required.}
+
+\sect{9}{Choosing the coefficient of the test}
+For fixed $J$, let $X_i=F(Z_i)$ and let $T$ be the derivative matrix of $X$ in the seeds. Then $T=BW$, where the rows of $B$ act on disjoint blocks with norms at most $b=\sup\|\nabla F\|$. Simultaneous seed reversal gives $\E_\xi X=0$. Applying the Gaussian variance bound to each linear combination of $X$ gives
+\[
+ 0\preceq C\preceq\E_\xi TT^T,\qquad
+ \tr(C^2)\le\E_\xi\tr((T^TT)^2)\le b^4\E_\xi\tr((W^TW)^2).
+\]
+We used convexity of the squared Frobenius norm and eigenvalue monotonicity. For the variance bound, differentiate $\E f(\xi)f(t\xi+\sqrt{1-t^2}\xi')$ for an independent copy $\xi'$. Gaussian integration by parts gives the expected inner product of the two gradients, bounded above by $\E\|\nabla f(\xi)\|^2$. Integrate from zero to one. All derivatives used here have polynomial growth.
+
+Consequently $\E_U\sum_{ij} C_{ij}^2=O(n)$. Sum \eqref{eq:signal} once per free edge. Use \eqref{eq:couple} and the zero expected contribution of fixed edges. Testing on $Y$ gives
+\[
+           \E_P M\ge h\sum_i\sqrt{d_i}-O(\sqrt{nD(P\Vert U)})-o(n^{3/2}).
+\]
+It remains to approach $K$ by a fixed test.
+
+\sub{Reveal the sign of a normal sum in stages}
+Take $0=u_{-1}<u_0<\cdots<u_k<1$, $\Delta_r=u_r-u_{r-1}$, and an independent normal $g'$. Set
+\[
+ S=\sgn\left(\sum_{r=0}^k\sqrt{\Delta_r}g_r+\sqrt{1-u_k}\,g'\right),\quad
+ M_r=\E[S\mid g_0,\ldots,g_r],\quad M_{-1}=0,\quad F=M_k .
+\]
+The residual variance makes $F$ smooth with bounded derivatives. Two independent continuations of a prefix have correlation $u_r$ between their final normal sums. Thus $\E M_r^2=q(u_r)$ for $q(u)=2\arcsin(u)/\pi$. Regression gives $\E[g_r F]=\sqrt{2\Delta_r/\pi}$.
+
+Use the normalized increments $(M_r-M_{r-1})/\sqrt{q(u_r)-q(u_{r-1})}$ for $r<k$. They are odd, orthonormal and have the required prefix dependence. Approximate them in $L^2$ by polynomials, take odd parts, then orthonormalize in order. This preserves prefixes and converges to the given orthonormal list. For density, a function orthogonal to all polynomials gives a finite signed measure against the Gaussian with zero Fourier transform, by expanding the exponential using Gaussian integrability. Uniqueness then gives zero.
+
+By conditional expectation the inner product of $F$ with each normalized increment is the standard deviation of its unnormalized increment. Thus \eqref{eq:h} approaches
+\[
+        \sqrt{2/\pi}\sum_{r=1}^k\sqrt{\Delta_r}\sqrt{q(u_{r-1})-q(u_{r-2})}.
+\]
+
+\sect{10}{The threshold and the probability scale}
+Use $u_r=(r+1)v/(k+1)$ with $v<1$ fixed. Equal spacings turn the preceding expression into a Riemann sum for $\sqrt{2/\pi}\int_0^v\sqrt{q'(u)}\,\dd u$, with one interval of vanishing length omitted. Letting $v$ approach one gives $K$. For a given $\eps$, choose $v$ first, then $k$, then the polynomials, so $h>K-\eps/2$. Hold all of them fixed as $n$ grows. Since $\mu_G\le1$, this proves Theorem 2 and hence the probability estimate in Theorem 1.\hfill$\square$
+
+\sub{A rational check on the threshold}
+Substitute $t=u^2$ in $K$ and split at $t=1/2$. Use $1-t$ as the variable on the second half. Write $p_0(a)=1$ and $p_{j+1}(a)=p_j(a)(j+a)/(j+1)$. Truncating the two positive binomial series gives
+\[
+ K>\frac1\pi\sum_{j=0}^{15}2^{-j}
+ \left(\frac{2^{-1/2}p_j(1/4)}{j+1/2}
+       +\frac{2^{-3/4}p_j(1/2)}{j+3/4}\right)>0.76275 .
+\]
+For the last inequality substitute the rational lower bounds $0.70710678$ and $0.59460355$ for the two powers, verified by powering. Use $\pi<355/113$ from five and two alternating terms respectively in $16\arctan(1/5)-4\arctan(1/239)$. The \source{tests/test_iterated_lower_tail.py}{finite checks} perform these operations exactly.
+
+\sub{Three experiments with target $\Phi\le n^{3/2}/2$}
+The first two rows use a different \note{12-15_QUADRATIC_LOWER_TAIL}{simple-path estimate} with explicit constants. The last row permits an adversarial choice of both interiors and needs Theorem 1. All bounds are eventual.
+\par\smallskip
+{\renewcommand{\arraystretch}{1.36}\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\hline
+\textbf{Fair independent signs}&\textbf{Other signs}&\textbf{Success probability at most}\\ \hline
+Every edge&None&$\exp(-n^2/750)$\\
+Outside the first half&First half prescribed&$\exp(-n^2/30000)$\\
+Between two halves, $n=2m$&Both interiors chosen last&$\exp(-c m^2)$\\ \hline
+\end{tabular*}\par}
+\smallskip
+For all edges fair, Theorem 2 also yields an unspecified positive exponent at each fixed $z<K$. For $1/2<z<K$, Section 2 guarantees at least one acceptable signing eventually, so
+\[
+   \exp(-E_n\log2)\ \le\ \Pr\{\Phi\le z n^{3/2}\}\ \le\ \exp(-c_z n^2).
+\]
+At a threshold strictly between putative endpoints the upper bound permits both zero and exponentially many witnesses. Indeed the probability is exactly $C_n(z)/2^{E_n}$. Even proving a better positive exponent need not tell us whether $C_n(z)$ ever vanishes again. This is why $K$ is a threshold for random signs, far above the scale of the \emph{minimum}.
+
+\sub{An alignment example}
+Even knowing all absolute minors of a cross matrix misses how it interacts with fixed interiors. Take a positive triangle and a positive edge, joined by the two rows $(-1,1,1)$ and $(-1,-1,1)$. Negate the first column of both rows, leaving the interiors alone. All absolute minors stay unchanged. Yet the maximum magnitude rises from four to eight. For equal triangle spins, the two row sums go from $(1,-1)$ to $(3,1)$ up to overall sign. For nonconstant triangle spins the triangle score is $-1$. Equal spins on the edge then cancel it, leaving at most four, and opposite spins give an internal score of $-2$ and a cross term of magnitude two. See the \note{12-15_PREPRINT_DELTA}{joint measurement calculation}.
+
+\sect{11}{What oscillation would force}\label{sec:selection}
+We now work with actual signings. The idea is to select an order near $L$ at which \emph{every} deletion would save too little if $L<H$. Proving that just one deletion saves enough would contradict that selection. We include the proof to specify the error that this strategy can tolerate.
+
+\sub{A penalty that can follow a deletion}
+For symmetric zero-diagonal $W$ and $n\ge2$ define
+\begin{align}
+ \tau(W)&=\min\{\tr D:D\text{ diagonal},\ D-W\succeq0,\ D+W\succeq0\},\notag\\
+ \lambda_n&=(\log n)^{-2},\quad P_n(A)=\Phi(A)+\lambda_n\tau(A),\quad
+ M_n=\min_{A\in\mathcal S_n}P_n(A),\quad f_n=M_n/n^{3/2}.         \label{eq:penalty}
+\end{align}
+The entries of feasible $D$ are nonnegative. A bounded trace sublevel is compact, and absolute row sums give a feasible diagonal by $2|uv|\le u^2+v^2$. Feasible diagonals add. We will use
+\begin{equation}
+  2\Phi(W)\le\tau(W)\le\frac{2\pi}{\log(1+\sqrt2)}\Phi(W)<8\Phi(W)
+  \quad(W\ne0),\qquad
+  \tau(W)\le2\sum_{i<j}|W_{ij}| .                                 \label{eq:tau}
+\end{equation}
+Testing on spins gives the first inequality. For the middle bound, the dual maximizes $\tr W(X-Y)$ over $X,Y\succeq0$ with $\diag(X+Y)=\mathbf1$. This follows by multiplying the two constraints by $X,Y$ and minimizing over diagonal entries. Strict feasibility on both sides gives strong semidefinite duality. For Gram vectors $v_i,w_i$ of $X,Y$, use unit vectors $u_i=v_i\oplus w_i$ and $z_i=v_i\oplus(-w_i)$, so $\langle u_i,z_j\rangle=X_{ij}-Y_{ij}$.
+
+Here is the rounding step. Set $\kappa=\log(1+\sqrt2)$, $b_j=\kappa^{2j+1}/(2j+1)!$. Replace the vectors by
+\[
+ \bigoplus_{j\ge0}\sqrt{b_j}\,u_i^{\otimes(2j+1)}
+ \quad\text{and}\quad
+ \bigoplus_{j\ge0}(-1)^j\sqrt{b_j}\,z_l^{\otimes(2j+1)} .
+\]
+They are unit since $\sinh\kappa=1$. Their cross inner product is $\sin(\kappa\langle u_i,z_l\rangle)$. One Gaussian projection in their finite span and the planar identity in Section 2 give signs with $\E x_i y_l=(2\kappa/\pi)\langle u_i,z_l\rangle$. Finally $|x^TWy|\le4\Phi(W)$ by applying $|Q_W|\le\Phi(W)$ to $(x\pm y)/2$. The cube bound extends to $[-1,1]^n$ by independent rounding. This proves \eqref{eq:tau}.
+
+We have $\alpha_n\le f_n\le(1+8\lambda_n)\alpha_n$. Thus $f_n$ has the same two endpoints as $\alpha_n$. Eventually $f_n<3/5$ and $\tau(A)<5n^{3/2}$ at every minimizer of \eqref{eq:penalty}.
+
+\sub{Why use a diagonal?}
+A diagonal valid for $A$ remains valid on any principal submatrix after deleting the same coordinates. Its trace drops by exactly the sum of the removed entries. Moreover, changing a single sign changes one undirected weight by two, so the last bound of \eqref{eq:tau} prices that edit at most four. We can thus compare different deletions and edit sets using one certificate chosen before any vertices disappear.
+
+\sect{12}{Selecting an order and pricing the edits}
+\key{Selection lemma.}
+Suppose $L<H$. Fix $a>0$ and $c\ge0$. There are arbitrarily large orders $n$ with $f_n\to L$ along the selected sequence at which the following holds. For every minimizer $A$ of \eqref{eq:penalty}, every deletion $S$ of $1\le t\le n/2$ vertices and every $B$ formed by changing at most $ct\sqrt n$ edges of $A[S^c]$,
+\begin{equation}
+ \Phi(A)-\Phi(B)+\lambda_n\sum_{i\in S}d_i
+   \ \le\ \left(\frac{3\Phi(A)}{2n}-a\lambda_n\sqrt n\right)t .    \label{eq:forced}
+\end{equation}
+Here $d_i$ are the entries of any one minimizing diagonal for $A$.
+
+\emph{Proof.} Pick $b>a+8+4c$ and $L<r<H$. Choose triples $u<v<w$ tending to infinity with $\alpha_u,\alpha_w\ge r$ and $\alpha_v\to L$. Minimize $f_k-b/\log k$ over $[u,w]$ at $n$. Then $f_n\to L$ since the bias vanishes uniformly. For $u\le k\le n$,
+\[
+ M_k\ge B_n(k)=k^{3/2}\big[f_n+b(1/\log k-1/\log n)\big].
+\]
+At $n$ this equals $M_n$, with derivative $p=3M_n/(2n)-b\lambda_n\sqrt n$. On $[n/2,n]$, $\sqrt k B_n''(k)=3f_n/4+O_b(\lambda_n)>0$ eventually. Therefore $M_k\ge M_n+p(k-n)$ in the overlap.
+
+This tangent inequality holds also for $n/2\le k<u$ eventually. Otherwise take a violating subsequence with $k/n\to x\in[1/2,1]$. If $x<1$, division by $n^{3/2}$ gives $Lx^{3/2}\le L(1+3(x-1)/2)$, contradicting strict convexity and $L>0$. If $x=1$, then $u/n\to1$ and $M_n\ge m_n\ge m_u\ge r u^{3/2}$ is impossible. This argument uses monotonicity only of $m_n$.
+
+Take $k=n-t$. Restricting $D$ and using \eqref{eq:tau} for the edits gives $\tau(B)\le\tau(A)-\sum_{i\in S}d_i+4ct\sqrt n$. Therefore
+\[
+ \Phi(A)-\Phi(B)+\lambda_n\sum_{i\in S}d_i
+ \le pt+(\lambda_k-\lambda_n)\tau(A)+4c\lambda_k t\sqrt n .
+\]
+Uniformly in $t$, $\lambda_k/\lambda_n=1+o(1)$ and $\lambda_k-\lambda_n=O(t/(n\log^3 n))$. The excess in $p$ over $3\Phi(A)/(2n)$ is at most $(15/2-b)\lambda_n\sqrt n$ by Section 11. The choice of $b$ proves \eqref{eq:forced}.\hfill$\square$
+
+\sub{What else is true of these minimizers}
+The same diagonal applies simultaneously. Taking singletons with no edits, restriction gives $\Phi(A)\ge\Phi(B)$. Thus $\lambda_n d_i\le\sqrt n$ eventually and $\|A\|_{\op}\le\sqrt n(\log n)^2$. At this same order, changing fewer than $(\log n)^2/2$ signs cannot improve $\Phi(A)$, because the penalty could rise by less than two whereas distinct maxima of the same order differ by at least two by parity.
+
+These conclusions use the \emph{penalized} minimum. The diagonal permits a uniform bound on the spectrum along the selected sequence without imposing it on every Boolean minimizer. Conversely, finding a favorable edit for an arbitrary near-optimal signing at the same order would not contradict \eqref{eq:forced}. The proof needs a comparison on a signing that realizes $M_n$.
+
+\sect{13}{A concrete test for convergence}\label{sec:target}
+\panel{\warn{Unproved comparison.}\enspace Do there exist fixed $C,c\ge0$ such that for every sufficiently large $n$ there are
+\begin{itemize}
+\setlength\itemsep{0pt}\setlength\parsep{0pt}\setlength\topsep{1pt}
+\item one minimizer $A$ of the penalized objective \eqref{eq:penalty},
+\item one set $S$ of $1\le t\le n/2$ vertices, and
+\item one signing $B$ obtained by changing at most $ct\sqrt n$ surviving signs after deleting $S$,
+\end{itemize}
+for which
+\begin{equation}
+             \frac{\Phi(A)-\Phi(B)}{t}
+           \ge \frac{3\Phi(A)}{2n}-\frac{C\sqrt n}{(\log n)^2} \ ? \label{eq:target}
+\end{equation}
+}
+\key{Corollary.} A positive answer implies convergence. Indeed, if $L<H$, take $a>C$ and the same $c$ in the selection lemma. Since $d_i\ge0$, \eqref{eq:forced} contradicts \eqref{eq:target}. A negative answer would leave other ways to prove convergence available.
+
+\sub{Why this scale?}
+If the normalized score stayed exactly constant, deleting $t=o(n)$ vertices would save
+\[
+ \Phi(A)\big[1-(1-t/n)^{3/2}\big]
+       =\frac{3\Phi(A)}{2n}t+O(t^2/\sqrt n).
+\]
+For a small block the leading term is of order $t\sqrt n$. The \note{12-14_WALK_RESTRICTIONS}{random restriction draft} obtains $m_n-m_{n-t}\ge(2\sqrt{2/\pi}/3-o(1))t^{3/2}$ for $t\to\infty$, $t=o(n)$. The ratio of scales is $\sqrt{t/n}\to0$. This explains why refining that coefficient alone cannot reach the target. Also, a fixed positive fraction $t/n$ makes the slope in \eqref{eq:target} more demanding than exact preservation. The test permits a single small deletion.
+
+\sub{Where three quarters comes from}
+Fix $s,x$ with $sQ_A(x)=\Phi(A)$. The oriented loss on deleting $i$ while keeping this assignment is $s x_i(Ax)_i$. Each edge is counted twice, so
+\[
+ \frac1n\sum_i s x_i(Ax)_i=\frac{2\Phi(A)}n,\qquad
+ \frac{3\Phi(A)}{2n}=\frac34\cdot\frac{2\Phi(A)}n.
+\]
+For Figure 2 the losses are $2,2,0,4,0$, yet all five actual savings are zero by symmetry. A \note{12-14_WALK_RESTRICTIONS}{counterexample in the restriction draft} shows that the average actual saving can fall short of this fraction arbitrarily close to optimality. The test concerns the best choice at an exact penalized minimum.
+
+\sub{Why specify a logarithmic error?}
+For $t=1$ a raw error $C\sqrt n/(\log n)^2$ corresponds after normalization to $C/(n\log^2 n)$, summable over all large $n$. The selection argument handles variable sizes without choosing a chain of nested minimizers. A generic $o(\sqrt n)$ error is less informative. For example, round
+\[
+              n^{3/2}(0.45+0.01\sin(\log\log n))
+\]
+to the nearest integer $a_n$. It is eventually increasing, and $(a_{n+1}-a_n)/\sqrt n$ differs from $3a_n/(2n^{3/2})$ by $O(1/\log n)$. Its normalized values still oscillate. This scalar example shows what a slope estimate alone can miss. It makes no claim about signings.
+
+\sect{14}{Which spins can recover the loss?}
+Our working hypothesis is that the best chance of proving \eqref{eq:target} is to use the structure shared by the surviving assignments closest to the old maximum. The following formulation says exactly what would have to be controlled. It is a proposed direction, with no assertion that the needed structure exists.
+
+\sub{One set of edits for both orientations}
+Fix a candidate deletion $S$, put $R=A[S^c]$, and write $F=\Phi(A)$. For a spin vector $x$ on the survivors and an orientation $s=\pm1$, set
+\[
+ D_s(x)=F-sQ_R(x),\qquad y_e(s,x)=sR_{ij}x_i x_j\quad(e=ij).
+\]
+All deficits are nonnegative by restriction. Flipping a set $J$ of surviving edges gives $B$. The actual saving is exactly
+\begin{equation}
+             F-\Phi(B)=\min_{s,x}\left[D_s(x)+2\sum_{e\in J}y_e(s,x)\right].
+             \label{eq:joint}
+\end{equation}
+Let $r$ be $t$ times the right side of \eqref{eq:target} and $b=\lfloor ct\sqrt n\rfloor$. Any state with $D_s(x)\ge r+2b$ is harmless for all $|J|\le b$. The others impose simultaneous inequalities on the \emph{same} zero-one decision vector. Taking the best edits separately for each spin vector reverses the order of optimization. Counting these vectors also misses how their signed edge products agree or conflict.
+
+\sub{One diagnostic for the conflict}
+For $\beta>0$ the symmetric pressure $F_R(\beta)=\log\E_{s,x}\exp(\beta sQ_R(x))$ averages over uniform independent signs before taking the logarithm. With $\mu_R$ the resulting exponentially tilted law, the exact pressure saving from $J$ is
+\[
+ F_R(\beta)-F_B(\beta)
+   =-\log\E_{\mu_R}\exp\left(-2\beta\sum_{e\in J}y_e\right).
+\]
+For four vertices with all signs positive, one flip reduces $\Phi$ from six to four. Every single flip helps, but all six flips together just negate the form. The pressure also falls for a single flip, by the \note{12-15_DELETION_REPAIR}{four-vertex calculation}. The \note{12-15_CUBIC_TEMPERATURE}{common temperature comparison} and the \note{12-15_DELETION_REPAIR}{joint edit estimate} retain this interaction under one adjusted law. Their missing step is a lower bound on the total saving. Merely approximating each Boolean maximum by a pressure with error $O(n/\beta)$ loses far too much for a one-vertex comparison at $\beta$ of order $n^{-1/2}$.
+
+\sub{A useful next test}
+On the penalized minimizers selected in Section 12, can the states with small $D_s(x)$ force mutually incompatible edits for \emph{every} small deletion? One way forward would be to turn such incompatibility into a change that improves the original penalized objective. That would use optimality before deletion to control the player after deletion. We lack this implication, even with the spectral and local constraints of Section 12.
+
+\sect{15}{Existence, value and evidence}\label{sec:sources}
+\sub{What would identify a value?}
+The proposed comparison in Section 13 would force all subsequences to approach one number. It contains no formula for that number. To prove a candidate $\ell$, one could instead give tests forcing $\Phi(A)\ge(\ell-o(1))n^{3/2}$ uniformly in $A$ and construct signings with $\Phi(A)\le(\ell+o(1))n^{3/2}$ along orders of consecutive ratio tending to one. Equation \eqref{eq:ratio} would supply the rest. Such matching estimates would also settle existence.
+
+A different approach would transfer one good order to larger orders. For each of a sequence $n_j\to\infty$ with $\alpha_{n_j}\to L$, suppose that every sufficiently large multiple $d n_j$ admits a signing with coefficient at most $\alpha_{n_j}+\eps_j$, with $\eps_j\to0$ independent of $d$. For fixed $j$, restrict from the next multiple above an arbitrary target $N$. The inflation factor is at most $(1+n_j/N)^{3/2}$. Sending $N$ to infinity first gives $H\le\alpha_{n_j}+\eps_j$, hence $H=L$. This transfer remains unproved. Section 5 explains why even choosing both interior blocks optimally cannot make a typical random cross block work at doubling.
+
+\sub{Sources and verification}
+This paper is a synthesis of the \href{https://github.com/luckyseoul/quadratic-minmax-limit}{quadratic minimax project} at \href{https://github.com/luckyseoul/quadratic-minmax-limit/tree/\rev}{revision \texttt{ae0fe04}}. Links point to the mathematical snapshot. The project uses AI assistance in analysis, code and exposition. Author review refers to the project's own review, separate from independent peer review. All new proofs here are research drafts.
+
+{\small
+\key{Question and prior work.} \MO{} asks about convergence. The \source{CORE.md}{reviewed core} gives the definitions, restriction, Gaussian bound, hierarchy and conference construction. The \outside{strict_bounds}{Gaussian tests} by Rob Sneiderman with Astra 6.3, revision \texttt{bc7206c}, are inputs to the lower-bound draft in Section 3.
+
+\key{Bounds.} See the \note{12-14_CENTERED_FIELDS}{fixed-orientation proof}, \note{12-14_TERMINAL_REGION}{terminal decision}, \note{12-14_DIRECTED_SHUFFLES}{directed construction} and \note{12-15_FIRST_SPLIT}{first split proof}. The \source{scripts/centered_fields.py}{lower} and \source{scripts/first_split_bound.py}{upper} arithmetic checkers only certify finite inequalities.
+
+\key{Counting and probability.} The \note{09-13_BERNOULLI_COUNTING_ENTROPY}{counting argument} gives the abundance lemma. See the \note{09-05_IID_QUENCHED_CROSS_OBSTRUCTION}{earlier cross-block comparison}, \note{12-15_QUADRATIC_LOWER_TAIL}{path estimate} and \note{12-15_ITERATED_LOWER_TAIL}{iterated test}. The \source{evidence/quadratic_lower_tail_20261215/result.json}{22 path checks} and \source{evidence/iterated_lower_tail_20261215/result.json}{19 iterated checks} cover small cases and arithmetic. Neither run proves the uniform limits of the moment expansions.
+
+\key{Comparing orders.} The selection proof specializes the \note{12-14_VERTEX_PRICES}{vertex comparison} and \note{12-15_DIAGONAL_PRICES}{diagonal penalty} to deletions of at most half the vertices. The \note{12-15_CUBIC_TEMPERATURE}{temperature objective} and \note{12-15_DELETION_REPAIR}{edit estimate} concern a separate minimization. One cannot assume the same signing minimizes both objectives.\par}
+\smallskip
+\ruleline
+\key{Conclusion.} The most useful next result would explain why optimizing the original signing limits the ability of many different spin assignments to recover a loss after deletion. It would suffice to make the minimum in \eqref{eq:joint} at least $t$ times the right side of \eqref{eq:target} with a common set of edits. Other approaches may bypass deletion entirely.
+\end{document}

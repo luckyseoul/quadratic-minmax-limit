@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-labelledby="title desc">
+  <title id="title">What counts would reveal if the endpoints differed</title>
+  <desc id="desc">Assume for this illustration that L is smaller than H. Below L the count is eventually zero. At a fixed threshold strictly between L and H there are exponentially many acceptable signings infinitely often and zero infinitely often. Above H there are exponentially many at every sufficiently large order. No prediction is made on the endpoints.</desc>
+  <style>
+    text { font: 20px "Liberation Sans", Arial, sans-serif; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .heading { font-size: 23px; font-weight: bold; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .bold { font-weight: bold; }
+    .note { font-size: 18px; fill: #455f73; }
+    .big { font-size: 26px; font-weight: bold; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .ink { fill: #183b56; }
+    .white { fill: #fff; }
+    .wash { fill: #d7efeb; }
+    .warm { fill: #fae6d9; }
+    .rule { stroke: #bdceda; stroke-width: 1.5; fill: none; }
+    .line { stroke: #526b80; stroke-width: 2; fill: none; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #bdd0df; }
+      .ink { fill: #c5dbee; }
+      .white { fill: #0d1a26; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .wash { fill: #143f40; }
+      .warm { fill: #492e2a; }
+      .rule { stroke: #41556a; }
+      .line { stroke: #aec7d8; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+    }
+  </style>
+  <rect class="bg" width="900" height="320" rx="16"/>
+  <text class="heading" x="29" y="38">If L were smaller than H</text>
+  <text class="note end" x="871" y="37">Threshold t for the normalized score</text>
+  <path d="M38 90H866 M857 82L866 90L857 98" class="line"/>
+  <path d="M279 91V281 M621 91V281" class="rule" stroke-dasharray="5 5"/>
+  <circle cx="279" cy="90" r="7" class="ink"/>
+  <circle cx="621" cy="90" r="7" class="ink"/>
+  <text class="bold mid" x="279" y="74">L</text>
+  <text class="bold mid" x="621" y="74">H</text>
+  <text class="heading mid" x="148" y="132">t &lt; L</text>
+  <text class="heading mid" x="450" y="132">L &lt; t &lt; H</text>
+  <text class="heading mid" x="752" y="132">t &gt; H</text>
+  <rect class="warm" x="29" y="153" width="235" height="106" rx="6"/>
+  <rect class="warm" x="295" y="153" width="310" height="48" rx="6"/>
+  <rect class="wash" x="295" y="211" width="310" height="48" rx="6"/>
+  <rect class="wash" x="637" y="153" width="234" height="106" rx="6"/>
+  <text class="mid bold rust" x="147" y="199">None</text>
+  <text class="mid" x="147" y="229">at all large orders</text>
+  <text class="mid" x="450" y="184"><tspan class="bold rust">None</tspan> infinitely often</text>
+  <text class="mid" x="450" y="242"><tspan class="bold teal">Many</tspan> infinitely often</text>
+  <text class="mid bold teal" x="754" y="199">Many</text>
+  <text class="mid" x="754" y="229">at all large orders</text>
+  <text class="mid note" x="450" y="297">“Many” means at least exp(c n²) signings for some fixed c &gt; 0.</text>
+</svg>

@@ -2,6 +2,8 @@
 
 Updated 2026-12-15. The original MO limit is OPEN.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
+The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
+collect the main findings and the proposed deletion test.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.

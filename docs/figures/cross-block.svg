@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="333" viewBox="0 0 900 333" role="img" aria-labelledby="title desc">
+  <title id="title">What survives a flip of one half</title>
+  <desc id="desc">The two diagonal blocks A and D are chosen after the random block B. Reversing every spin in the second half keeps the internal score I but changes the cross score C to its negative. The larger absolute score is |I| plus |C|.</desc>
+  <style>
+    text { font: 20px "Liberation Sans", Arial, sans-serif; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .heading { font-size: 23px; font-weight: bold; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .bold { font-weight: bold; }
+    .note { font-size: 18px; fill: #455f73; }
+    .big { font-size: 26px; font-weight: bold; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .ink { fill: #183b56; }
+    .white { fill: #fff; }
+    .wash { fill: #d7efeb; }
+    .warm { fill: #fae6d9; }
+    .rule { stroke: #bdceda; stroke-width: 1.5; fill: none; }
+    .line { stroke: #526b80; stroke-width: 2; fill: none; }
+    .pos { fill: none; stroke: #007870; stroke-width: 4; }
+    .neg { fill: none; stroke: #ad491b; stroke-width: 4; stroke-dasharray: 9 6; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #bdd0df; }
+      .ink { fill: #c5dbee; }
+      .white { fill: #0d1a26; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .wash { fill: #143f40; }
+      .warm { fill: #492e2a; }
+      .rule { stroke: #41556a; }
+      .line { stroke: #aec7d8; }
+      .pos { stroke: #5adbc5; }
+      .neg { stroke: #ffad78; }
+    }
+  </style>
+  <rect class="bg" width="900" height="333" rx="16"/>
+  <path d="M315 20V312" class="rule"/>
+  <text x="156" y="38" class="heading mid">One random block</text>
+  <g transform="translate(57 61)">
+    <rect width="200" height="200" class="wash" rx="4"/>
+    <path d="M0 0h100v100H0z M100 100h100v100H100z" class="warm"/>
+    <path d="M100 0V200 M0 100H200 M0 0L200 200" class="rule"/>
+    <text x="62" y="40" class="big rust">A</text>
+    <text x="150" y="59" class="big mid teal">B</text>
+    <text x="50" y="159" class="big mid teal">Bᵀ</text>
+    <text x="162" y="140" class="big rust">D</text>
+  </g>
+  <text x="156" y="302" class="mid note">Choose A and D last</text>
+  <text x="352" y="38" class="heading">Flip every spin in the second half</text>
+  <text x="354" y="84" class="note">Spins</text>
+  <text x="528" y="84" class="mid note">Internal</text>
+  <text x="669" y="84" class="mid note">Cross</text>
+  <text x="810" y="84" class="mid note">Score</text>
+  <path class="rule" d="M352 98H866 M352 207H866"/>
+  <rect x="472" y="109" width="112" height="86" rx="6" class="warm"/>
+  <rect x="613" y="109" width="112" height="86" rx="6" class="wash"/>
+  <text x="354" y="139" class="bold">(x, y)</text>
+  <text x="354" y="183" class="bold">(x, −y)</text>
+  <text x="528" y="139" class="mid bold rust">I</text>
+  <text x="528" y="183" class="mid bold rust">I</text>
+  <text x="669" y="139" class="mid bold teal">C</text>
+  <text x="669" y="183" class="mid bold teal">−C</text>
+  <text x="810" y="139" class="mid bold">I + C</text>
+  <text x="810" y="183" class="mid bold">I − C</text>
+  <text x="352" y="242" class="note">The larger magnitude is always</text>
+  <text x="352" y="284" class="big">max ( |I + C|, |I − C| ) = |I| + |C|</text>
+</svg>
