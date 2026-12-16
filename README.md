@@ -169,6 +169,13 @@ earns $2.868$ with its noise and $1.987$ when fully cleaned. Even
 partial transfers make the margin worse. The calculation measures
 how much the comparison loses at this order.
 
+The [remainder draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md#6-what-this-rules-out)
+shows why the loss matters as the order grows. In the modified
+one-row game, moving any fixed positive fraction discards a gain
+of order $\sqrt n$. The proposed uniform target for that move
+is therefore too strong. The direct deletion test above still
+allows keeping all the noise on the row.
+
 ### What happened when we played the game?
 
 Start with the signing that minimizes the expected score at order ten

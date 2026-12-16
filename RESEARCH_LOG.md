@@ -21,6 +21,43 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**The lost row contribution, 16 December.** After
+`42b1bd901e685b1922943f11180de467d6af6ebb` the question was
+whether the strict loss persists at increasing orders. In the
+[remainder draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md) the denominator $m$ in place of $m-1$
+leaves exactly the square of the number of changed row products
+divided by $m$ at equal orientations. Project this onto the
+winning spin of the survivor. The intercepts on the two extreme
+lines cancel, turning the slope jumps into a probability law in
+(5). Convexity in the mean absolute score gives the differential
+inequality (6). An exchange of only the moved variance passes it
+to genuine sign reversals with a summable error.
+
+**Put aside the fixed positive transfer test for one row.**
+In the modified game the normalized drift from the discarded
+amount could not sum if that test succeeded at every large order.
+Even crediting the smaller optimum in full and keeping (11)
+misses the strict correction from the moving survivor in (19).
+The block statement (7) needs a bound on the sum of individual
+deletion gains with the other rows present. A comparison using
+only the combined gain has no such justification. Minimizing
+the normalized expected score over a Bernoulli retention
+probability also has the wrong one-sided derivative at full
+retention. These restrictions concern these proof attempts only.
+
+The first check of (3) mixed scaled and unscaled constants in
+the test for opposite orientations. The initial result digest was
+`105cc8eadcf9bf8d9b96dac7dab7fc267cd549809dc0e99bfb0c21c16d7a62bc`.
+The [corrected check](tests/test_row_remainder.py) uses the displayed
+units and verifies the count independently. Analytic review
+remains pending.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md) | `b064c9160a9c5a687e8ff4898e57adcce02517b46ec02a9e84c1eef586863c82` |
+| [Inputs](evidence/row_remainder_20261216/inputs.json) | `89b266319371ee8594449516e8b3ac396677de9ed6a3ac4c955962a901aa874d` |
+| [58 checks](evidence/row_remainder_20261216/result.json) | `38972c57c52af922fd745dd16daebd3f80653779fa3c51256b52ee0d130aae46` |
+
 **All transfer fractions at order ten, 16 December.** Starting at
 `fdea83977ff6608c77f80b84b0450b6a140b90e6` we tested whether
 (13) in the cut comparison gets easier after moving some noise.

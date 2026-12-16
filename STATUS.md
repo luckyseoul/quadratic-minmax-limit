@@ -11,6 +11,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Single-row obstruction, pending review.** At fixed positive
+noise the [new estimate](evidence/NOTE_2026-12-16_ROW_REMAINDER.md#6-what-this-rules-out)
+rules out using a transfer fraction bounded away from zero in
+the earlier all-orders field test for the modified single
+deletion. It also rules out its refinement using only (11).
+The change in the survivor score must be kept along the path.
+The block extension is conditional. [58 checks](evidence/row_remainder_20261216/result.json).
+
 **Moving the noise, pending review.** The [cut comparison](evidence/NOTE_2026-12-16_CUT_COMPARISON.md)
 moves variance from deleted rows to the surviving edges while
 retaining the contribution of the rows' mean signs. For actual

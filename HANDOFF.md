@@ -2,6 +2,18 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — A strict loss at fixed positive transfer
+
+[The remainder draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md) supersedes the suggestion
+below to try full transfer for a single row. Equations (15)
+and (19) exclude that target at every large order taken together,
+even allowing a row that depends on the order. Read (3)–(6)
+for the curvature estimate. The block question is whether a
+uniform bound on the sum of individual losses is available
+along the mixed path, or whether a large loss for a single
+row yields a better deletion on its own. The direct test in
+[the proof map](GOAL.md) has no positive transfer requirement.
+
 ## 2026-12-16 — All transfer fractions checked at order ten
 
 The [marked game](evidence/marked_row_20261216/) is complete. At $1/16$ the

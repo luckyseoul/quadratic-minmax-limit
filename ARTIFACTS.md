@@ -1,5 +1,13 @@
 # Preserved research artifacts
 
+## 2026-12-16 row remainder
+
+[Analytic draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md), [staged hashes](evidence/row_remainder_20261216/inputs.json)
+and [58 checks](evidence/row_remainder_20261216/result.json) for the cut excess,
+one-dimensional slope measures, normal density and comparisons
+with the marked game. The [research log](RESEARCH_LOG.md#live-comparison)
+records the initial normalization error in the test.
+
 ## 2026-12-16 marked row
 
 [Result and replay](evidence/marked_row_20261216/) for every transfer fraction at
