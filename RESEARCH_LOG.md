@@ -21,6 +21,36 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Value of observing the block, 16 December.** Starting at
+`d50dfe78e123e1b5b11de7568f13aa3e291342ca` the first task was to
+test whether the new comparison could be sharp to the required
+accuracy. [The information calculation](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md)
+gives a lower bound (2) on the discarded gain. Use the total
+advantage of seeing the rows before choosing the spin. For
+threshold zero the deficit identity (3) and the curvature
+calculation alone give the bound. For positive bounded thresholds
+the projected slope measure and the intercepts exclude vanishing
+loss except near one absolute-value function. In (6), increasing
+survivor variance has a positive price even in the presence of
+the whole table, proved by exploiting large negative fluctuations
+with the same flip probability on each tested vertex.
+
+**Retire (12) of the folded comparison with $h$ bounded below**
+for the modified single deletion, including all thresholds. This
+also covers any bounded number of rows in the modified game and
+the ordinary growing block with bounded thresholds. See (14).
+For an unbounded threshold and growing block, near equality needs
+typical conditional gains much larger than $\sqrt m$ in the
+full-transfer path. An edge-price bound on the original signing
+does not control the winning spin throughout that path. The
+estimate (6) may be used separately. Independent review is pending.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Draft](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md) | `65a704fe4193a1beef0aa788eb89dba33a032f5a1a33faf938dc603bb6f85a9a` |
+| [Inputs](evidence/gain_from_observing_rows_20261216/inputs.json) | `38212add381c501ed625d301131f47daf82ae98039725096707222924d28a9d8` |
+| [60 checks](evidence/gain_from_observing_rows_20261216/result.json) | `2976d5633f235a6a9a898490400440088aa21a26a3ae1d18827022809a107915` |
+
 **Keep the mean absolute field at every spin, 16 December.**
 Starting from `45226db7b51d391c0e7ee1d5bb7975270166c9e0` use
 [the projected curvature](evidence/NOTE_2026-12-16_ROW_REMAINDER.md#3-from-a-rows-gain-to-its-curvature)

@@ -2,6 +2,19 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — The player gains by seeing all rows
+
+[Equation (14)](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md#5-which-uniform-tests-fail)
+rules out the fixed positive $h$ target below, including all
+bounded thresholds for the growing block. Keep the information
+gain in (3) if using the table again. The [price of added
+variance (6)](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md#2-a-positive-price-for-increasing-the-variance)
+holds separately for any survivor with bounded normalized score
+and independent potentials of expected sup norm $o(m^{3/2})$.
+The direct deletion and edited survivor tests remain available.
+For full transfer of a growing block first address the necessary
+divergence of conditional gains at the end of §5.
+
 ## 2026-12-16 — A reward for every surviving spin
 
 [The new comparison](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md) gives an unconditional

@@ -1,5 +1,12 @@
 # Preserved research artifacts
 
+## 2026-12-16 observing the rows
+
+[Draft](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md), [test source](tests/test_gain_from_observing_rows.py),
+[staged hashes](evidence/gain_from_observing_rows_20261216/inputs.json) and [60 checks](evidence/gain_from_observing_rows_20261216/result.json)
+for the information gain identity, curvature, one-sided tails,
+independent flips, projected knots and threshold rewards.
+
 ## 2026-12-16 mean absolute fields
 
 [Draft](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md), [test source](tests/test_folded_transfer.py),

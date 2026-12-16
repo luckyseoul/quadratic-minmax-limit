@@ -185,6 +185,12 @@ to the smaller board. For actual sign flips the comparison has
 a [controlled error](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md#4-a-block-and-actual-reversals).
 The table's smallest possible entry alone is too small to finish.
 
+[Seeing the actual rows](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md#1-the-value-of-the-information)
+still gives the player an advantage over the entire table and
+the extra noise together. At a fixed positive amount of row
+noise this missing advantage matters even for a growing block.
+A proof along this route would need to retain it.
+
 ### What happened when we played the game?
 
 Start with the signing that minimizes the expected score at order ten
