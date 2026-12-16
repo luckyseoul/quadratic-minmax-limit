@@ -1,5 +1,12 @@
 # Preserved research artifacts
 
+## 2026-12-16 pressure coefficients
+
+[Draft](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md), [calculation](scripts/pressure_series.py),
+[inputs](evidence/pressure_series_20261216/inputs.sha256) and [exact table](evidence/pressure_series_20261216/coefficients.json)
+from the existing orbits. See also the [independent tests](tests/test_pressure_series.py),
+[check inputs](evidence/pressure_series_20261216/checks/inputs.json) and [37 checks](evidence/pressure_series_20261216/checks/result.json).
+
 ## 2026-12-16 sparse sample universality
 
 [Analytic draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md), [test source](tests/test_sparse_sample_universality.py),

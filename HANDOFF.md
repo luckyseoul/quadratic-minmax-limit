@@ -2,6 +2,17 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — A pressure series with coefficient limits
+
+[The fixed-degree theorem](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md#2-a-polynomial-in-the-number-of-vertices)
+applies at every degree. The stored orbits give exact polynomial
+coefficients through degree 20. The two orientation choices
+$d=n$ and $d=\log n$ are close on the real line but have
+different behavior at zero. The remaining question is how to
+compare actual values at fixed positive $c$ growing arbitrarily
+large **after** taking order limits. More coefficients alone
+do not address this. The direct interaction test below is separate.
+
 ## 2026-12-16 — Paused after comparing sparse samples
 
 Read [the sparse sample draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)

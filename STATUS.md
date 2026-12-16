@@ -11,6 +11,13 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Pressure coefficients, pending review.** For a smoothed choice
+of orientation, [each fixed Taylor coefficient](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md)
+converges, with exact polynomials in board size through degree 20.
+For the usual choice the coefficient at degree 18 diverges.
+The bound (2) needs estimates of the functions at real arguments.
+[37 checks](evidence/pressure_series_20261216/checks/result.json).
+
 **Sparse samples, pending review.** For any host with
 $\Phi(A)=O(N^{3/2})$ and a uniform $k$-set with $k\to\infty$
 and $k=o(N)$, [the draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)

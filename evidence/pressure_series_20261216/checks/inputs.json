@@ -1,0 +1,19 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-09-05_EXTENSIVE_COEFFICIENT_MOMENTS.md": "b07772332265dea635c59a7d293562feedb5c57cb7b66d7850f77c1ffbd4107e",
+  "evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md": "96d2675bd0cf1ee48e962b2974a2b8649afc487454a3912044ee1e737c53a9a5",
+  "evidence/NOTE_2026-12-15_COMPLETION_COSTS.md": "8a9234cd620b58f60b2071da367cc39eb08d280ad0e76676fc0ecd1343226994",
+  "evidence/NOTE_2026-12-16_PRESSURE_SERIES.md": "0be369d7330eb7ee33a5b3bb6649ff96a16182dbbe2cc979f3874220507ff99c",
+  "evidence/deletion_game_20261215/exact/polynomials_10.npz": "549b1cc4fb2d6c6722fe01e5d5646e0a0799652ce079b42a28dfb585204b237b",
+  "evidence/deletion_game_20261215/exact/polynomials_4.npz": "9867af7734647b8714e86d29a66a803969e64c37fc3d237dd2cd19896dd5b21b",
+  "evidence/deletion_game_20261215/exact/polynomials_5.npz": "7480b1a72aa1713d71dc6cef78e411d73027cba6cba2eab2b971d38b791569cb",
+  "evidence/deletion_game_20261215/exact/polynomials_6.npz": "87ceb37bea8d2f0b3ad3b1823eb49a59f0aab9de71893240a264a7bf02a80f7a",
+  "evidence/deletion_game_20261215/exact/polynomials_7.npz": "4d6bfd52cf52875e61bb24fa3eb35349a26091bbcb64901cc2f0a89538a8e5ad",
+  "evidence/deletion_game_20261215/exact/polynomials_8.npz": "40d4aee2e3bdceb7df04d0e972ade14ba5e53f148c57489629d6c941c52832ce",
+  "evidence/deletion_game_20261215/exact/polynomials_9.npz": "7322f4148bbc84f7361d69dc04b49bf6d82bf9e7799c919731fcc77771ec2a8c",
+  "evidence/pressure_series_20261216/coefficients.json": "97b851b35216af965e4cb4bdcc20dbc8a501fe716f5b43c805104dc2faf73911",
+  "evidence/pressure_series_20261216/inputs.sha256": "927149aa3b7b335ded6e0cea2232f95a53af26cd8dc3eb15a7f726b95a33751d",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/pressure_series.py": "c28d25456ddb1d31b3c9ff17cb672e09e62debedb27a09d7aa45b64024777cc1",
+  "tests/test_pressure_series.py": "46e3a768259cdd5c54308dfde48bde952bf40ff781f15e6f5a9e64cb24fb35b7"
+}

@@ -21,6 +21,51 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Comparing pressure coefficients, 16 December.** Resumed from
+`34bf3f99651b6e58c09843f7e0f5e13bd54ede6e`.
+The [two-temperature expression](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md)
+now averages the two orientations with exponent $d/n$ after
+computing their separate spin sums. For fixed $d,\lambda>0$
+the bound (2) reduces the problem to convergence at an unbounded
+set of real arguments. The new conclusion is coefficientwise.
+Connected components of walks joined by common edges each obey
+(5). If they are coupled only by the orientation, parity forces
+(7). This suppresses all $d$ terms in the limit. The ordinary
+choice $d=n$ fails starting with a term $\lambda^2 n/1296$ at
+degree 18. An unbounded real argument still requires control
+beyond the fixed coefficients.
+
+**Exact calculation.** The draft SHA-256 is
+`0be369d7330eb7ee33a5b3bb6649ff96a16182dbbe2cc979f3874220507ff99c`.
+Soulkiller used 44 CPU workers for integer series operations on
+the stored switching classes, with no new class search. The
+initial sandbox blocked the Python forkserver socket before
+any worker started. The same staged input ran outside the sandbox.
+The command was
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B scripts/pressure_series.py coefficients.json --workers 44
+```
+
+The [inputs](evidence/pressure_series_20261216/inputs.sha256)
+and [68 polynomial terms](evidence/pressure_series_20261216/coefficients.json)
+have SHA-256 digests
+`927149aa3b7b335ded6e0cea2232f95a53af26cd8dc3eb15a7f726b95a33751d` and
+`97b851b35216af965e4cb4bdcc20dbc8a501fe716f5b43c805104dc2faf73911`.
+The [independent inputs](evidence/pressure_series_20261216/checks/inputs.json)
+and [37 checks](evidence/pressure_series_20261216/checks/result.json)
+have SHA-256 digests
+`6b38b6db65987a174334c2b4c583a4fd9a4e569fd7d9b923a8c9d316b6cf1bc2` and
+`218b5109f8a21ae1202c7a1e9f5f99fe02dc321ae5143b00d6e1c19370ef409a`.
+
+**Other attempts this session.** Allowing arbitrary vertex
+weights up to one with $\sum_i w_i^{4/3}=n$ admits every larger
+board of order $N$ at weights $(n/N)^{3/4}$ with its original
+normalized score. This alone gives no rounding to order $n$.
+The two-block sign comparison still needs a signed imbalance
+estimate when the altered edge is removed to compute its
+conditional odds. No size comparison was obtained by either step.
+
 **Sparse random samples, 16 December.** Pausing after the
 [comparison with independent signs](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md).
 The previous milestone was pushed and verified at
