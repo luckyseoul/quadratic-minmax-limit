@@ -21,6 +21,30 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Keep the mean absolute field at every spin, 16 December.**
+Starting from `45226db7b51d391c0e7ee1d5bb7975270166c9e0` use
+[the projected curvature](evidence/NOTE_2026-12-16_ROW_REMAINDER.md#3-from-a-rows-gain-to-its-curvature)
+while also varying the row mean. The [new comparison](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md)
+keeps $\psi_h$ for all fields and moves half the variance.
+The correction in (5) depends on the spin. Bound the field of
+each possible winner by its deficit plus the mean gain, then
+apply (9). A positive threshold trades the reward at small fields
+for a higher transfer rate. The comparison iterates over a block
+without estimating the individual deletion losses all at once.
+
+Two orthogonal spins already exclude the full transfer rate with
+all rewards unchanged. The implication still needed is a bound
+on the field-dependent gain and the survivor excess in (12), or
+a direct comparison that recovers any missing gain from the
+choice of spin. At small fixed noise the guaranteed constant
+from (11) alone is insufficient. Analytic review is pending.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Draft](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md) | `c2eb2449a57d28ac5da8ab33268cc5688d66fb5d80a6e2aebb616031b8b8d934` |
+| [Inputs](evidence/folded_transfer_20261216/inputs.json) | `88ffe36ff88bb472327bc8648aad2687cd9670f8babb2c09ffbef17958f74e74` |
+| [61 checks](evidence/folded_transfer_20261216/result.json) | `5b08fcc838a05c4e2af9683df926abdcd0376218fd9df083e8b87c510702ac99` |
+
 **The lost row contribution, 16 December.** After
 `42b1bd901e685b1922943f11180de467d6af6ebb` the question was
 whether the strict loss persists at increasing orders. In the
@@ -652,6 +676,21 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The [cut comparison](evidence/NOTE_2026-12-16_CUT_COMPARISON.md),
+[marked deletion certificate](evidence/marked_row_20261216/) and
+[row remainder](evidence/NOTE_2026-12-16_ROW_REMAINDER.md)
+were pushed and the remote verified through
+`45226db7b51d391c0e7ee1d5bb7975270166c9e0`. The full working tree and
+both Git metadata archives compared with the source, the
+16-ref history bundle verified and every checksum passed.
+The snapshot for this SHA is on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261216T160848Z-45226db7b51d-cut-comparison-marked-game-and-row-remainder.tIywmg`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`0fed6a43557ae9dd36d38522690d1a93b5dbda901ce16165a71bdb0b46fd7145` and
+`3ea9c81d25ba916ec58a3cd7ea38bc0065fcc36e699549b82077c705d6e95539`.
+
+## December 16 two-round game checkpoint
 
 The [two-round game series](evidence/early_flips_20261216/) and
 the protected-edge draft reached `main` at

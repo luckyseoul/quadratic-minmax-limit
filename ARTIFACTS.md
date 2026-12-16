@@ -1,5 +1,13 @@
 # Preserved research artifacts
 
+## 2026-12-16 mean absolute fields
+
+[Draft](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md), [test source](tests/test_folded_transfer.py),
+[staged hashes](evidence/folded_transfer_20261216/inputs.json) and [61 checks](evidence/folded_transfer_20261216/result.json)
+for the variance path, the unequal fields at a winner and
+two-spin Gaussian comparisons. The two-spin integrations are
+numerical checks. Equation (13) is analytic.
+
 ## 2026-12-16 row remainder
 
 [Analytic draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md), [staged hashes](evidence/row_remainder_20261216/inputs.json)

@@ -2,6 +2,18 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — A reward for every surviving spin
+
+[The new comparison](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md) gives an unconditional
+block bound different from the one discussed below. Start with
+(2) for a Gaussian row and (10) for reversals. The key choice
+is $h=v$, $b=0$, $r=v/2$. The added function of the remaining
+spin is then deterministic. The lower bound at zero field alone
+will not reach (12) for small $v$. Track how much the player
+can gain by choosing another spin and how far the restriction
+is above the smaller minimum. Before targeting (12) uniformly,
+check the loss in (9) against the required accuracy.
+
 ## 2026-12-16 — A strict loss at fixed positive transfer
 
 [The remainder draft](evidence/NOTE_2026-12-16_ROW_REMAINDER.md) supersedes the suggestion

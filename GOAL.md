@@ -43,6 +43,10 @@ modified single deletion, [the lost gain](evidence/NOTE_2026-12-16_ROW_REMAINDER
 rules out its uniform target with a fixed positive transfer
 fraction. Keep the change in the survivor and the row together.
 
+[Keeping the mean absolute field for every spin](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md#5-what-the-board-gains)
+allows half the variance to move with a stronger reward for
+the player. Equation (12) gives the remaining target.
+
 The [near-winner draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothing-at-the-scale-of-one-deletion)
 also permits a smooth maximum and any edited survivor fixed before
 the flips. [At order ten](evidence/deletion_game_20261215/README.md#an-exact-four-edit-barrier),

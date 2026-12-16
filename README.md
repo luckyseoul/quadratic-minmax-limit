@@ -176,6 +176,15 @@ of order $\sqrt n$. The proposed uniform target for that move
 is therefore too strong. The direct deletion test above still
 allows keeping all the noise on the row.
 
+A [different comparison](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md#1-a-table-of-rewards)
+keeps a table with one entry per surviving spin. Each entry is
+the mean absolute field from the deleted row under Gaussian noise.
+The player gets to choose from this table after seeing the
+smaller board, even as half of that row variance is transferred
+to the smaller board. For actual sign flips the comparison has
+a [controlled error](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md#4-a-block-and-actual-reversals).
+The table's smallest possible entry alone is too small to finish.
+
 ### What happened when we played the game?
 
 Start with the signing that minimizes the expected score at order ten

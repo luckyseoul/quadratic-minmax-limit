@@ -11,6 +11,13 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Mean absolute fields, pending review.** [Equation (10)](evidence/NOTE_2026-12-16_FOLDED_TRANSFER.md#4-a-block-and-actual-reversals)
+allows keeping a reward for every spin while moving half the
+row variance to the surviving edges. It holds for the whole
+block with a summable normalized error along the deletion steps.
+The interaction of the deterministic fields with the surviving
+board remains unresolved. [61 checks](evidence/folded_transfer_20261216/result.json).
+
 **Single-row obstruction, pending review.** At fixed positive
 noise the [new estimate](evidence/NOTE_2026-12-16_ROW_REMAINDER.md#6-what-this-rules-out)
 rules out using a transfer fraction bounded away from zero in
