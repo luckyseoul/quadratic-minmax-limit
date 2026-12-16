@@ -21,6 +21,31 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Moving variance by cuts, 16 December.** After
+`93a7993674703399fd4ee9e795ed8d5a751dafb3` the new question was
+whether we can keep the deleted rows against the surviving spins
+and spend their noise on the smaller board. For additive Poisson
+walks with fair steps, comparing all cuts characterizes exactly
+which placements increase the expected maximum against every fixed
+score. Genuine reversals require a separate derivative at fixed
+mean, the near-winner estimate and an adjustment for the overall
+sign. The [draft, (10)–(13)](evidence/NOTE_2026-12-16_CUT_COMPARISON.md#5-how-much-must-come-from-the-deterministic-fields)
+gives a sufficient field estimate for a block or single vertex.
+The transfer credit alone vanishes at small noise. Analytic review
+is pending.
+
+The [finite checks](tests/test_cut_comparison.py) include the partition integral,
+a sharp degree constraint, the two orientations, the derivative
+kernel and the exact excess scalar variance. The next diagnostic
+requires remembering a distinguished row in the old game data
+to distinguish its flips from the others.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Draft](evidence/NOTE_2026-12-16_CUT_COMPARISON.md) | `f0e09f7a63d4b24a247447e6a08c953b3d4466d9132debcf6fafcb039e51747f` |
+| [Inputs](evidence/cut_comparison_20261216/inputs.json) | `9e8ee42b5c846d8b86b435a1aeb794f707ef9fb2e03796588afab621943408f1` |
+| [64 checks](evidence/cut_comparison_20261216/result.json) | `a1ab6c8b182dad96545cafe97801d171654ed943faee1f1a1bbc63bf221ff2a6` |
+
 **Random subsets, 16 December.** After the game push
 `c9f1d07745ffc1edb7eec9a0a574781d11cd6fee`, the
 [sampling argument](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)

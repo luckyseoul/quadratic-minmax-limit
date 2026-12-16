@@ -155,6 +155,14 @@ This gives the square-root scale at each fixed noise level. The
 coefficient and the cost of the initial flips still prevent the
 desired comparison for the original minima.
 
+Going in the other direction, the [cut comparison draft](evidence/NOTE_2026-12-16_CUT_COMPARISON.md)
+moves randomness from a deleted row to the remaining edges.
+We can then put the original row back without flips. Its score
+against a spin $x$ is the absolute value of the row's dot product
+with $x$. How much can the player earn from this row while
+keeping most of the score on the smaller board? Section 5 gives
+a sufficient target.
+
 ### What happened when we played the game?
 
 Start with the signing that minimizes the expected score at order ten

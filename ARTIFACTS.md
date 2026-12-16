@@ -1,5 +1,12 @@
 # Preserved research artifacts
 
+## 2026-12-16 cut comparison
+
+The [draft](evidence/NOTE_2026-12-16_CUT_COMPARISON.md) and [finite checks](tests/test_cut_comparison.py)
+use the [staged files](evidence/cut_comparison_20261216/inputs.json)
+listed with their hashes. [Results and command](evidence/cut_comparison_20261216/result.json)
+cover the algebra and examples at finite orders.
+
 ## 2026-12-16 random restrictions
 
 The [sampling draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)

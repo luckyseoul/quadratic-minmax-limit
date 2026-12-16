@@ -2,6 +2,19 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — Retain the row when moving its noise
+
+Read [the cut comparison, §§4–5](evidence/NOTE_2026-12-16_CUT_COMPARISON.md#4-a-deletion-comparison-for-random-signs).
+For a single row, use the variance $v\binom n2$ on the overall
+sign. At full transfer measure how much the deterministic field
+adds to the maximum at survivor variance $v(1+1/(n-2))$. Include
+the option of changing spin and any excess of the actual survivor
+over the scaled smaller minimum. A uniform bound of the size in
+(13) would suffice. The unmodified block version pays separately
+for the overall sign. The estimates are asymptotic, so a finite
+violation with the error set to zero would be informative only
+about that stronger claim.
+
 ## 2026-12-16 — Stopped after the random subset comparison
 
 The [sampling draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)

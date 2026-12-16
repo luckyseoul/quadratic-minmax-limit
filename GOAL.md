@@ -37,6 +37,11 @@ normalized minima would converge for each such $q$. Their
 from $\alpha_n$ is at most $4\sqrt q$. Let $q$ decrease to zero **last**.
 [Full implication and weaker hypotheses](HANDOFF.md#next-estimate-to-try).
 
+Another sufficient test [moves the deleted row's noise](evidence/NOTE_2026-12-16_CUT_COMPARISON.md#5-how-much-must-come-from-the-deterministic-fields)
+onto the surviving edges. This leaves a deterministic field to
+add back. The new test needs a lower bound on what that field adds
+when the player may change spins again.
+
 The [near-winner draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothing-at-the-scale-of-one-deletion)
 also permits a smooth maximum and any edited survivor fixed before
 the flips. [At order ten](evidence/deletion_game_20261215/README.md#an-exact-four-edit-barrier),

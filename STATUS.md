@@ -11,6 +11,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Moving the noise, pending review.** The [cut comparison](evidence/NOTE_2026-12-16_CUT_COMPARISON.md)
+moves variance from deleted rows to the surviving edges while
+retaining the contribution of the rows' mean signs. For actual
+reversals the error fits the summable comparison for a growing
+block or for one row with an extra scalar resolving the overall
+sign. Section 5 isolates the required field gain. Its size at
+small noise is unknown. [64 finite checks](evidence/cut_comparison_20261216/result.json).
+
 **Playing the deletion game.** [Exact finite laws](evidence/deletion_game_20261215/)
 through order 10 give an interval around $1/16$ where every deletion
 of the unique minimizing class needs four edits to reach the target
