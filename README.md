@@ -183,6 +183,20 @@ also show [when the player recovers points](evidence/NOTE_2026-12-16_ROW_SWITCHE
 as a vertex is removed. The larger signings are examples. The
 [proof map](GOAL.md) explains why exact optimization matters.
 
+We can give the player a partial view. Flip each edge in two
+independent rounds with the same final rate $q$ as before. Choose
+the vertex **between** rounds. At order ten and $q=1/16$, a first
+rate of $q/10$ misses the target by 0.026 points. A first rate of
+$q/4$ clears it by 0.225.
+
+![Exact order-ten saving above or below target. At rate 1/16 the first tested success is at one quarter. At 1/64 only full hindsight succeeds among the six choices.](docs/figures/deletion-preview.svg)
+
+The [two-round games](evidence/early_flips_20261216/) show how well
+the prices of individual sign changes predict a good choice at larger
+orders. A [proof draft](evidence/NOTE_2026-12-16_EARLY_FLIPS.md#4-which-comparisons-the-bound-permits)
+bounds the advantage of a sufficiently early choice. Applying it
+still requires enough saving at a minimizing signing.
+
 ## How rare are good signings?
 
 ### Can we choose both halves to offset the random edges?

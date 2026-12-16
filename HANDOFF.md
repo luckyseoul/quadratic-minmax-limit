@@ -2,6 +2,30 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — Which information can a repair use?
+
+[The two-round experiment](evidence/early_flips_20261216/) is
+complete. The exact class laws and the 76 compact records can be
+reused without another search. At $1/16$ the price rule clears the
+sample target on all 18 large boards after a first rate of $q/2$.
+This timing falls outside the proved range. At $q/n$ it clears 12.
+The [projection](evidence/NOTE_2026-12-16_EARLY_FLIPS.md#6-how-much-variation-survives-in-two-continuations)
+uses the survivor prices alone to compare labels.
+
+The [protected-edge draft, (10)](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md#5-use-the-smaller-boards-freedom-to-protect-edges)
+permits a first rate of $1/\log^6(en)$ and $O(\sqrt n)$ overrides.
+The smaller board can choose different protections. The penalty
+on its comparison list pays for fluctuations of that list.
+The original noisy problem also allows an early choice of vertex
+by [equation (10)](evidence/NOTE_2026-12-16_EARLY_FLIPS.md#4-which-comparisons-the-bound-permits).
+
+**Next step.** Prove enough saving in (14) of the protected-edge
+draft, or return to the exact minimizer in the [proof map](GOAL.md).
+An upper bound on the usefulness of early information alone cannot
+supply the missing lower bound. Keep the charge of the selected
+vertex when comparing protections. The cancellation in (3) holds
+only in the uniform average.
+
 ## 2026-12-16 — A test for a whole budget of edits
 
 [The local comparison (5)](evidence/NOTE_2026-12-16_LOCAL_EDITS.md#2-why-tiny-moves-suffice)

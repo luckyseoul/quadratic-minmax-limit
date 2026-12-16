@@ -2,6 +2,14 @@
 
 ## 2026-12-16 deletion games
 
+The [second experiment](evidence/early_flips_20261216/) has 210
+exact first-round values and 76 compact records for 26,255,360
+continuations through order 32. The [public manifest](evidence/early_flips_20261216/SHA256SUMS)
+covers the reports, replay inputs, checks and compact records.
+The raw binary files are local under `evidence/early_flips_20261216/data/`
+with [CPU](evidence/early_flips_20261216/runs/cpu.outputs) and
+[V100](evidence/early_flips_20261216/runs/gpu.outputs) hashes.
+
 [Results, formats and replay](evidence/deletion_game_20261215/) cover
 exhaustive noisy signings through order ten, matched searches and
 independent scoring up to order 32. The [manifest](evidence/deletion_game_20261215/SHA256SUMS)

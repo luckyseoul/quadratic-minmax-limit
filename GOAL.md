@@ -46,6 +46,12 @@ stop when no addition, drop or exchange helps](evidence/NOTE_2026-12-16_LOCAL_ED
 Either costs at most the allowed error compared with the best list
 of at most $r$ edits. It remains to show enough saving.
 
+For a deletion alone, [seeing a first round of flips](evidence/NOTE_2026-12-16_EARLY_FLIPS.md#4-which-comparisons-the-bound-permits)
+at rate $O_q(1/\log^6 n)$ costs at most the allowed error.
+[Paying to leave some signs fixed](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md#5-use-the-smaller-boards-freedom-to-protect-edges)
+also permits changing $O(\sqrt n)$ signs **after** that first round
+in a modified comparison.
+
 ## Which evidence changes the next move?
 
 * [Five vertices](README.md#what-would-prove-convergence) show how the

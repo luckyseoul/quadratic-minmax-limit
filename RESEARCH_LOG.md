@@ -21,6 +21,42 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**First reversals and protected edges, 16 December.** After
+`9fc38dfd2055254ca9af2b7606387ec46defabd7`, the [information draft](evidence/NOTE_2026-12-16_EARLY_FLIPS.md)
+bounds the price of choosing the deleted vertex between rounds.
+For simultaneous edits it distinguishes seeing first reversals
+from seeing only which edges receive fair signs. In §8 undoing
+a first reversal has an explicit cost in the original prices.
+The [protected-edge comparison](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md)
+allows arbitrary first-round reversals to be undone at the
+modified optimum. A fixed comparison list pays an auxiliary fee
+per edge. Its deviation from its mean is absorbed by the cost
+of removing those edits. The [next inequality](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md#6-the-comparison-still-needed)
+would have to exhibit the saving. The checks address finite
+identities and examples. Both all-orders proofs await review.
+
+| Inputs and checks | SHA-256 |
+| --- | --- |
+| [Early inputs](evidence/early_flips_20261216/checks/inputs.json) | `91f5d1b3bf2d402d8491e812903d9d1ff837eb13f8acae275b8d45771295adba` |
+| [59 checks](evidence/early_flips_20261216/checks/result.json) | `0679f840fdb43b1fdfcc00ac588b3356fe4a40b46f44d1be864de993b5f77748` |
+| [Protected inputs](evidence/protected_edges_20261216/inputs.json) | `d88d9640948ee7235c0622c3f7fbf42cb0579286d7d444be1f2f74dda687d241` |
+| [37 checks](evidence/protected_edges_20261216/result.json) | `387c534675ee2d550846efae733c585652d9c3ed2ca13d30aa19b9d8fda9c13d` |
+| [94 public data files](evidence/early_flips_20261216/SHA256SUMS) | `2b4c854c0fb4bd2a7695311a6b21a0c55f2c221d1ec425a1c598781ff5d2b179` |
+| [Exact values](evidence/early_flips_20261216/exact.json) | `f08a151dd9d10c0ab38d7545d766f7d0c6bd591f0536674a1bc379cb66c3b71e` |
+| [Summary](evidence/early_flips_20261216/summary.json) | `3aa34a81146e6554f8f6566d0b55dbbc556f522d0c7f0b832a71fb05748eb7ff` |
+
+The [second game record](evidence/early_flips_20261216/) reuses
+the exact class polynomials and independent training tables.
+All 76 reports reproduced from the compact records. At $q=1/16$
+the order-ten exact saving is 2.61970 at first rate $q/10$,
+then 2.87101 at $q/4$. The latter clears 2.64577. For orders
+15–32, the fitted prices clear the sample slope at 12 orders
+at $q/n$ and 18 at $q/2$. Do not treat either the larger first
+rate or the stored signings as meeting the asymptotic hypotheses.
+The [job log](evidence/early_flips_20261216/runs/jobs.json)
+retains the failed Python worker socket setup and the verified
+retry without rerunning the GPU.
+
 **Exchange certificate, 16 December.** Building on the pricing
 bound pushed at `078137d6ef97c026a1307bdff83d80e38cfb653c`,
 [local edits (5)–(7)](evidence/NOTE_2026-12-16_LOCAL_EDITS.md)

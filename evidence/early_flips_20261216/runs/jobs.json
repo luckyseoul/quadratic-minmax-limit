@@ -1,0 +1,49 @@
+{
+  "host": "soulkiller",
+  "meaning": "One fresh hashed directory per task except the retry, which reused the verified inputs and a new output directory. MO_PYTHON is the Python executable with pynauty. Log times emitted by the cell evaluators are monotonic host seconds.",
+  "convergence_proved": false,
+  "records": {
+    "exact": {
+      "cmd": "set -eC; sha256sum --quiet -c inputs.sha256; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MO_PYTHON -B scripts/deletion_game_preview.py evidence/deletion_game_20261215/exact exact.json --workers 40; sha256sum --quiet -c inputs.sha256; sha256sum exact.json",
+      "exit": 0,
+      "input_manifest_sha256": "6050a2a284c37afc16fdfab2163e3c19f15e798af55f7ef6eb87f327359748e0",
+      "output": "n 5 inputs 5 states 7\nn 6 inputs 5 states 16\nn 7 inputs 10 states 54\nn 8 inputs 5 states 243\nn 9 inputs 5 states 2038\nn 10 inputs 5 states 33120\nf08a151dd9d10c0ab38d7545d766f7d0c6bd591f0536674a1bc379cb66c3b71e  exact.json\n"
+    },
+    "gpu": {
+      "cmd": "set -eC; nvidia-smi --query-gpu=name,memory.free,utilization.gpu --format=csv; sha256sum --quiet -c inputs.sha256; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -B scripts/deletion_game_preview_gpu.py evidence/deletion_game_20261215/large/bank.txt evidence/deletion_game_20261215/exact/distance.json data; sha256sum --quiet -c inputs.sha256; sha256sum data/*.bin > outputs.sha256; sha256sum outputs.sha256",
+      "exit": 0,
+      "input_manifest_sha256": "6aac31521943084fdad7ecadf646be02a2cfc89c190790e6d2e03b9df5411705",
+      "output": "name, memory.free [MiB], utilization.gpu [%]\nTesla V100-SXM2-16GB, 16005 MiB, 0 %\n2.4.4 14.1.0 12090 b'Tesla V100-SXM2-16GB'\ndata/n10-r1-d10 8192 128 58254.9\ndata/n10-r1-d2 8192 128 58256.4\ndata/n10-r4-d10 8192 128 58257.9\ndata/n10-r4-d2 8192 128 58259.3\ndata/n15-r1-d15 8192 128 58270.6\ndata/n15-r1-d2 8192 128 58282.0\ndata/n15-r4-d15 8192 128 58287.5\ndata/n15-r4-d2 8192 128 58292.9\ndata/n16-r1-d16 8192 128 58312.0\ndata/n16-r1-d2 8192 128 58331.3\ndata/n16-r4-d16 8192 128 58338.7\ndata/n16-r4-d2 8192 128 58346.1\ndata/n17-r1-d17 8192 128 58415.6\ndata/n17-r1-d2 8192 128 58484.3\ndata/n17-r4-d17 8192 128 58506.4\ndata/n17-r4-d2 8192 128 58528.4\ndata/n18-r1-d18 8192 128 58660.9\ndata/n18-r1-d2 8192 128 58792.1\ndata/n18-r4-d18 8192 128 58816.7\ndata/n18-r4-d2 8192 128 58841.2\n5fab2f9e8ef96a84b03c0ec1993c689bbeda7f5113c47537fb1b5cd49acf3ad6  outputs.sha256\n"
+    },
+    "cpu": {
+      "cmd": "set -eC; sha256sum --quiet -c inputs.sha256; sed '/^int main(/,$d' scripts/deletion_game_large.cpp > scripts/preview_evaluator.hpp; g++ -O3 -march=native -std=c++17 -fopenmp -Wall -Wextra scripts/deletion_game_preview_cpu.cpp -o preview; sha256sum preview scripts/preview_evaluator.hpp; mkdir data; OMP_NUM_THREADS=76 ./preview evidence/deletion_game_20261215/large/bank.txt 19 32 data; sha256sum --quiet -c inputs.sha256; sha256sum data/*.bin > outputs.sha256; sha256sum outputs.sha256",
+      "exit": 0,
+      "input_manifest_sha256": "b8b604a93ba17c1b006960957a0792a49ec17b5e5fde64eaf928c57a75a640bd",
+      "output": "a9e6e239851de843b336fc969c07223a7432e4e1447536ddab871861dc7e3c1d  preview\nad49ae21c5a1e5ee29995a59617298b1d7d613a047773741612573aff4c0f027  scripts/preview_evaluator.hpp\ndata/n19-r1-d19 4096 64 58130.8\ndata/n19-r1-d2 4096 64 58139.1\ndata/n19-r4-d19 4096 64 58146.2\ndata/n19-r4-d2 4096 64 58153.2\ndata/n20-r1-d20 4096 64 58168.6\ndata/n20-r1-d2 4096 64 58184\ndata/n20-r4-d20 4096 64 58197.2\ndata/n20-r4-d2 4096 64 58210.4\ndata/n21-r1-d21 4096 64 58239.4\ndata/n21-r1-d2 4096 64 58268.5\ndata/n21-r4-d21 4096 64 58294\ndata/n21-r4-d2 4096 64 58319.5\ndata/n22-r1-d22 4096 64 58371\ndata/n22-r1-d2 4096 64 58422.5\ndata/n22-r4-d22 4096 64 58471.2\ndata/n22-r4-d2 4096 64 58519.8\ndata/n23-r1-d23 2048 64 58568.9\ndata/n23-r1-d2 2048 64 58617.9\ndata/n23-r4-d23 2048 64 58665.7\ndata/n23-r4-d2 2048 64 58713.5\ndata/n24-r1-d24 2048 32 58760.8\ndata/n24-r1-d2 2048 32 58808\ndata/n24-r4-d24 2048 32 58854.7\ndata/n24-r4-d2 2048 32 58901\ndata/n25-r1-d25 1024 32 58947.2\ndata/n25-r1-d2 1024 32 58993.3\ndata/n25-r4-d25 1024 32 59039.6\ndata/n25-r4-d2 1024 32 59086\ndata/n26-r1-d26 512 32 59132.8\ndata/n26-r1-d2 512 32 59179.7\ndata/n26-r4-d26 512 32 59225.6\ndata/n26-r4-d2 512 32 59271.6\ndata/n27-r1-d27 512 16 59318.2\ndata/n27-r1-d2 512 16 59364.9\ndata/n27-r4-d27 512 16 59410.9\ndata/n27-r4-d2 512 16 59456.9\ndata/n28-r1-d28 512 16 59548.8\ndata/n28-r1-d2 512 16 59640.7\ndata/n28-r4-d28 512 16 59732.5\ndata/n28-r4-d2 512 16 59824.2\ndata/n29-r1-d29 512 8 59916.9\ndata/n29-r1-d2 512 8 60009.7\ndata/n29-r4-d29 512 8 60101.7\ndata/n29-r4-d2 512 8 60193.9\ndata/n30-r1-d30 256 8 60286.4\ndata/n30-r1-d2 256 8 60378.8\ndata/n30-r4-d30 256 8 60471.3\ndata/n30-r4-d2 256 8 60563.8\ndata/n31-r1-d31 256 8 60749.2\ndata/n31-r1-d2 256 8 60934.5\ndata/n31-r4-d31 256 8 61119.8\ndata/n31-r4-d2 256 8 61304.8\ndata/n32-r1-d32 256 8 61675.7\ndata/n32-r1-d2 256 8 62046.6\ndata/n32-r4-d32 256 8 62416.8\ndata/n32-r4-d2 256 8 62786.6\n19b6c8bcc8a20216eee4c0e61d676799a7f59db336be78a3d01eca1a0b7f7bb9  outputs.sha256\n"
+    },
+    "reduce-gpu-initial": {
+      "cmd": "set -eC; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 data packed --pack --workers 5 --first 10 --last 18; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 packed report.json --report --first 10 --last 18; sha256sum --quiet -c inputs.sha256; sha256sum packed/* report.json > outputs.sha256; sha256sum outputs.sha256 report.json; du -sh packed",
+      "exit": 1,
+      "input_manifest_sha256": "56ee0b9e17f13550c4c73761755dd12133f258c19a952307af480440aec4fd2e",
+      "output": "Forkserver socket setup failed before reading games. The retry used the same input manifest outside the sandbox.\n    listener.bind(address)\n    ~~~~~~~~~~~~~^^^^^^^^^\nPermissionError: [Errno 1] Operation not permitted\n"
+    },
+    "reduce-gpu": {
+      "cmd": "sha256sum --quiet -c inputs.sha256 && set -eC; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 data compact --pack --workers 5 --first 10 --last 18; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 compact report.json --report --first 10 --last 18; sha256sum --quiet -c inputs.sha256; sha256sum compact/* report.json > outputs.sha256; sha256sum outputs.sha256 report.json; du -sh compact",
+      "exit": 0,
+      "input_manifest_sha256": "56ee0b9e17f13550c4c73761755dd12133f258c19a952307af480440aec4fd2e",
+      "output": "packed 20\nreported 20\n2d1de8afd441bda154b1ed1c5085fb82d9e8ae0dcc1da8f3a6531b33b86908a4  outputs.sha256\n73db58e869d6dcca8ba8a0b8dfd1fe404e91cd20f71bc538ca79eff45169e37b  report.json\n7.9M\tcompact\n"
+    },
+    "reduce-cpu": {
+      "cmd": "set -eC; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 data compact --pack --workers 5 --first 19 --last 32; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 compact report.json --report --first 19 --last 32; sha256sum --quiet -c inputs.sha256; sha256sum compact/* report.json > outputs.sha256; sha256sum outputs.sha256 report.json; du -sh compact",
+      "exit": 0,
+      "input_manifest_sha256": "4d9bac4e9c3b261022317d2ca76772d1e5e9e334dc7910ead9043e5241726ca9",
+      "output": "packed 56\nreported 56\nb871ebbe34d552f4c53aac5b0671a2e5c7cf13fd6778189da4b11ec781c5cc72  outputs.sha256\n257a544ae10fa2fc96ea525eea6ae9d995f3db0282e367f53340b906722e0476  report.json\n6.0M\tcompact\n"
+    },
+    "replay": {
+      "cmd": "set -eC; sha256sum --quiet -c inputs.sha256; export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1; MO_PYTHON -B scripts/deletion_game_preview_report.py evidence/deletion_game_20261215 evidence/early_flips_20261216/compact replay.json --report; python3 -B scripts/deletion_game_preview_summary.py evidence/early_flips_20261216 summary.json; python3 -B -c 'from pathlib import Path;import json;read=lambda x:json.loads(Path(x+\".json\").read_text());assert read(\"replay\")==read(\"evidence/early_flips_20261216/cpu\")|read(\"evidence/early_flips_20261216/gpu\");print(len(read(\"replay\")),read(\"summary\")[\"counts\"])'; sha256sum --quiet -c inputs.sha256; sha256sum replay.json summary.json",
+      "exit": 0,
+      "input_manifest_sha256": "8036c45c0b6b7bbd6d72d92197c4894b2a1b975a0df3ae3ac38144f84d8a72ee",
+      "output": "reported 76\n76 {'games': 26255360, 'prefixes': 261120, 'projective_pairs': 55733643116544}\n81277d1d19207e6f1bf31608f5cb9205e47f958ec00db9ea5ca7c5ea3118447a  replay.json\n3aa34a81146e6554f8f6566d0b55dbbc556f522d0c7f0b832a71fb05748eb7ff  summary.json\n"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md": "2884220171078693773e3b69d4454c609cf897ec1d9a2ee767ac9860ea542abc",
+  "evidence/NOTE_2026-12-16_EARLY_FLIPS.md": "69c6f3c25b4db21c35fa506793c7c8ff14a98c93f8c999206d66d427710f0e19",
+  "evidence/NOTE_2026-12-16_LOCAL_EDITS.md": "612d4abab1e16cb16c0a54cdd77abe9a1d0ff49d0808c85cbe2d4bbd5f32b82c",
+  "evidence/NOTE_2026-12-16_RARE_EDGES.md": "9d60d1c8a1e3f47fdc8a3c929b4222da4179e30bd16dd45b7d2aba27be004a66",
+  "evidence/deletion_game_20261215/exact/games_5.json": "69d7b6e89d59e915163bb4f16670a8fc7b0e62a3b380cf8bfc35ed2ae47b1667",
+  "evidence/early_flips_20261216/exact.json": "f08a151dd9d10c0ab38d7545d766f7d0c6bd591f0536674a1bc379cb66c3b71e",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/deletion_game_common.py": "f218f6ebeeccdb88e02eb99c3b1dd55c24e542a77105d795d88003f3bea25f5f",
+  "scripts/deletion_game_preview.py": "80d914fa48488ac2276bc06bf4539ce00eaaa20294929a7b4133fd8f5ea957a1",
+  "scripts/deletion_game_preview_cpu.cpp": "4566529920ab04fde410e6dc23e27d9a2b46c085ef66a7af755ff24602a49eda",
+  "scripts/deletion_game_preview_gpu.py": "d467758bf642299587238b37164ee59518143ee34dd163dcf87a7560bf3960a8",
+  "scripts/deletion_game_preview_report.py": "94a5f14aa69e987e71a9721085c14aa216524fbc87d7b1642c6fb80fb0b71ab4",
+  "tests/test_early_flips.py": "9eb356f00c2f6cd75e7523b2f0fa649563877c17158dae3dd5f64a3ad688f8ff"
+}

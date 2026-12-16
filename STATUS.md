@@ -20,6 +20,15 @@ accounts for the recovery at each change of winner. Section 4 rules
 out paying for every switch separately by a pointwise weight-tail
 comparison while retaining bounded normalized scores.
 
+**Partial information, pending review.** [Two-round trials](evidence/early_flips_20261216/)
+separate the exact conditional optimum from a rule based on single
+prices. The [first-round bound](evidence/NOTE_2026-12-16_EARLY_FLIPS.md)
+permits a vertex choice after an early round in the same-rate
+comparison. [Adding a fee for deterministic edges](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md)
+keeps their maximum degree small at every optimizer and permits
+chosen sign overrides after that early round. No sufficient saving
+is known in the resulting comparison.
+
 **Near winners, pending review.** After fixed independent noise,
 the [counting draft](evidence/NOTE_2026-12-16_NEAR_WINNERS.md)
 bounds the log of the expected number of deficit-$D$ contenders by
