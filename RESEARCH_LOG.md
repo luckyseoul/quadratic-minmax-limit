@@ -21,6 +21,26 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**All transfer fractions at order ten, 16 December.** Starting at
+`fdea83977ff6608c77f80b84b0450b6a140b90e6` we tested whether
+(13) in the cut comparison gets easier after moving some noise.
+Mark a vertex in the old classes. The [integer table](evidence/marked_row_20261216/counts.npz)
+counts every pattern by the two flip counts and both oriented
+responses. At both $1/64$ and $1/16$, [interval bounds](evidence/marked_row_20261216/README.md#why-all-intermediate-fractions-are-covered)
+show that moving any positive fraction strictly worsens both
+the field margin and the margin with survivor credit. The
+modified scalar changes the order-nine optimizer. These are
+finite statements. A finer grid cannot help on this example.
+Any new use of the interpolation should address the discarded
+difference between the starting and ending scores.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Integer table](evidence/marked_row_20261216/counts.npz) | `2d12bdd52bdcee71d94e7337f0e7e5071111ca825ec99a4fc60322d906e78c1e` |
+| [Game records](evidence/marked_row_20261216/SHA256SUMS) | `d75b4b04707e0bf83b4ebd96a42a0b6c93b4a6fa607e7bcca8af176441f75af5` |
+| [Check inputs](evidence/marked_row_20261216/checks/inputs.json) | `4135efb64f19d689929f28fe7f1b1ba85444829888097283d2a79483b2d8d393` |
+| [52 checks](evidence/marked_row_20261216/checks/result.json) | `ee3c71f561c4d79ed99e6ff6f3c0a30ea24ac69e7a6892fa00c781a4cbc6ba09` |
+
 **Moving variance by cuts, 16 December.** After
 `93a7993674703399fd4ee9e795ed8d5a751dafb3` the new question was
 whether we can keep the deleted rows against the surviving spins

@@ -2,6 +2,16 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — All transfer fractions checked at order ten
+
+The [marked game](evidence/marked_row_20261216/) is complete. At $1/16$ the
+credited margin is positive at zero transfer and negative at
+full transfer. At $1/64$ even the zero-transfer margin is negative.
+Both margins decrease strictly over the entire interval. Reuse
+[the counts](evidence/marked_row_20261216/counts.npz). To use the comparison
+below, keep track of the expected score lost along the path.
+Changing the transfer fraction alone cannot help in this case.
+
 ## 2026-12-16 — Retain the row when moving its noise
 
 Read [the cut comparison, §§4–5](evidence/NOTE_2026-12-16_CUT_COMPARISON.md#4-a-deletion-comparison-for-random-signs).

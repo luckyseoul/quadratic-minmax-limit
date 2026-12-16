@@ -1,0 +1,5 @@
+tables [359, 23] flint 0.9.0 workers 40
+64 [64, 64, 0]
+64 {'ordinary_extended': -120491, 'ordinary_gain': -288946, 'ordinary_field_margin': -243269, 'ordinary_credited_margin': -126458, 'ordinary_finite_margin': -123385, 'modified_extended': -182089, 'modified_gain': -268995, 'modified_field_margin': -219214, 'modified_credited_margin': -188023, 'modified_finite_margin': -184674}
+16 [64, 64, 0]
+16 {'ordinary_extended': -321872, 'ordinary_gain': -776202, 'ordinary_field_margin': -539973, 'ordinary_credited_margin': -334809, 'ordinary_finite_margin': -318918, 'modified_extended': -410096, 'modified_gain': -635691, 'modified_field_margin': -371079, 'modified_credited_margin': -425273, 'modified_finite_margin': -407473}

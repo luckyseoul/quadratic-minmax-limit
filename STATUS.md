@@ -19,6 +19,13 @@ block or for one row with an extra scalar resolving the overall
 sign. Section 5 isolates the required field gain. Its size at
 small noise is unknown. [64 finite checks](evidence/cut_comparison_20261216/result.json).
 
+**Finite test.** For the [marked order-ten game](evidence/marked_row_20261216/),
+all fractions of transferred variance give strictly decreasing
+margins at both rates, with and without the scalar. The starting
+optimum is the same in both games. The smaller optimizer changes.
+The calculation covers both deletion types and the continuous
+interval of fractions. [Independent checks](evidence/marked_row_20261216/checks/result.json).
+
 **Playing the deletion game.** [Exact finite laws](evidence/deletion_game_20261215/)
 through order 10 give an interval around $1/16$ where every deletion
 of the unique minimizing class needs four edits to reach the target

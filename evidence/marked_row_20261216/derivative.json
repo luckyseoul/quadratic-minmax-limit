@@ -1,0 +1,47 @@
+{
+  "per": 1000000,
+  "records": {
+    "16": {
+      "subdivision": [
+        [
+          64,
+          64,
+          0
+        ]
+      ],
+      "upper": {
+        "modified_credited_margin": -425273,
+        "modified_extended": -410096,
+        "modified_field_margin": -371079,
+        "modified_finite_margin": -407473,
+        "modified_gain": -635691,
+        "ordinary_credited_margin": -334809,
+        "ordinary_extended": -321872,
+        "ordinary_field_margin": -539973,
+        "ordinary_finite_margin": -318918,
+        "ordinary_gain": -776202
+      }
+    },
+    "64": {
+      "subdivision": [
+        [
+          64,
+          64,
+          0
+        ]
+      ],
+      "upper": {
+        "modified_credited_margin": -188023,
+        "modified_extended": -182089,
+        "modified_field_margin": -219214,
+        "modified_finite_margin": -184674,
+        "modified_gain": -268995,
+        "ordinary_credited_margin": -126458,
+        "ordinary_extended": -120491,
+        "ordinary_field_margin": -243269,
+        "ordinary_finite_margin": -123385,
+        "ordinary_gain": -288946
+      }
+    }
+  }
+}

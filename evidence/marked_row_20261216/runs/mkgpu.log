@@ -1,0 +1,4 @@
+numpy 2.5.2 cupy 14.2.0 12090 b'Tesla V100-SXM2-16GB'
+classes [218144, 218145] multiplicities [5, 5] types 924
+verified 218144 125302 3.289
+verified 218145 125302 3.648

@@ -163,6 +163,12 @@ with $x$. How much can the player earn from this row while
 keeping most of the score on the smaller board? Section 5 gives
 a sufficient target.
 
+In the [order-ten calculation](evidence/marked_row_20261216/) we kept track of
+which row was coming back. At $1/16$ in the modified game the row
+earns $2.868$ with its noise and $1.987$ when fully cleaned. Even
+partial transfers make the margin worse. The calculation measures
+how much the comparison loses at this order.
+
 ### What happened when we played the game?
 
 Start with the signing that minimizes the expected score at order ten

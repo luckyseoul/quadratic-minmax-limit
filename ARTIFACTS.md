@@ -1,5 +1,13 @@
 # Preserved research artifacts
 
+## 2026-12-16 marked row
+
+[Result and replay](evidence/marked_row_20261216/) for every transfer fraction at
+two rates. The [integer histogram](evidence/marked_row_20261216/counts.npz),
+[manifest](evidence/marked_row_20261216/SHA256SUMS) and [52 checks](evidence/marked_row_20261216/checks/result.json)
+support the finite claim. Regenerate the intermediate graph from
+the two stored class tables only if the transition law is needed.
+
 ## 2026-12-16 cut comparison
 
 The [draft](evidence/NOTE_2026-12-16_CUT_COMPARISON.md) and [finite checks](tests/test_cut_comparison.py)

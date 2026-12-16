@@ -1,0 +1,88 @@
+{
+  "minima": [
+    {
+      "den": 64,
+      "indices": [
+        1975
+      ],
+      "minimum": 13431356411710,
+      "modified": false,
+      "n": 9,
+      "outside_gap_lower_units": 18947759315
+    },
+    {
+      "den": 64,
+      "indices": [
+        1582,
+        2009
+      ],
+      "minimum": 14490518083472,
+      "modified": true,
+      "n": 9,
+      "outside_gap_lower_units": 111213620664
+    },
+    {
+      "den": 16,
+      "indices": [
+        1975
+      ],
+      "minimum": 17013673516950,
+      "modified": false,
+      "n": 9,
+      "outside_gap_lower_units": 183232352808
+    },
+    {
+      "den": 16,
+      "indices": [
+        1582,
+        2009
+      ],
+      "minimum": 19104699812454,
+      "modified": true,
+      "n": 9,
+      "outside_gap_lower_units": 46921881712
+    },
+    {
+      "den": 64,
+      "indices": [
+        25983
+      ],
+      "minimum": 14848606277952,
+      "modified": false,
+      "n": 10,
+      "outside_gap_lower_units": 1291214801
+    },
+    {
+      "den": 64,
+      "indices": [
+        25983
+      ],
+      "minimum": 16182963956722,
+      "modified": true,
+      "n": 10,
+      "outside_gap_lower_units": 2269349124
+    },
+    {
+      "den": 16,
+      "indices": [
+        25983
+      ],
+      "minimum": 20158248649370,
+      "modified": false,
+      "n": 10,
+      "outside_gap_lower_units": 2788142600
+    },
+    {
+      "den": 16,
+      "indices": [
+        25983
+      ],
+      "minimum": 22580280979290,
+      "modified": true,
+      "n": 10,
+      "outside_gap_lower_units": 5304830623
+    }
+  ],
+  "radius": 1,
+  "scale": 1000000000000
+}

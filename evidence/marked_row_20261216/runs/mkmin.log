@@ -1,0 +1,9 @@
+numpy 2.5.2 flint 0.9.0
+{'n': 9, 'den': 64, 'modified': False, 'indices': [1975], 'minimum': 13431356411710, 'outside_gap_lower_units': 18947759315}
+{'n': 9, 'den': 64, 'modified': True, 'indices': [1582, 2009], 'minimum': 14490518083472, 'outside_gap_lower_units': 111213620664}
+{'n': 9, 'den': 16, 'modified': False, 'indices': [1975], 'minimum': 17013673516950, 'outside_gap_lower_units': 183232352808}
+{'n': 9, 'den': 16, 'modified': True, 'indices': [1582, 2009], 'minimum': 19104699812454, 'outside_gap_lower_units': 46921881712}
+{'n': 10, 'den': 64, 'modified': False, 'indices': [25983], 'minimum': 14848606277952, 'outside_gap_lower_units': 1291214801}
+{'n': 10, 'den': 64, 'modified': True, 'indices': [25983], 'minimum': 16182963956722, 'outside_gap_lower_units': 2269349124}
+{'n': 10, 'den': 16, 'modified': False, 'indices': [25983], 'minimum': 20158248649370, 'outside_gap_lower_units': 2788142600}
+{'n': 10, 'den': 16, 'modified': True, 'indices': [25983], 'minimum': 22580280979290, 'outside_gap_lower_units': 5304830623}
