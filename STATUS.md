@@ -34,6 +34,12 @@ saving of $\epsilon\sqrt n$ takes at least $c_{q,\epsilon}n$ edits
 fixed before the noise. These bounds still allow substantial
 recovery at deficit $D\asymp\sqrt n$.
 
+**Selecting edits, pending review.** [Single exchanges](evidence/NOTE_2026-12-16_LOCAL_EDITS.md)
+give an $O_q(r/\sqrt n)$ error against even the best fractional
+repair at budget $r$. The proof tests all moves at the same
+current signing. The response rule at a stopping point certifies
+the resulting upper bound. The size of the saving remains unknown.
+
 **Transfer to a single order, pending review.** For $t=o(n)$
 [the new comparison (2)](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)
 bounds $m_{n+t}-m_n$ by $M_q(n)-m_n+O(t\sqrt n)$ at a specified

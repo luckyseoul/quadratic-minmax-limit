@@ -21,6 +21,22 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Exchange certificate, 16 December.** Building on the pricing
+bound pushed at `078137d6ef97c026a1307bdff83d80e38cfb653c`,
+[local edits (5)–(7)](evidence/NOTE_2026-12-16_LOCAL_EDITS.md)
+handle a budget of $O_q(n/\log^2 n)$ up to the allowed error.
+Test the same response on all neighbors of the current signing and
+decompose the linear optimum into feasible moves from this one point.
+This avoids assuming a noise estimate on a board with fractional
+coefficients. The [inputs](evidence/local_edits_20261216/inputs.json)
+and [28 checks](evidence/local_edits_20261216/result.json) have SHA-256
+`6200a70a51ec4a8fa0fd0c5724312a73747636d12c03e3f9cf40b84d1451ad44` and
+`02b87342f9caece487944085258b0208c38fd666ebaa5ac73c607fb2ff007ca1`.
+On both deletion types of the exact order-ten example at $1/16$,
+no first move helps but the best pair saves a further $0.1406$
+to four decimals. The test still needs a lower bound on the
+tradeoff between the response deficit and the largest correlations.
+
 **Rare reversals and group savings, 16 December.** The
 [proof draft](evidence/NOTE_2026-12-16_RARE_EDGES.md) gives a
 $1/\sqrt q$ factor in the exceptional set bound below. This supersedes

@@ -1,0 +1,9 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-16_LOCAL_EDITS.md": "612d4abab1e16cb16c0a54cdd77abe9a1d0ff49d0808c85cbe2d4bbd5f32b82c",
+  "evidence/NOTE_2026-12-16_RARE_EDGES.md": "9d60d1c8a1e3f47fdc8a3c929b4222da4179e30bd16dd45b7d2aba27be004a66",
+  "evidence/deletion_game_20261215/exact/distance.json": "8bc44910b68f061f3c46476336551de9822db3e257d95f34536bfd83a17fedd1",
+  "evidence/deletion_game_20261215/exact/prefixes.json": "7c3a748744c8ef6a613b8d44b1f6e3f32480f7f924339875d8a5e44c6df0a91e",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "tests/test_local_edits.py": "5df023f67bbb31ead3631f8eb8c7c6af33d6bb179db162b8ca4253979928efe8"
+}

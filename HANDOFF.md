@@ -2,6 +2,19 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — A test for a whole budget of edits
+
+[The local comparison (5)](evidence/NOTE_2026-12-16_LOCAL_EDITS.md#2-why-tiny-moves-suffice)
+controls the gap at **every** stopping point for adding, dropping
+or exchanging one edit. At $r=O_q(n/\log^2 n)$ the response test in
+§3 is enough. At one vertex of a minimizing signing, must a
+survivor response with small expected deficit have a large sum of
+its $r$ largest positive mean edge contributions? The response is
+allowed to depend on the realized survivor. Its correlations have
+to be averaged before ranking. [28 finite checks](evidence/local_edits_20261216/result.json)
+cover the move decomposition, fractional comparisons and the strict
+loss possible at order ten.
+
 ## 2026-12-16 — What the games rule out
 
 Read [the measured laws and exact example](evidence/deletion_game_20261215/).

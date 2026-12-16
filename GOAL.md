@@ -41,9 +41,10 @@ The [near-winner draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothin
 also permits a smooth maximum and any edited survivor fixed before
 the flips. [At order ten](evidence/deletion_game_20261215/README.md#an-exact-four-edit-barrier),
 the best pair of edits leads away from every shortest repair.
-With at most $O_q(\sqrt n/\log n)$ edits, [ranking the initial
-single savings](evidence/NOTE_2026-12-16_RARE_EDGES.md#5-one-list-of-prices-for-all-edits-fixed-before-the-noise)
-loses at most the allowed error compared with the best such list.
+At budget $r=O_q(n/\log^2 n)$ one may [use fractional edits or
+stop when no addition, drop or exchange helps](evidence/NOTE_2026-12-16_LOCAL_EDITS.md).
+Either costs at most the allowed error compared with the best list
+of at most $r$ edits. It remains to show enough saving.
 
 ## Which evidence changes the next move?
 
