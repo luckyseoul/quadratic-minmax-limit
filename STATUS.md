@@ -212,7 +212,15 @@ cover cuts, the matching inequality and simultaneous use of wires.
 The power acts on fixed sites. A transfer to new vertices still needs
 a choice of one signing working against every cut.
 
-**Random restrictions, pending review.** The
+**Random restrictions, pending review.** The new
+[sampling draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+puts the inclusion bit in the spin test. On **every** host, a
+uniform $t$-set with $t\le0.763N$ has probability at most $\exp(-ct)$
+of scoring at most $t^{3/2}/2$ for all large $t$. Equation (6)
+and the intermediate host argument give
+$(m_N-m_{N-t})/t^{3/2}\ge K-o(1)$ for $t\to\infty$, $t=o(N)$,
+where $K>0.76275$. The [14 checks](evidence/masked_fields_20261216/result.json)
+cover constants and finite identities. The earlier
 [walk estimate](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md)
 controls both orientations for uniform subsets up to a small fixed
 fraction of the host. In (8) the small-block coefficient for

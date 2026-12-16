@@ -21,6 +21,33 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Random subsets, 16 December.** After the game push
+`c9f1d07745ffc1edb7eec9a0a574781d11cd6fee`, the
+[sampling argument](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+uses the vertex inclusion bit in the earlier centered field
+expansion. The signed triangle term remains for each orientation.
+Condition on a low score, couple inclusions in order, discard the
+vertices with large mismatch probabilities, then apply the diagonal
+inequality on the remaining host. This works for arbitrary hosts
+in the absolute case. The resulting exponential bound covers
+uniform subsets through $0.763N$. For a vanishing fraction, the
+coefficient of $t^{3/2}$ in the difference of minima improves to
+$K>0.76275$. The [handoff](HANDOFF.md#2026-12-16--stopped-after-the-random-subset-comparison)
+records the missing interaction estimate. Analytic review is pending.
+
+The exploratory normal integral guided the choice of parameters.
+The [integer calculation](scripts/masked_fields.py) checks the four
+rational choices directly. The [tests](tests/test_masked_fields.py)
+also cover fixed size conditioning, the triangle loss, and assembly
+on all 64 switched representatives at order five with a fixed
+positive first row off the diagonal.
+
+| Record | SHA-256 |
+| --- | --- |
+| [Draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md) | `e3f9f2bf6a718efc0e2147607b6706814f9c9ad74897930fb32ae4b35a4bcf8e` |
+| [Inputs](evidence/masked_fields_20261216/inputs.json) | `9282a05dd767c226be183d8f0e9b45d986dcdc14e9bd873bf07084d486a76fb6` |
+| [14 checks](evidence/masked_fields_20261216/result.json) | `868ca548e1a7a9718a9c41a2873908032ddf706b4be5dbaef3ac31f742c3253e` |
+
 **First reversals and protected edges, 16 December.** After
 `9fc38dfd2055254ca9af2b7606387ec46defabd7`, the [information draft](evidence/NOTE_2026-12-16_EARLY_FLIPS.md)
 bounds the price of choosing the deleted vertex between rounds.
@@ -533,7 +560,7 @@ the vertex or a property specific to exact optimization.
 | Direct sum of all signings | Each flattening sees all the summands. Taking the minimum separately per spin would also reverse the order of play. | [Weighted code (1)](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md) resolves the quantifiers by putting the signing into the cut, with the sum over spins only. |
 | Multiplying one-row costs | The two-vertex base in [§3](evidence/NOTE_2026-12-15_WEIGHTED_CUT_CODE.md#3-two-restored-vertices) has strictly negative covariance for the optimal two rows without a joining edge. | Use the actual law at the minimizing base, keeping both complementary supports. |
 | Average deletion near the minimum | [Counterexample (9)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md#3-what-this-rules-out-for-deleting-one-vertex) for complete signings, including the actual Gibbs law. The arbitrary-cavity example from September is unnecessary. | Best vertex or exact minimizer. A universal average bound on near-minimizers is false. |
-| Uniform draws from a host | [Walk estimate (1)–(8)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md) replaces the small-sample total variation argument. [13 checks](evidence/walk_restrictions_20261214/result.json) on [hashed inputs](evidence/walk_restrictions_20261214/inputs.json). The first harness used a float for an empty walk. The corrected one is rational throughout. | Selection exploiting the host is needed to find exceptional low-score sets with few draws. Increasing the count of uniform draws subexponentially cannot evade (7). |
+| Uniform draws from a host | [Random subset bound (4)](evidence/NOTE_2026-12-16_MASKED_FIELDS.md#3-an-exponential-lower-tail) covers all hosts for the absolute score. The [walk estimate (1)–(8)](evidence/NOTE_2026-12-14_WALK_RESTRICTIONS.md) retains an explicit finite exponent at small densities. [13 checks](evidence/walk_restrictions_20261214/result.json) on [hashed inputs](evidence/walk_restrictions_20261214/inputs.json). The first harness used a float for an empty walk. The corrected one is rational throughout. | Use signs to select exceptional sets, or address a larger retained fraction. Subexponentially many uniform draws cannot evade the bound through $0.763N$. |
 | Fixed sign, centered Gaussian test, `5051c31` | [Two-root expansion and exact optimization at a fixed mean](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md). The deletion gain has order $t^{3/2}$ for $t=o(n)$. | A bound for the interaction of retained and deleted spins on the larger scale $t\sqrt n$. Improving the fixed coefficient alone cannot supply this. |
 | Two-coordinate score, `5051c31` | [Rational lower endpoint above 0.45522345](evidence/centered_fields_20261214/result.json) on [these inputs](evidence/centered_fields_20261214/inputs.json). [Draft and upstream credit](evidence/NOTE_2026-12-14_TERMINAL_REGION.md). | Independent review of the signed expansion and analytic inequalities. The exploratory GPU value near 0.4578 used noncumulative probabilities and is discarded. The corrected finite grid did not reach the analytic bound. |
 | Menus of whole rows, `578525c` | [Signed disagreement](evidence/NOTE_2026-12-14_SIGNED_DISAGREEMENTS.md) reduces the extension cost to a constant times $n\sqrt t$. | Use each spin's deficit to change the order of the cost. The old worst-case estimate is too large. |
@@ -543,6 +570,23 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The [two-round game series](evidence/early_flips_20261216/) and
+the protected-edge draft reached `main` at
+`c9f1d07745ffc1edb7eec9a0a574781d11cd6fee`. All 76 reports
+replayed from compact data, and all 12 figure coordinates and
+labels match the exact law. The [record above](#live-comparison)
+includes public hashes and the next comparison. The complete
+worktree, including 76 local raw files and earlier pilot arrays,
+and both Git metadata archives were verified against the sources.
+The all-ref bundle verified with 16 refs. The backup covers this
+SHA on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261216T053526Z-c9f1d07745ff-two-round-games-and-protected-comparison.6sXEth`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`6fdda660d807be8f5290f1ccca486a8ace4fa26ca4dc6b7fdccb1cdfe3ae700e` and
+`7e085f0f81891cd8bd8a5b602d61f2d9dc97b4594a0d7fa8e3116c8ee281d475`.
+
+## December 16 first game checkpoint
 
 The [game experiments](evidence/deletion_game_20261215/) and the
 initial drafts on contenders reached `main` at

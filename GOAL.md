@@ -62,6 +62,10 @@ in a modified comparison.
 * [Adding a random vertex](evidence/NOTE_2026-12-15_EDGE_ROW_COMPARISON.md)
   gives an upper estimate of order $\sqrt n$ for fixed $q$.
   It does not supply the lower estimate or the coefficient above.
+* [Keeping a random subset](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+  of at most $76.3\%$ of any board gives an exponentially small
+  chance of reaching normalized score $1/2$ or lower as the subset
+  grows. The one-vertex choice lies outside this range.
 
 These recent arguments are drafts. The [reviewed bounds](CORE.md)
 locate the possible limits. [Building larger signings](README.md#can-we-build-up-from-a-good-order-instead)

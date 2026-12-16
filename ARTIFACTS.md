@@ -1,5 +1,14 @@
 # Preserved research artifacts
 
+## 2026-12-16 random restrictions
+
+The [sampling draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+has a [standard library calculation](scripts/masked_fields.py)
+for the four rows of §4. The [staged inputs](evidence/masked_fields_20261216/inputs.json)
+and [test output](evidence/masked_fields_20261216/result.json)
+cover the integer inequalities and finite checks. Reproduce the
+constant comparisons with `python3 -B scripts/masked_fields.py`.
+
 ## 2026-12-16 deletion games
 
 The [second experiment](evidence/early_flips_20261216/) has 210

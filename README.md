@@ -199,6 +199,20 @@ still requires enough saving at a minimizing signing.
 
 ## How rare are good signings?
 
+### Can we keep a random part of a good board?
+
+Start with any signed board of size $N$. Keep a uniformly chosen
+set of $t$ vertices and all the signs between them. How likely is
+the smaller board to score at most $t^{3/2}/2$ against its best player?
+
+The [December 16 draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+gives a probability at most $\exp(-ct)$ for some $c>0$ whenever
+$t\le0.763N$ and $t$ is sufficiently large. Even trying a polynomial
+number of uniform samples in $t$ then has vanishing chance of success.
+The player uses the information about which vertices survived to
+choose the spins. A designer could still exploit the signs to
+select an unusual set, or delete just one carefully chosen vertex.
+
 ### Can we choose both halves to offset the random edges?
 
 Split $2m$ vertices into equal halves. Draw just the $m^2$ signs $B$

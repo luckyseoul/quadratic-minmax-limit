@@ -2,6 +2,31 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — Stopped after the random subset comparison
+
+The [sampling draft](evidence/NOTE_2026-12-16_MASKED_FIELDS.md)
+and its [14 checks](evidence/masked_fields_20261216/result.json)
+are complete for this pass. The analytic argument awaits review.
+The two game series below are complete. No experiment needs
+resuming. Reuse the [stored records](ARTIFACTS.md#2026-12-16-deletion-games).
+
+**What changed.** A random subset can be analyzed by including
+its membership bits in the player's random seeds on the full
+board. Section 3 removes the host score cap for the absolute score
+only. This excludes a search using $\exp(o(t))$ uniform draws for
+score at most $t^{3/2}/2$ when $t\le0.763N$ and $t$ grows. That
+fraction is a certified choice in the draft, with no optimality claim.
+Use the separate fixed orientation statement to combine two blocks.
+
+**Where to resume.** The comparison for $t=o(N)$ raises the
+coefficient of $t^{3/2}$ from about $0.532$ to over $0.76275$.
+Reversing a block makes the interaction nonnegative but gives no
+size estimate. Improving that coefficient again cannot reach
+$t\sqrt N$. To continue on this route, control the interaction
+with a winning spin of the complement while retaining its score.
+Otherwise return to [the protected comparison (14)](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md#6-the-comparison-still-needed)
+below. The finite games leave that inequality unresolved.
+
 ## 2026-12-16 — Which information can a repair use?
 
 [The two-round experiment](evidence/early_flips_20261216/) is
