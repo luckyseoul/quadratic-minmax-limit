@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="426" viewBox="0 0 900 426" role="img" aria-labelledby="title desc">
+  <title id="title">After a deletion at order ten, four edits are needed</title>
+  <desc id="desc">With independent edge flips at rate 1/16, every first edit reduces the saving. Even the best pair falls short of 2.646, and cannot be extended to a successful group of four. One working path through four edits is shown with solid circles.</desc>
+  <style>
+    text { font: 18px "Liberation Sans", Arial, sans-serif; fill: #152e46; }
+    .bg { fill: #f5f8fa; }
+    .heading { font-size: 24px; font-weight: bold; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .note { fill: #455f73; }
+    .strong { font-weight: bold; }
+    .teal { fill: #006e67; }
+    .rust { fill: #a13d18; }
+    .rule { stroke: #cddae4; stroke-width: 1.5; fill: none; }
+    .route { stroke: #007870; stroke-width: 4; stroke-linejoin: round; fill: none; }
+    .goal { stroke: #ad491b; stroke-width: 2.5; stroke-dasharray: 8 6; fill: none; }
+    .best { fill: #f5f8fa; stroke: #183b56; stroke-width: 3; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #eaf2fb; }
+      .bg { fill: #121f2d; }
+      .note { fill: #bdd0df; }
+      .teal { fill: #5adbc5; }
+      .rust { fill: #ffad78; }
+      .rule { stroke: #41556a; }
+      .route { stroke: #5adbc5; }
+      .goal { stroke: #ffad78; }
+      .best { fill: #121f2d; stroke: #c5dbee; }
+    }
+  </style>
+  <rect class="bg" width="900" height="426" rx="16"/>
+  <text class="heading" x="27" y="36">Why the best two edits can lead to a dead end</text>
+  <text class="note" x="27" y="64">Expected saving after deleting one of ten vertices · Independent flip probability 1/16</text>
+  <path class="rule" d="M71 338H721"/><text class="end note" x="58" y="344">1.0</text>
+  <path class="rule" d="M71 275H721"/><text class="end note" x="58" y="281">1.5</text>
+  <path class="rule" d="M71 212H721"/><text class="end note" x="58" y="218">2.0</text>
+  <path class="rule" d="M71 149H721"/><text class="end note" x="58" y="155">2.5</text>
+  <path class="rule" d="M71 86H721"/><text class="end note" x="58" y="92">3.0</text>
+  <path class="goal" d="M71 131H721"/>
+  <text class="rust strong" x="741" y="129">Target</text>
+  <text class="rust" x="741" y="151">2.646</text>
+  <path class="route" d="M104 155 L248 252 L392 313 L536 201 L680 117"/>
+  <rect class="best" x="96" y="147" width="16" height="16" rx="1.5"/>
+  <circle class="teal" cx="104" cy="155" r="5"/>
+  <text class="mid strong" x="104" y="188">2.451</text>
+  <text class="mid" x="104" y="363">No edits</text>
+  <rect class="best" x="240" y="190" width="16" height="16" rx="1.5"/>
+  <circle class="teal" cx="248" cy="252" r="6.5"/>
+  <text class="mid strong" x="248" y="180">2.112</text>
+  <text class="mid" x="248" y="363">1 edit</text>
+  <rect class="best" x="384" y="130" width="16" height="16" rx="1.5"/>
+  <circle class="teal" cx="392" cy="313" r="6.5"/>
+  <text class="mid strong" x="392" y="169">2.591</text>
+  <text class="mid" x="392" y="363">2 edits</text>
+  <rect class="best" x="528" y="170" width="16" height="16" rx="1.5"/>
+  <circle class="teal" cx="536" cy="201" r="6.5"/>
+  <text class="mid strong" x="536" y="160">2.267</text>
+  <text class="mid" x="536" y="363">3 edits</text>
+  <rect class="best" x="672" y="109" width="16" height="16" rx="1.5"/>
+  <circle class="teal" cx="680" cy="117" r="5"/>
+  <text class="mid strong" x="680" y="99">2.752</text>
+  <text class="mid" x="680" y="363">4 edits</text>
+  <text class="teal mid" x="248" y="288">1.681</text>
+  <text class="teal mid" x="392" y="295">1.199</text>
+  <text class="teal mid" x="559" y="229">2.088</text>
+  <rect class="best" x="86" y="391" width="14" height="14" rx="1"/>
+  <text x="114" y="404">Best saving with that many edits</text>
+  <path class="route" d="M438 398H478"/>
+  <circle class="teal" cx="458" cy="398" r="6"/>
+  <text class="teal" x="491" y="404">One path that reaches the target</text>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "name": "replay",
+  "description": "Add explicit return from the renamed, unused training entry point. Verify the original source digest and replay all arms at one start at each order with warnings as errors.",
+  "host": "soulkiller",
+  "input_sha256": "d281d31e9ce5e998a9d198d819a5386c1e177a4896e76d74475b1ab7d59c31a3",
+  "status": 0,
+  "command": "set -eC\nsha256sum -c inputs.sha256\nmkdir original\nsed '181d' scripts/deletion_game_train.cpp > original/deletion_game_train.cpp\ncp scripts/deletion_game_control.cpp original/\nsed 's|  scripts/|  original/|g' evidence/deletion_game_20261215/runs/matched.inputs | sha256sum -c -\ng++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror -fopenmp scripts/deletion_game_control.cpp -o control\ng++ -std=c++17 -O3 -march=native -Wall -Wextra -Werror -fopenmp scripts/deletion_game_train.cpp -o train\nOMP_NUM_THREADS=32 ./control 15 22 16 1 192 16 > replay.txt\nLC_ALL=C sort -k1,1n -k3,3n -k2,2n replay.txt > replay-sorted.txt\ngzip -dc evidence/deletion_game_20261215/matched.txt.gz | awk '$3==16' > expected.txt\ncmp expected.txt replay-sorted.txt\nwc -l expected.txt\nsha256sum --quiet -c inputs.sha256\nsha256sum control train expected.txt replay-sorted.txt",
+  "output": "scripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\nevidence/deletion_game_20261215/matched.txt.gz: OK\nevidence/deletion_game_20261215/runs/matched.inputs: OK\nevidence/deletion_game_20261215/runs/train.inputs: OK\noriginal/deletion_game_train.cpp: OK\noriginal/deletion_game_control.cpp: OK\nthreads 32 matched starts 8 score batches per treatment per start 3072\n32 expected.txt\n07b59cfce5293ce6e1bb44316413fb9f047e0093da5a13b9d12dda8fcabc6ca7  control\n215dd8f408078e3d2174d325a3974f546f639b589ae2f9d6dfc8366246d8f6f3  train\ncc95264c8b8d4fc4dfef99f952d04e1407ef9eb161457e37c18da32be16346f1  expected.txt\ncc95264c8b8d4fc4dfef99f952d04e1407ef9eb161457e37c18da32be16346f1  replay-sorted.txt\n"
+}

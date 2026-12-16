@@ -1,5 +1,15 @@
 # Preserved research artifacts
 
+## 2026-12-16 deletion games
+
+[Results, formats and replay](evidence/deletion_game_20261215/) cover
+exhaustive noisy signings through order ten, matched searches and
+independent scoring up to order 32. The [manifest](evidence/deletion_game_20261215/SHA256SUMS)
+covers the public data. The 36 optional pilot arrays are retained
+locally with [hashes](evidence/deletion_game_20261215/runs/scoring.outputs).
+See the [research log](RESEARCH_LOG.md#live-comparison) for proof
+drafts and the [checkpoint record](RESEARCH_LOG.md#last-major-checkpoint).
+
 ## 2026-12-14 branch integration
 
 The [integration record](evidence/branch_integration_20261214/README.md)

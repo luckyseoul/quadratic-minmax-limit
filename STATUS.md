@@ -1,6 +1,6 @@
 # Current mathematical status
 
-Updated 2026-12-15. The original MO limit is OPEN.
+Updated 2026-12-16. The original MO limit is OPEN.
 The [one-page proof map](GOAL.md) explains the active question.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
@@ -10,6 +10,25 @@ collect the main findings and the proposed deletion test.
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**Playing the deletion game.** [Exact finite laws](evidence/deletion_game_20261215/)
+through order 10 give an interval around $1/16$ where every deletion
+of the unique minimizing class needs four edits to reach the target
+without slack. [Sampled results through order 32](evidence/deletion_game_20261215/README.md#how-much-hindsight-buys)
+separate a fixed choice from hindsight. The [switch draft](evidence/NOTE_2026-12-16_ROW_SWITCHES.md)
+accounts for the recovery at each change of winner. Section 4 rules
+out paying for every switch separately by a pointwise weight-tail
+comparison while retaining bounded normalized scores.
+
+**Near winners, pending review.** After fixed independent noise,
+the [counting draft](evidence/NOTE_2026-12-16_NEAR_WINNERS.md)
+bounds the log of the expected number of deficit-$D$ contenders by
+$O_q(\log^2 n+D^{2/3}\log n)$. Smoothing the maximum at temperature
+$n^{1/7}$ fits inside the allowed single-deletion error. The
+[two-row argument](evidence/NOTE_2026-12-16_COMMON_COORDINATES.md)
+and its [sparse version](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
+give a common exceptional set of mean size $O((D+1)\sqrt n/q)$.
+Both estimates allow substantial recovery at deficit $D\asymp\sqrt n$.
 
 **Transfer to a single order, pending review.** For $t=o(n)$
 [the new comparison (2)](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)

@@ -155,6 +155,34 @@ This gives the square-root scale at each fixed noise level. The
 coefficient and the cost of the initial flips still prevent the
 desired comparison for the original minima.
 
+### What happened when we played the game?
+
+Start with the signing that minimizes the expected score at order ten
+when each edge flips with probability $1/16$. Choose a vertex to remove
+and any surviving signs to change **before** the flips. In this example
+the target saving is 2.646 points, taking the slope with no error term.
+
+![One path initially loses ground and reaches a saving of 2.752 at four edits. The best pair saves 2.591 but no shortest successful repair contains that pair.](docs/figures/deletion-game.svg)
+
+Every first edit makes the result worse. For each deletion, exactly
+ten four-edge repairs reach the target, and none uses the best pair.
+The [exhaustive calculation](evidence/deletion_game_20261215/README.md#an-exact-four-edit-barrier)
+also gives an interval of flip rates where four edits are necessary.
+This rules out relying on improving moves in this example.
+
+On larger boards the **timing** of the choice matters. Take one
+stored signing at each order from 15 to 32. At flip rate $1/64$,
+choose a vertex on training games and keep it fixed for new games.
+Compare that with choosing the best vertex after seeing each flip pattern.
+
+![On eighteen stored boards the fixed choice clears the sample target eight times. Choosing in hindsight clears it eighteen times.](docs/figures/deletion-choice.svg)
+
+Only the fixed choice gives a direct comparison of expected scores
+on two templates. The [sampled games](evidence/deletion_game_20261215/README.md#how-much-hindsight-buys)
+also show [when the player recovers points](evidence/NOTE_2026-12-16_ROW_SWITCHES.md)
+as a vertex is removed. The larger signings are examples. The
+[proof map](GOAL.md) explains why exact optimization matters.
+
 ## How rare are good signings?
 
 ### Can we choose both halves to offset the random edges?

@@ -37,6 +37,11 @@ normalized minima would converge for each such $q$. Their
 from $\alpha_n$ is at most $4\sqrt q$. Let $q$ decrease to zero **last**.
 [Full implication and weaker hypotheses](HANDOFF.md#next-estimate-to-try).
 
+The [near-winner draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothing-at-the-scale-of-one-deletion)
+also permits a smooth maximum and any edited survivor fixed before
+the flips. [At order ten](evidence/deletion_game_20261215/README.md#an-exact-four-edit-barrier),
+the best pair of edits leads away from every shortest repair.
+
 ## Which evidence changes the next move?
 
 * [Five vertices](README.md#what-would-prove-convergence) show how the

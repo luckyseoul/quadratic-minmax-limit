@@ -1,0 +1,148 @@
+{
+  "scope": "Scored games and exact finite laws. No asymptotic inference.",
+  "base": "d2dedc927bc247b4b9e1ac8cb04ee687a101798d",
+  "tools": {
+    "numpy": "2.4.4",
+    "cupy": "14.1.0",
+    "cuda_runtime": 12090,
+    "exact_numpy": "2.5.2",
+    "pynauty": "2.8.8.1",
+    "soulkiller_gcc": "15.2.0"
+  },
+  "first_panel": {
+    "status": 1,
+    "reason": "Array shape comparison on the first clean batch. Replaced array_equal by broadcast equality and staged fresh. No holdout used.",
+    "output": "Traceback (most recent call last):\n  File \"<stage>/scripts/deletion_game_panel.py\", line 115, in <module>\n    main()\n    ~~~~^^\n  File \"<stage>/scripts/deletion_game_panel.py\", line 103, in main\n    info = clean_costs(a, record)\n  File \"<stage>/scripts/deletion_game_panel.py\", line 37, in clean_costs\n    assert np.array_equal(raw.reshape(-1, n) + saved, score[:, None])\n           ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "input_sha256": "16ed5adf544775038588db744ff6ad526b07aa019b25d6ee1a89ed8b93a911c3"
+  },
+  "runs": [
+    {
+      "name": "exact",
+      "host": "soulkiller",
+      "input_sha256": "ba7317bb826c8c89c52707bfa7185e5bf04d0a6d4053121e9e05892a5e875820",
+      "status": 0,
+      "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 <mo-exact-python> -B scripts/deletion_game_exact.py --workers 36 --last 10 --out data",
+      "output": "classes 2 1\nclasses 3 2\nclasses 4 3\nclasses 5 7\nclasses 6 16\nclasses 7 54\nclasses 8 243\nclasses 9 2038\nclasses 10 33120\n"
+    },
+    {
+      "name": "distance",
+      "host": "soulkiller",
+      "input_sha256": "250da0d10b2314a17eaa2d6ec51a94ab557fc5e27957f671123108226c501b32",
+      "status": 0,
+      "command": "set -eC; OPENBLAS_NUM_THREADS=1 <mo-exact-python> -B scripts/deletion_game_distance.py . > distance.json; sha256sum -c inputs.sha256; sha256sum distance.json; cat distance.json",
+      "output": "scripts/deletion_game_common.py: OK\nscripts/deletion_game_exact.py: OK\nscripts/deletion_game_distance.py: OK\npolynomials_9.npz: OK\npolynomials_10.npz: OK\n8bc44910b68f061f3c46476336551de9822db3e257d95f34536bfd83a17fedd1  distance.json\n"
+    },
+    {
+      "name": "train",
+      "host": "soulkiller",
+      "input_sha256": "3119d3bd8b93c9ef10ac598ef4d095527ba93359e956698503a2b3dac13aec22",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_train.cpp -o train; OMP_NUM_THREADS=66 ./train 11 22 0 12 240 72 > soulkiller.txt; wc -l soulkiller.txt; sha256sum soulkiller.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nthreads 66 games 576\n576 soulkiller.txt\na849658d4c0f3284074cec1de9a1ff877625db9cbf6c670753541fe314aadc49  soulkiller.txt\n72b1c7e77cb3c912063ff758626b7042572f4ec3e1e66d95b5722a96ac86a2b1  train\nscripts/deletion_game_train.cpp: OK\n"
+    },
+    {
+      "name": "pilot_nuka",
+      "host": "nuka",
+      "input_sha256": "3119d3bd8b93c9ef10ac598ef4d095527ba93359e956698503a2b3dac13aec22",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_train.cpp -o train; OMP_NUM_THREADS=14 ./train 16 22 100 5 224 72 > nuka.txt; wc -l nuka.txt; sha256sum nuka.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nthreads 14 games 140\n140 nuka.txt\n2c301cf9871a9d6a359f36f6b418b468d89d39a6d2d070a8b884622343e24055  nuka.txt\nc3ec3c50864004f2aa4f13da2e0c7ae0275bafe6b6581125fb7f33303fa215fe  train\nscripts/deletion_game_train.cpp: OK\n"
+    },
+    {
+      "name": "pilot_jellyfin",
+      "host": "jellyfin",
+      "input_sha256": "3119d3bd8b93c9ef10ac598ef4d095527ba93359e956698503a2b3dac13aec22",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_train.cpp -o train; OMP_NUM_THREADS=12 ./train 11 18 200 8 320 96 > jellyfin.txt; wc -l jellyfin.txt; sha256sum jellyfin.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nthreads 12 games 256\n256 jellyfin.txt\nbe304632f161e7ae444a039bb9af3126ddb032efdb12ef6d0fd63a433eeba9a6  jellyfin.txt\nc3ec3c50864004f2aa4f13da2e0c7ae0275bafe6b6581125fb7f33303fa215fe  train\nscripts/deletion_game_train.cpp: OK\n"
+    },
+    {
+      "name": "scoring",
+      "host": "soulkiller",
+      "input_sha256": "bc71ec3d6b9c5f4ad0cd556b88e3b4f0949502395f6acba24ef17196be896431",
+      "status": 0,
+      "command": "python3 -B scripts/deletion_game_gpu.py --out data --pilot pilot",
+      "output": "runtime 14.1.0 12090 2.4.4 b'Tesla V100-SXM2-16GB'\nagreed 11 84 clean boards and 55 moves\nplayed 11 1 65536 clean 17 best label 8 edits 0 elapsed 1.35\nplayed 11 4 65536 clean 17 best label 0 edits 0 elapsed 1.36\nplayed 11 8 65536 clean 17 best label 9 edits 5 elapsed 1.36\nagreed 12 81 clean boards and 66 moves\nplayed 12 1 65536 clean 18 best label 8 edits 6 elapsed 1.23\nplayed 12 4 65536 clean 18 best label 4 edits 0 elapsed 1.48\nplayed 12 8 65536 clean 18 best label 9 edits 0 elapsed 1.49\nagreed 13 81 clean boards and 78 moves\nplayed 13 1 65536 clean 20 best label 12 edits 0 elapsed 1.56\nplayed 13 4 65536 clean 20 best label 7 edits 0 elapsed 1.7\nplayed 13 8 65536 clean 20 best label 0 edits 5 elapsed 1.74\nagreed 14 80 clean boards and 91 moves\nplayed 14 1 65536 clean 21 best label 2 edits 0 elapsed 2.04\nplayed 14 4 65536 clean 21 best label 1 edits 0 elapsed 2.03\nplayed 14 8 65536 clean 21 best label 6 edits 6 elapsed 2.0\nagreed 15 81 clean boards and 105 moves\nplayed 15 1 65536 clean 27 best label 5 edits 6 elapsed 2.59\nplayed 15 4 65536 clean 27 best label 2 edits 0 elapsed 2.45\nplayed 15 8 65536 clean 29 best label 8 edits 3 elapsed 2.32\nagreed 16 100 clean boards and 120 moves\nplayed 16 1 65536 clean 30 best label 3 edits 1 elapsed 3.38\nplayed 16 4 65536 clean 30 best label 5 edits 1 elapsed 2.81\nplayed 16 8 65536 clean 30 best label 2 edits 1 elapsed 2.66\nagreed 17 100 clean boards and 136 moves\nplayed 17 1 65536 clean 34 best label 0 edits 5 elapsed 5.54\nplayed 17 4 65536 clean 34 best label 14 edits 2 elapsed 3.37\nplayed 17 8 65536 clean 34 best label 14 edits 2 elapsed 2.94\nagreed 18 100 clean boards and 153 moves\nplayed 18 1 65536 clean 37 best label 17 edits 2 elapsed 6.73\nplayed 18 4 65536 clean 39 best label 17 edits 4 elapsed 3.91\nplayed 18 8 65536 clean 39 best label 1 edits 0 elapsed 3.45\nagreed 19 68 clean boards and 171 moves\nplayed 19 1 32768 clean 41 best label 1 edits 4 elapsed 6.98\nplayed 19 4 32768 clean 41 best label 1 edits 3 elapsed 3.9\nplayed 19 8 32768 clean 41 best label 7 edits 5 elapsed 3.24\nagreed 20 68 clean boards and 190 moves\nplayed 20 1 32768 clean 46 best label 5 edits 2 elapsed 9.73\nplayed 20 4 32768 clean 46 best label 16 edits 6 elapsed 5.52\nplayed 20 8 32768 clean 46 best label 15 edits 5 elapsed 4.79\nagreed 21 68 clean boards and 210 moves\nplayed 21 1 32768 clean 48 best label 16 edits 5 elapsed 23.12\nplayed 21 4 32768 clean 48 best label 1 edits 4 elapsed 11.75\nplayed 21 8 32768 clean 48 best label 1 edits 6 elapsed 9.58\nagreed 22 68 clean boards and 231 moves\nplayed 22 1 32768 clean 53 best label 9 edits 3 elapsed 26.95\nplayed 22 4 32768 clean 53 best label 4 edits 1 elapsed 16.44\nplayed 22 8 32768 clean 53 best label 0 edits 0 elapsed 14.58\n"
+    },
+    {
+      "name": "matched",
+      "host": "soulkiller",
+      "input_sha256": "57e6d9e2e5c78739758592b2b5f95521a79185beee34a7c7a7ec7e1020326a17",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_control.cpp -o train; OMP_NUM_THREADS=70 ./train 15 22 0 3072 192 16 > matched-sk.txt; wc -l matched-sk.txt; sha256sum matched-sk.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\nIn file included from scripts/deletion_game_control.cpp:5:\nscripts/deletion_game_train.cpp: In function ‘int original_training_main(int, char**)’:\nscripts/deletion_game_train.cpp:181:1: warning: control reaches end of non-void function [-Wreturn-type]\n  181 | }\n      | ^\nthreads 70 matched starts 24576 score batches per treatment per start 3072\n98304 matched-sk.txt\n4cbff41ceca26c8b3c83f56fdd6ab0051735ae0320dc94f0abfb44dd0ebe1352  matched-sk.txt\n5a79d20509113f8e5d0209768dd0330615c85241e66d5f9c30620666d93eedaf  train\nscripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\n"
+    },
+    {
+      "name": "nuka",
+      "host": "nuka",
+      "input_sha256": "57e6d9e2e5c78739758592b2b5f95521a79185beee34a7c7a7ec7e1020326a17",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_control.cpp -o train; OMP_NUM_THREADS=14 ./train 15 22 3072 768 192 16 > matched-nk.txt; wc -l matched-nk.txt; sha256sum matched-nk.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\nIn file included from scripts/deletion_game_control.cpp:5:\nscripts/deletion_game_train.cpp: In function ‘int original_training_main(int, char**)’:\nscripts/deletion_game_train.cpp:181:1: warning: control reaches end of non-void function [-Wreturn-type]\n  181 | }\n      | ^\nthreads 14 matched starts 6144 score batches per treatment per start 3072\n24576 matched-nk.txt\nd0db0797222e552121300e696097e96eef2dd12792443508db5f5544bb6e55b8  matched-nk.txt\nc87f5088017677578fdd98aeb5c9b1676179b54e6cf7736b54b99638ae04f943  train\nscripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\n"
+    },
+    {
+      "name": "jellyfin",
+      "host": "jellyfin",
+      "input_sha256": "57e6d9e2e5c78739758592b2b5f95521a79185beee34a7c7a7ec7e1020326a17",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_control.cpp -o train; OMP_NUM_THREADS=12 ./train 15 22 3840 256 192 16 > matched-jf.txt; wc -l matched-jf.txt; sha256sum matched-jf.txt train; sha256sum -c inputs.sha256",
+      "output": "scripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\nIn file included from scripts/deletion_game_control.cpp:5:\nscripts/deletion_game_train.cpp: In function ‘int original_training_main(int, char**)’:\nscripts/deletion_game_train.cpp:181:1: warning: control reaches end of non-void function [-Wreturn-type]\n  181 | }\n      | ^\nthreads 12 matched starts 2048 score batches per treatment per start 3072\n8192 matched-jf.txt\n22a1637879f2d900378ba053744a21d4c8194332f866b19636fa38098b184505  matched-jf.txt\nc87f5088017677578fdd98aeb5c9b1676179b54e6cf7736b54b99638ae04f943  train\nscripts/deletion_game_train.cpp: OK\nscripts/deletion_game_control.cpp: OK\n"
+    },
+    {
+      "name": "rescore",
+      "host": "soulkiller",
+      "input_sha256": "c92fad5967928acf4cc5abee1a061fed6abafa72e3e08200553f5ed73311c851",
+      "status": 0,
+      "command": "set -eC; g++ -std=c++17 -Wall -Wextra -fopenmp -O3 -march=native scripts/deletion_game_rescore.cpp -o check; OMP_NUM_THREADS=64 ./check < all.txt; sha256sum -c inputs.sha256; sha256sum check",
+      "output": "checked 131072 exact scores over 68451041280 spin pairs\nscripts/deletion_game_rescore.cpp: OK\nall.txt: OK\ndd8ae64b3b86d8d3c5641b44cbff6d865d670a6565255bc9beadc5ad5e5b2629  check\n"
+    },
+    {
+      "name": "panel1",
+      "host": "soulkiller",
+      "input_sha256": "7cb348d1c2d524d21cc41e4fc84165a4333ab342f64f32aa16f6c1547e7a192f",
+      "status": 0,
+      "command": "python3 -B scripts/deletion_game_panel.py --matched panel.txt --out data --reps 1024",
+      "output": "played 15 512 elapsed 5.9\nplayed 15 1024 elapsed 11.1\nplayed 15 1536 elapsed 16.3\nplayed 15 2048 elapsed 21.5\nplayed 16 512 elapsed 30.4\nplayed 16 1024 elapsed 38.9\nplayed 16 1536 elapsed 47.3\nplayed 16 2048 elapsed 55.7\nplayed 17 512 elapsed 83.4\nplayed 17 1024 elapsed 110.1\nplayed 17 1536 elapsed 137.0\nplayed 17 2048 elapsed 163.8\nplayed 18 512 elapsed 194.5\nplayed 18 1024 elapsed 224.1\nplayed 18 1536 elapsed 254.1\nplayed 18 2048 elapsed 284.7\nplayed 19 512 elapsed 342.5\nplayed 19 1024 elapsed 399.8\nplayed 19 1536 elapsed 456.8\nplayed 19 2048 elapsed 513.4\nplayed 20 512 elapsed 595.4\nplayed 20 1024 elapsed 677.3\nplayed 20 1536 elapsed 757.8\nplayed 20 2048 elapsed 838.2\nplayed 21 512 elapsed 1051.3\nplayed 21 1024 elapsed 1264.7\nplayed 21 1536 elapsed 1477.1\nplayed 21 2048 elapsed 1686.9\nplayed 22 512 elapsed 1899.8\nplayed 22 1024 elapsed 2109.4\nplayed 22 1536 elapsed 2320.4\nplayed 22 2048 elapsed 2530.6\n"
+    },
+    {
+      "name": "fresh",
+      "host": "soulkiller",
+      "input_sha256": "5b230e7f0f2c112944d4c8e3e0850dc7a7cf80bcb0902f21b91897ab4f53a5f6",
+      "status": 0,
+      "command": "python3 -B scripts/deletion_game_fresh.py --matched first.txt --out data",
+      "output": "played 15 1024 elapsed 12.3\nplayed 16 1024 elapsed 29.5\nplayed 17 1024 elapsed 84.1\nplayed 18 1024 elapsed 145.2\nplayed 19 1024 elapsed 260.6\nplayed 20 1024 elapsed 423.5\nplayed 21 1024 elapsed 849.8\nplayed 22 1024 elapsed 1269.0\n"
+    },
+    {
+      "name": "shells_nuka",
+      "host": "nuka",
+      "input_sha256": "85d5563e4d5c01261137df68d2288e4c1c0088e7f90b7cd3f208851beb1e8298",
+      "status": 0,
+      "command": "set -eC; cd <stage>; sha256sum -c inputs.sha256; sha256sum inputs.sha256; g++ -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra scripts/deletion_game_shells.cpp -o shells; OMP_NUM_THREADS=14 ./shells next.txt 21 22 > nuka.txt; sha256sum -c inputs.sha256; wc -l nuka.txt; sha256sum nuka.txt shells",
+      "output": "scripts/deletion_game_shells.cpp: OK\nnext.txt: OK\n85d5563e4d5c01261137df68d2288e4c1c0088e7f90b7cd3f208851beb1e8298  inputs.sha256\nscripts/deletion_game_shells.cpp: OK\nnext.txt: OK\n2048 nuka.txt\na43b9c11effd1288a35e68ef95a4e239cd0ff9523daae3cbc5b9123a58ae5632  nuka.txt\nb9cffde75c39918c7ef2402fad75cb15dcfbcbd1857793318336f63b16da8ca2  shells\n"
+    },
+    {
+      "name": "shells_jellyfin",
+      "host": "jellyfin",
+      "input_sha256": "85d5563e4d5c01261137df68d2288e4c1c0088e7f90b7cd3f208851beb1e8298",
+      "status": 0,
+      "command": "set -eC; cd <stage>; sha256sum -c inputs.sha256; sha256sum inputs.sha256; g++ -std=c++17 -O3 -march=native -fopenmp -Wall -Wextra scripts/deletion_game_shells.cpp -o shells; OMP_NUM_THREADS=12 ./shells next.txt 15 20 > jellyfin.txt; sha256sum -c inputs.sha256; wc -l jellyfin.txt; sha256sum jellyfin.txt shells",
+      "output": "scripts/deletion_game_shells.cpp: OK\nnext.txt: OK\n85d5563e4d5c01261137df68d2288e4c1c0088e7f90b7cd3f208851beb1e8298  inputs.sha256\nscripts/deletion_game_shells.cpp: OK\nnext.txt: OK\n6144 jellyfin.txt\n75bc0dd90f31d94a3334feeeffc28c16185a0397ebafc612f24fee9da7371074  jellyfin.txt\nb9cffde75c39918c7ef2402fad75cb15dcfbcbd1857793318336f63b16da8ca2  shells\n"
+    },
+    {
+      "name": "bank",
+      "host": "soulkiller",
+      "input_sha256": "0f55539b0962270fa4eb0cd2bfdbe84e69118ae0c16db7a3ff8af3024dbd5360",
+      "status": 0,
+      "command": "set -eC; python3 -B scripts/deletion_game_bank.py > bank.txt; wc -l bank.txt; sha256sum bank.txt; sha256sum -c inputs.sha256",
+      "output": "18 bank.txt\n9badeedc1dec3d5a09b1bec6d8798c513d4503e9da6e5d79890b4c1674ccf2be  bank.txt\nscripts/deletion_game_bank.py: OK\nscripts/deletion_game_common.py: OK\nscripts/paley_structural_lift_family.py: OK\nevidence/K15_exact_minimizer_20260911.json: OK\nevidence/m16_phi30_witness_20260911.json: OK\nevidence/m19_phi39_witness_20260911.json: OK\nevidence/original_mo_broad_campaign_20260906/cpu_campaign.tar.gz: OK\nevidence/original_mo_broad_campaign_20260906/nuka_campaign.tar.gz: OK\n"
+    },
+    {
+      "name": "large",
+      "host": "soulkiller",
+      "input_sha256": "2e32ac48b4f5248ccddc95eea3d3fc6c31a2b78cfd6a0b381512cfc1c072620f",
+      "status": 0,
+      "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_large.cpp -o large; sha256sum large; mkdir data; OMP_NUM_THREADS=76 ./large bank.txt 15 32 1 data; sha256sum -c inputs.sha256; sha256sum data/* > outputs.sha256; sha256sum outputs.sha256",
+      "output": "scripts/deletion_game_large.cpp: OK\nbank.txt: OK\n7c11cee80a75ad5fc7e2bc939efd23e5bb5539b9f5697fac52f214f7aaef29e2  large\nn 15 rate 1 trials 32768 del 0 seq 0 joint 0 time 43313.6\nn 15 rate 4 trials 32768 del 14 seq 1288 joint 1288 time 43314\nn 16 rate 1 trials 32768 del 15 seq 1590 joint 1590 time 43314.5\nn 16 rate 4 trials 32768 del 15 seq 1590 joint 363 time 43315\nn 17 rate 1 trials 32768 del 1 seq 121 joint 121 time 43315.6\nn 17 rate 4 trials 32768 del 6 seq 726 joint 726 time 43316.2\nn 18 rate 1 trials 32768 del 10 seq 1370 joint 1370 time 43317.1\nn 18 rate 4 trials 32768 del 13 seq 1781 joint 1781 time 43317.9\nn 19 rate 1 trials 32768 del 0 seq 0 joint 0 time 43319.3\nn 19 rate 4 trials 32768 del 0 seq 0 joint 0 time 43320.6\nn 20 rate 1 trials 32768 del 8 seq 1376 joint 1376 time 43322.9\nn 20 rate 4 trials 32768 del 13 seq 2236 joint 2236 time 43325\nn 21 rate 1 trials 32768 del 17 seq 3247 joint 3247 time 43329\nn 21 rate 4 trials 32768 del 17 seq 3247 joint 3247 time 43332.7\nn 22 rate 1 trials 32768 del 5 seq 1055 joint 1055 time 43339.5\nn 22 rate 4 trials 32768 del 20 seq 4220 joint 4220 time 43346.1\nn 23 rate 1 trials 32768 del 7 seq 1624 joint 1624 time 43358.8\nn 23 rate 4 trials 32768 del 11 seq 2552 joint 2552 time 43371.3\nn 24 rate 1 trials 16384 del 10 seq 2540 joint 2540 time 43383.4\nn 24 rate 4 trials 16384 del 7 seq 1778 joint 1778 time 43395.4\nn 25 rate 1 trials 16384 del 14 seq 3878 joint 3878 time 43419.1\nn 25 rate 4 trials 16384 del 20 seq 5540 joint 5540 time 43442.7\nn 26 rate 1 trials 16384 del 22 seq 6622 joint 6622 time 43490.5\nn 26 rate 4 trials 16384 del 21 seq 6321 joint 6321 time 43537.2\nn 27 rate 1 trials 8192 del 14 seq 4564 joint 4564 time 43584.6\nn 27 rate 4 trials 8192 del 23 seq 7498 joint 7498 time 43631.3\nn 28 rate 1 trials 8192 del 19 seq 6688 joint 6688 time 43724.5\nn 28 rate 4 trials 8192 del 10 seq 3520 joint 3520 time 43818.4\nn 29 rate 1 trials 8192 del 11 seq 4169 joint 4169 time 44006.3\nn 29 rate 4 trials 8192 del 25 seq 9475 joint 9475 time 44194\nn 30 rate 1 trials 4096 del 8 seq 3256 joint 3256 time 44381\nn 30 rate 4 trials 4096 del 21 seq 8547 joint 8547 time 44566.8\nn 31 rate 1 trials 4096 del 0 seq 0 joint 0 time 44939.6\nn 31 rate 4 trials 4096 del 30 seq 13080 joint 13080 time 45315.1\nn 32 rate 1 trials 4096 del 6 seq 2796 joint 2796 time 46074.3\nn 32 rate 4 trials 4096 del 11 seq 5126 joint 5126 time 46814.1\nscripts/deletion_game_large.cpp: OK\nbank.txt: OK\n5ee0e3d669ed89e270b810314f54c7546681b18a61796a20750830284e9d1126  outputs.sha256\n"
+    }
+  ]
+}

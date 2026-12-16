@@ -2,6 +2,28 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — What the games rule out
+
+Read [the measured laws and exact example](evidence/deletion_game_20261215/).
+All runs through order 32 finished. Reuse the shell polynomials and
+the held-out data. A different random seed alone gives no new implication.
+At order ten the best first pair cannot participate in any shortest
+repair. In the larger paired search, the only selected edit at
+$1/64$ is a symmetry. After seeing the noise a player can often
+choose a better vertex, but this biases the remaining board.
+
+**Next comparison.** The [counting draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothing-at-the-scale-of-one-deletion)
+allows the unnormalized log sum at the same temperature $T=n^{1/7}$
+on both orders. Try to prove the [saving below](#next-estimate-to-try)
+at its exact minimum, allowing coordinated survivor edits fixed
+before the noise. The [sparse estimate](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
+controls changes under a short list of edits but does not control
+full deletion. For the weighted variant use [the floor comparison
+(7)](evidence/NOTE_2026-12-16_ROW_SWITCHES.md#3-which-laws-approach-the-original-question).
+It needs the initial slope or the distribution of actual switches.
+Section 4 explains the obstruction to an estimate for every possible
+switch based on the weight law alone.
+
 ## 2026-12-15 — Testing the cost of an extension at a single order
 
 [The transfer draft](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)

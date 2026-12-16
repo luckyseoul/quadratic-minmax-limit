@@ -1,0 +1,249 @@
+{
+  "q": [
+    1,
+    16
+  ],
+  "den": 22300745198530623141535718272648361505980416,
+  "groups": [
+    {
+      "root": 1752,
+      "deletion": 0,
+      "original_cost": 338702066780375821348357136480717954431721472,
+      "repairs": [
+        [
+          2,
+          18,
+          26,
+          34
+        ],
+        [
+          2,
+          23,
+          26,
+          30
+        ],
+        [
+          4,
+          13,
+          26,
+          28
+        ],
+        [
+          4,
+          13,
+          27,
+          29
+        ],
+        [
+          4,
+          24,
+          26,
+          31
+        ],
+        [
+          4,
+          24,
+          30,
+          32
+        ],
+        [
+          8,
+          20,
+          28,
+          35
+        ],
+        [
+          8,
+          25,
+          28,
+          34
+        ],
+        [
+          13,
+          17,
+          28,
+          31
+        ],
+        [
+          13,
+          17,
+          33,
+          35
+        ]
+      ],
+      "prefixes": [
+        {
+          "size": 1,
+          "tested": 36,
+          "extendible": 20,
+          "optimal": 2,
+          "optimal_and_extendible": 2,
+          "strictly_ahead": 0,
+          "tied_for_first_extendible": 2,
+          "rank_interval": [
+            1,
+            2
+          ],
+          "improving": 0,
+          "improving_and_extendible": 0,
+          "best_cost": 346248319233842491348672067775546956142731264,
+          "best_extendible_cost": 346248319233842491348672067775546956142731264
+        },
+        {
+          "size": 2,
+          "tested": 630,
+          "extendible": 53,
+          "optimal": 1,
+          "optimal_and_extendible": 0,
+          "strictly_ahead": 1,
+          "tied_for_first_extendible": 14,
+          "rank_interval": [
+            2,
+            15
+          ],
+          "improving": 33,
+          "improving_and_extendible": 20,
+          "best_cost": 335565839004031166541233171712176192725327872,
+          "best_extendible_cost": 336509808376795482896807259710201408233807872
+        },
+        {
+          "size": 3,
+          "tested": 7140,
+          "extendible": 40,
+          "optimal": 16,
+          "optimal_and_extendible": 0,
+          "strictly_ahead": 84,
+          "tied_for_first_extendible": 40,
+          "rank_interval": [
+            85,
+            124
+          ],
+          "improving": 0,
+          "improving_and_extendible": 0,
+          "best_cost": 342786516781008918910476871331064335679217664,
+          "best_extendible_cost": 346782395602620819499496727476926291094134784
+        }
+      ]
+    },
+    {
+      "root": 1215,
+      "deletion": 5,
+      "original_cost": 338702066780375821348357136480717954431721472,
+      "repairs": [
+        [
+          0,
+          1,
+          11,
+          19
+        ],
+        [
+          0,
+          8,
+          11,
+          18
+        ],
+        [
+          0,
+          10,
+          27,
+          30
+        ],
+        [
+          0,
+          21,
+          29,
+          30
+        ],
+        [
+          1,
+          8,
+          14,
+          19
+        ],
+        [
+          1,
+          15,
+          25,
+          35
+        ],
+        [
+          1,
+          21,
+          23,
+          35
+        ],
+        [
+          2,
+          3,
+          11,
+          19
+        ],
+        [
+          9,
+          10,
+          11,
+          18
+        ],
+        [
+          14,
+          15,
+          16,
+          19
+        ]
+      ],
+      "prefixes": [
+        {
+          "size": 1,
+          "tested": 36,
+          "extendible": 20,
+          "optimal": 2,
+          "optimal_and_extendible": 2,
+          "strictly_ahead": 0,
+          "tied_for_first_extendible": 2,
+          "rank_interval": [
+            1,
+            2
+          ],
+          "improving": 0,
+          "improving_and_extendible": 0,
+          "best_cost": 346248319233842491348672067775546956142731264,
+          "best_extendible_cost": 346248319233842491348672067775546956142731264
+        },
+        {
+          "size": 2,
+          "tested": 630,
+          "extendible": 53,
+          "optimal": 1,
+          "optimal_and_extendible": 0,
+          "strictly_ahead": 1,
+          "tied_for_first_extendible": 14,
+          "rank_interval": [
+            2,
+            15
+          ],
+          "improving": 33,
+          "improving_and_extendible": 20,
+          "best_cost": 335565839004031166541233171712176192725327872,
+          "best_extendible_cost": 336509808376795482896807259710201408233807872
+        },
+        {
+          "size": 3,
+          "tested": 7140,
+          "extendible": 40,
+          "optimal": 16,
+          "optimal_and_extendible": 0,
+          "strictly_ahead": 84,
+          "tied_for_first_extendible": 40,
+          "rank_interval": [
+            85,
+            124
+          ],
+          "improving": 0,
+          "improving_and_extendible": 0,
+          "best_cost": 342786516781008918910476871331064335679217664,
+          "best_extendible_cost": 346782395602620819499496727476926291094134784
+        }
+      ]
+    }
+  ]
+}

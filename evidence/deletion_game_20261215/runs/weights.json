@@ -1,0 +1,8 @@
+{
+  "name": "weights",
+  "host": "soulkiller",
+  "input_sha256": "2f5d954aaaf5ab4613ee137bf7e4db47fdd3a91343a70a92951ed0543b8722d9",
+  "status": 0,
+  "command": "set -eC; sha256sum -c inputs.sha256; g++ -std=c++17 -O3 -march=native -Wall -Wextra -fopenmp scripts/deletion_game_weights.cpp -o weights; sha256sum weights; mkdir data; OMP_NUM_THREADS=72 ./weights bank.txt 15 26 1 data; sha256sum -c inputs.sha256; sha256sum data/* > outputs.sha256; sha256sum outputs.sha256",
+  "output": "scripts/deletion_game_weights.cpp: OK\nbank.txt: OK\naf7e43e09db25fa07a7ed2287c534ff77ac5dbf35b589a5faec22079ea57a8ca  weights\ncompleted 15 16384 triples 48589.6\ncompleted 16 16384 triples 48589.9\ncompleted 17 16384 triples 48590.3\ncompleted 18 16384 triples 48591.3\ncompleted 19 16384 triples 48593.4\ncompleted 20 16384 triples 48598\ncompleted 21 8192 triples 48601.9\ncompleted 22 8192 triples 48610.4\ncompleted 23 4096 triples 48620.1\ncompleted 24 4096 triples 48641.6\ncompleted 25 2048 triples 48659.5\ncompleted 26 2048 triples 48699.1\nscripts/deletion_game_weights.cpp: OK\nbank.txt: OK\n5a77de9b8b5edfc3ca9d1c8cccab8153953adecf72a3ecb91208702210218b68  outputs.sha256\n"
+}

@@ -21,6 +21,75 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Rare reversals, 16 December.** A [new proof draft](evidence/NOTE_2026-12-16_RARE_EDGES.md)
+addresses the missing $1/\sqrt q$ factor below by counting the flipped
+edges incident to the exceptional vertices. The partition may depend
+on the board. The counting argument and its consequences for pricing
+several edits are next for verification.
+
+**Deletion games, 16 December.** The [experiment record](evidence/deletion_game_20261215/)
+starts from §5 of [flip transfer](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md#at-zero-noise)
+at `d2dedc927bc247b4b9e1ac8cb04ee687a101798d`. It tests the loss on
+one fixed deletion and the value of coordinated changes. Held-out
+averages are conditional on the supplied templates. Hindsight
+overstates the saving. At order ten an exact calculation makes the
+failure of greedy repair concrete. On the entire interval
+$[31/512,33/512]$ every first change worsens the expected score,
+and four changes are necessary and sufficient. At $1/16$ the best
+pair never lies inside such a four. The paired search in the larger
+games also selected a symmetry at order 16. Check switching equivalence
+before spending new samples on a small apparent gain.
+
+The [manifest](evidence/deletion_game_20261215/SHA256SUMS) for 239
+public records has SHA-256
+`93f87a76ae32ba03d1630d26cec5e7fbb9fbfac28c7ba7f0447cbe632ffe3ac1`.
+The [interval](evidence/deletion_game_20261215/exact/interval.json),
+[ranks](evidence/deletion_game_20261215/exact/prefixes.json),
+[large boards](evidence/deletion_game_20261215/summary/large.json) and
+[pair search](evidence/deletion_game_20261215/summary/pairs.json)
+have respective SHA-256 digests
+`6c72b89df3904efc0a7e4436db95263188a4a017af6b678c360e6a9c524f48fd`,
+`7c3a748744c8ef6a613b8d44b1f6e3f32480f7f924339875d8a5e44c6df0a91e`,
+`0c612d8c7c69d9f629b84d6c43ea67033c8110c8b378a1fed30592c6d4364d63` and
+`a2a501729c0f63a4feceb642047a63928de0697550caa36c3b7ba0813182236c`.
+
+**Changing the winning response, 16 December.** At breakpoints $t$
+in the weight of the deleted vertex the [new identity (1)](evidence/NOTE_2026-12-16_ROW_SWITCHES.md)
+splits the slope jump between the cost of responding again and the
+full deficit of the surviving response. [Paired trials](evidence/deletion_game_20261215/summary/weights.json)
+show that removing exact ties moves substantial recovery into rapid
+switches. For a Pareto law (5) isolates what is left at its lower
+endpoint. Bounding every possible switch separately via (3) would
+force growth of at least order $n^{7/4}$. Use information about
+the actual switches at a minimizing template or compare one
+coordinated edit. The [inputs](evidence/deletion_game_20261215/checks/inputs.json)
+and [61 checks](evidence/deletion_game_20261215/checks/result.json)
+have SHA-256 digests
+`b9bc4dee9372c11939198a38365828c766402fb5d1a49242fee7c203fb5af560` and
+`ed70b80feb79acd7e5642a84121b3cfdf1ff50c7c34a8aa189a0385487220e00`.
+
+**Counting and locating contenders, 16 December.** Exposing the
+edges inside a shattered set gives [a bound on the expected
+count](evidence/NOTE_2026-12-16_NEAR_WINNERS.md), even with an
+independent potential. The entropy estimate of 15 December alone
+did not put smoothing below the single-step error. Equation (7)
+now permits the smooth minimum itself. [Refreshing just two rows](evidence/NOTE_2026-12-16_COMMON_COORDINATES.md)
+gives a common set of exceptional vertices for all deficit-$D$
+contenders. [Thinning the tests](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
+improves the dependence on $q$ to $1/q$. Four independent sparse
+rows keep the earlier fields independent of the next support.
+The stronger $1/\sqrt q$ factor for growing deficits required a new argument.
+At fixed rate even that would not control full deletions at the
+critical $\sqrt n$ scale. Next use [the smooth comparison](HANDOFF.md#next-estimate-to-try)
+with a fixed survivor. The [first inputs](evidence/near_winners_20261216/inputs.json)
+and [60 checks](evidence/near_winners_20261216/result.json) have SHA-256
+`be6e330ef9cf50544cfd67989ded2cb862c9da5a076e5586e32c737de5d857dd` and
+`412c9723aaf5e0a824a0d2fbc793185f12d3397beebb712b9c321aebfa890332`.
+The [sparse inputs](evidence/sparse_coordinates_20261216/inputs.json)
+and [26 checks](evidence/sparse_coordinates_20261216/result.json) have
+`5fdc867879d2509cf1ba4bef202648d60cb3d4d41e161e91e8f865f7f9a30dc6` and
+`ab95a8da03a0bf55aca56ea8a7521e12e6dc097d8bcb8a5769949f5b6dd41e17`.
+
 **From additive changes to genuine flips, 15 December.** After
 `15d0107f57659dace2e62487028f345730c2d100` the
 [transfer argument](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)
@@ -410,6 +479,22 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The two extension drafts and the [one-page map](GOAL.md) reached
+`main` through `d2dedc927bc247b4b9e1ac8cb04ee687a101798d`.
+The two [log entries](#live-comparison) include the input and result
+hashes from 51 and 47 focused checks on Soulkiller. The outstanding
+comparison is the normalized saving after reoptimizing the spins.
+The full worktree and Git archives were compared against their
+sources and the bundle verified for all 16 refs, including the three
+worktree heads. The snapshot covers the above SHA on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261215T222040Z-d2dedc927bc2-fair-extensions-and-old-edge-flips.R9HFQm`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`14fb340f4da15516573a51a9c2d4ea06559f02d96919e5fd6370f77f1e399467` and
+`08eb51d6db8a6260b3dc8e6fb56b024c5842a1b0d560834ac44ff2f515557e72`.
+This receipt entry was added after verification.
+
+## Earlier major checkpoint
 
 The [extension](evidence/NOTE_2026-12-15_NOISY_EXTENSION.md),
 [spin agreement](evidence/NOTE_2026-12-15_SPIN_AGREEMENT.md) and
