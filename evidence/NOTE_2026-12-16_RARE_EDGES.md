@@ -177,3 +177,65 @@ affected fraction tends to zero in probability. The exceptional set
 can depend on the realized noise. This gives neither a preselected
 edit nor an estimate on the recovery for a full deletion at the
 critical deficit scale.
+
+## 5. One list of prices for all edits fixed before the noise
+
+Write $P(A)=\mathbb E\Phi(B)$ and $A^S$ for reversing the signs
+on $S$. A positive saving is good for the minimizing player. Put
+$$
+ G_A(S)=P(A)-P(A^S),\quad p_e=G_A(\{e\}),\qquad
+ w_e=2\mathbb E[B_e y_e^*],
+$$
+where $y^*$ is the maximizing **signed** product vector for $\Phi(B)$.
+These are deterministic numbers for a given template. The signed
+version of (1) holds as well, since a change of orientation alone
+costs $O((D+1)/\sqrt{nq})$ in probability. For **every** set $S$
+of $r$ distinct edges,
+$$
+ \begin{aligned}
+ 0 &\le \sum_{e\in S}w_e-G_A(S)
+                 \le C r(r+1)/\sqrt{nq},\\
+ -C r(r+1)/\sqrt{nq}
+   &\le G_A(S)-\sum_{e\in S}p_e \le C r/\sqrt{nq}.                  \tag{6}
+ \end{aligned}
+$$
+In particular the bound on how much better a group can be than
+its individual prices is **linear** in its size.
+
+**Proof.** Couple by using the same flips on both templates. The new
+board is $B^S$. Test the old winner there for the first lower bound.
+For a new winner $y'$ the increase above this test score is
+$$
+ B\cdot(y'-y^*)+2\sum_{e\in S}B_e(y_e^*-y'_e)
+          \le4\sum_{e\in S}\mathbf1_{\{y'_e\ne y_e^*\}}.
+$$
+The old deficit of $y'$ is at most $4r$. Apply (1) with that
+deficit at each specified edge and take expectations. For the
+second line subtract the first line for $S$ from the sum of the
+same bounds for its singletons, keeping the signs of the errors.
+In particular the **upper** bound there uses (1) only at deficit
+four. The law used in (1) is the original one at $A$ throughout.
+A choice depending on a realized board cannot be substituted for $S$.
+
+**Two uses for deletion.** Apply (6) on any order-$n$ survivor chosen
+in advance, at fixed $q\gt0$.
+
+* If no individual improvement exists, a saving of at least
+  $\epsilon\sqrt n$ requires $\Omega_{q,\epsilon}(n)$ changes.
+  More generally the sum of the largest $r$ positive prices (pad
+  with zeros) bounds all savings using at most $r$ changes, up
+  to $O_q(r/\sqrt n)$. This error fits the
+  [deletion allowance](../GOAL.md) up to $r=O_q(n/\log^2 n)$.
+* Choose the edges with those positive prices, keeping at most $r$,
+  and make the changes **together**, without updating the prices.
+  The saving is within $O_q(r(r+1)/\sqrt n)$ of the best allowed
+  saving by the two sides of (6). Thus up to
+  $r=O_q(\sqrt n/\log n)$ this rule loses at most the deletion
+  allowance. A proof with that many edits would only have to
+  exhibit a sufficient sum of single prices.
+
+The [order-ten example](deletion_game_20261215/README.md#an-exact-four-edit-barrier)
+excludes an exact rule of this kind with zero error. The estimates
+above do not assert that a short edit list suffices at the exact
+minima. At fixed $q$ changes on the scale of $n$ can still have
+a total interaction of order $\sqrt n$ even in the upper bound.

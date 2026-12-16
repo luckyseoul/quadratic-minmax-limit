@@ -25,10 +25,14 @@ the [counting draft](evidence/NOTE_2026-12-16_NEAR_WINNERS.md)
 bounds the log of the expected number of deficit-$D$ contenders by
 $O_q(\log^2 n+D^{2/3}\log n)$. Smoothing the maximum at temperature
 $n^{1/7}$ fits inside the allowed single-deletion error. The
-[two-row argument](evidence/NOTE_2026-12-16_COMMON_COORDINATES.md)
-and its [sparse version](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
-give a common exceptional set of mean size $O((D+1)\sqrt n/q)$.
-Both estimates allow substantial recovery at deficit $D\asymp\sqrt n$.
+[two-row argument](evidence/NOTE_2026-12-16_COMMON_COORDINATES.md),
+[sparse comparison](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
+and [rare-edge count](evidence/NOTE_2026-12-16_RARE_EDGES.md)
+give a common exceptional set of mean size $O((D+1)\sqrt{n/q})$.
+At fixed $q$, if no single edit helps on a chosen survivor, a
+saving of $\epsilon\sqrt n$ takes at least $c_{q,\epsilon}n$ edits
+fixed before the noise. These bounds still allow substantial
+recovery at deficit $D\asymp\sqrt n$.
 
 **Transfer to a single order, pending review.** For $t=o(n)$
 [the new comparison (2)](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md)

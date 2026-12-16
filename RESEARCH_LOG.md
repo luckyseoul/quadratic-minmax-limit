@@ -21,11 +21,23 @@ updated in place as evidence changes.
 
 ## Live comparison
 
-**Rare reversals, 16 December.** A [new proof draft](evidence/NOTE_2026-12-16_RARE_EDGES.md)
-addresses the missing $1/\sqrt q$ factor below by counting the flipped
-edges incident to the exceptional vertices. The partition may depend
-on the board. The counting argument and its consequences for pricing
-several edits are next for verification.
+**Rare reversals and group savings, 16 December.** The
+[proof draft](evidence/NOTE_2026-12-16_RARE_EDGES.md) gives a
+$1/\sqrt q$ factor in the exceptional set bound below. This supersedes
+§3 of the sparse draft. Counting the rare edges incident to the
+exceptional vertices cancels the cost of changing the noise law.
+The partition may depend on the board. The new [pricing inequality
+(6)](evidence/NOTE_2026-12-16_RARE_EDGES.md#5-one-list-of-prices-for-all-edits-fixed-before-the-noise)
+bounds the extra saving from $r$ coordinated edits above the sum of
+their individual savings by $O_q(r/\sqrt n)$. The reverse error
+has an extra factor of order $r$. Check whether the survivor has
+enough individual gains, or whether a change involving order $n$
+edges can exploit their interactions. The [inputs](evidence/rare_edges_20261216/inputs.json)
+and [52 checks](evidence/rare_edges_20261216/result.json) have SHA-256
+`b5af79ef08b04c72a3c66cc31464fec60017cd925c82938f8af3ae0bb489fd29` and
+`6e69698307e56a5c43e21ffc85498531c7b189c69f228023d7f2b701ae88b14d`.
+These finite tests cover the reversal, degree, amplitude and pricing
+steps. The all-orders conclusions await independent review.
 
 **Deletion games, 16 December.** The [experiment record](evidence/deletion_game_20261215/)
 starts from §5 of [flip transfer](evidence/NOTE_2026-12-15_FLIP_TRANSFER.md#at-zero-noise)
@@ -479,6 +491,24 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The [game experiments](evidence/deletion_game_20261215/) and the
+initial drafts on contenders reached `main` at
+`753e05f900129f8fb476510b50fb18d4d8e24a16`. The [log above](#live-comparison)
+records the public data and check hashes. All 46 plotted data
+markers agree with the exact and sampled tables. The full worktree
+including 36 local pilot arrays and both Git metadata archives were
+compared against the sources. The all-ref bundle verified with 16
+refs. The backup covers the above SHA on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261216T032015Z-753e05f90012-deletion-game-bank-and-spin-agreement.zRbf6q`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`b22e21c3542004bec10054c38f6d8260268b2560c1d6b6d97f5eedd84b8ab410` and
+`dd71cd9fe89eec39308f2811529ca9cd98c4b06030d3eafb63d4d562d0e59d59`.
+The pricing argument and its checks came after this backup. The
+remaining target is a fixed survivor with the required expected
+saving at an exact noisy minimum.
+
+## December 15 extension checkpoint
 
 The two extension drafts and the [one-page map](GOAL.md) reached
 `main` through `d2dedc927bc247b4b9e1ac8cb04ee687a101798d`.

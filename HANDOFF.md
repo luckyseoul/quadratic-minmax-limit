@@ -12,11 +12,18 @@ repair. In the larger paired search, the only selected edit at
 $1/64$ is a symmetry. After seeing the noise a player can often
 choose a better vertex, but this biases the remaining board.
 
+The [rare-edge proof, (6)](evidence/NOTE_2026-12-16_RARE_EDGES.md#5-one-list-of-prices-for-all-edits-fixed-before-the-noise)
+limits the gain from combining $r$ edits above their single savings
+to $O_q(r/\sqrt n)$ on any fixed survivor. For a repair based on
+$o(n)$ edits, any gain of order $\sqrt n$ must already be visible
+in the single savings. Inspect the sum of their positive parts at
+a deletion from an exact minimum, allowing the vertex to be chosen.
+
 **Next comparison.** The [counting draft, (7)](evidence/NOTE_2026-12-16_NEAR_WINNERS.md#3-smoothing-at-the-scale-of-one-deletion)
 allows the unnormalized log sum at the same temperature $T=n^{1/7}$
 on both orders. Try to prove the [saving below](#next-estimate-to-try)
 at its exact minimum, allowing coordinated survivor edits fixed
-before the noise. The [sparse estimate](evidence/NOTE_2026-12-16_SPARSE_COORDINATES.md)
+before the noise. The [improved sparse estimate](evidence/NOTE_2026-12-16_RARE_EDGES.md)
 controls changes under a short list of edits but does not control
 full deletion. For the weighted variant use [the floor comparison
 (7)](evidence/NOTE_2026-12-16_ROW_SWITCHES.md#3-which-laws-approach-the-original-question).
