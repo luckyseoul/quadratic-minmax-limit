@@ -249,6 +249,15 @@ The player uses the information about which vertices survived to
 choose the spins. A designer could still exploit the signs to
 select an unusual set, or delete just one carefully chosen vertex.
 
+For a board with bounded normalized score, a [second draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
+goes further when $t$ grows and $t/N$ tends to zero. The best
+player gets the same limiting normalized score on a typical
+sample as on a board of independent fair signs. This happens
+even when the original board minimizes the score. The small
+block alone contributes on the scale $t^{3/2}$. Comparing
+nearby orders calls for a gain on the larger scale $t\sqrt N$,
+so the edges connecting the two parts still matter.
+
 ### Can we choose both halves to offset the random edges?
 
 Split $2m$ vertices into equal halves. Draw just the $m^2$ signs $B$

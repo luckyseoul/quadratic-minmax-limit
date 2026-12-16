@@ -78,6 +78,11 @@ in a modified comparison.
   of at most $76.3\%$ of any board gives an exponentially small
   chance of reaching normalized score $1/2$ or lower as the subset
   grows. The one-vertex choice lies outside this range.
+* For a [uniform growing block](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
+  of size $k=o(N)$ in a minimizing board, the typical optimum
+  matches the independent sign limit after normalization. Its
+  scale $k^{3/2}$ falls short of $k\sqrt N$. Keep the interaction
+  with the rest of the board.
 
 These recent arguments are drafts. The [reviewed bounds](CORE.md)
 locate the possible limits. [Building larger signings](README.md#can-we-build-up-from-a-good-order-instead)

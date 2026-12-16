@@ -2,6 +2,27 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — Paused after comparing sparse samples
+
+Read [the sparse sample draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
+and the [verification record](RESEARCH_LOG.md#live-comparison).
+The result compares the best player's score on a uniform small
+block with the independent signing limit $g$. It covers both
+orientations for any host of bounded normalized score. The
+proof needs independent review, especially (4), (7)–(9) and (12).
+The [49 finite tests](evidence/sparse_sample_universality_20261216/result.json)
+finished. No computation needs resuming.
+
+**Where to continue.** For a uniform growing $k=o(N)$ block,
+its own optimum has scale $k^{3/2}$. Relative to $k\sqrt N$ this
+loses a factor $\sqrt{k/N}$. Keep the interaction of the two
+parts and the change of winner on the complement. The [one
+deletion test](GOAL.md#one-deletion-that-would-suffice) specifies
+the needed coefficient and error for one sufficient approach.
+The fixed positive transfer attempt below discards too much
+of the gain. Avoid repeating that test or the sparse sample
+experiments without a new implication.
+
 ## 2026-12-16 — The player gains by seeing all rows
 
 [Equation (14)](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md#5-which-uniform-tests-fail)

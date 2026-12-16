@@ -1,5 +1,13 @@
 # Preserved research artifacts
 
+## 2026-12-16 sparse sample universality
+
+[Analytic draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md), [test source](tests/test_sparse_sample_universality.py),
+[staged hashes](evidence/sparse_sample_universality_20261216/inputs.json) and [49 checks](evidence/sparse_sample_universality_20261216/result.json)
+for skipping and restoring columns, penalized splits, the
+row change in the log partition, exceptional sets and the
+entropy estimate for sparse samples.
+
 ## 2026-12-16 observing the rows
 
 [Draft](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md), [test source](tests/test_gain_from_observing_rows.py),

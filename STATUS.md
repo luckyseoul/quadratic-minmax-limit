@@ -11,6 +11,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Sparse samples, pending review.** For any host with
+$\Phi(A)=O(N^{3/2})$ and a uniform $k$-set with $k\to\infty$
+and $k=o(N)$, [the draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
+gives convergence in mean absolute deviation of each normalized
+oriented maximum to the independent fair signing constant $g$.
+It also gives $m_N-m_{N-k}\ge(g-o(1))k^{3/2}$, smaller in order
+than $k\sqrt N$. [49 checks](evidence/sparse_sample_universality_20261216/result.json).
+
 **The value of observing the rows, pending review.** At fixed
 positive $h$ the [comparison in (7)](evidence/NOTE_2026-12-16_GAIN_FROM_OBSERVING_ROWS.md#3-a-strict-block-comparison)
 has a strict excess of order at least $t\sqrt n$ on the ordinary

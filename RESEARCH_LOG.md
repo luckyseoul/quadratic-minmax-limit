@@ -21,6 +21,43 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Sparse random samples, 16 December.** Pausing after the
+[comparison with independent signs](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md).
+The previous milestone was pushed and verified at
+`12bdf070b01b05887bce28cd838cd01389bb10fa`.
+The earlier small induced law estimate required $k^2=o(\log N)$.
+The masked strategy at larger sizes supplied a lower bound.
+The new argument compares the optimized score itself for all
+$k\to\infty$, $k=o(N)$ under $\Phi(A)=O(N^{3/2})$.
+
+For review, check (4) with the skipped columns restored **after**
+the probability bound. A fixed spin estimate cannot handle the
+choice after seeing the sample. The penalty in (7) controls
+large fields under the full tilted law in (9). After trimming
+the host by diagonal price, (11) pays for the exceptional
+vertices and (12) pays for adaptively changing the sample in
+the entropy argument. A planted clique in §6 prevents the
+corresponding exponential upper tail. No claim is made for the
+full optimized value at a positive sampling fraction.
+
+[49 finite checks](evidence/sparse_sample_universality_20261216/result.json) passed
+on Soulkiller with 12 CPU workers and unchanged staged inputs.
+The proof still needs independent review. SHA-256 for the draft,
+[test](tests/test_sparse_sample_universality.py), [input manifest](evidence/sparse_sample_universality_20261216/inputs.json)
+and result, respectively, is
+
+`a0c75da6fa04bf264b9966dcf1bf07609ac8bb53267a397e5a6ef4b64cf7ae9f`,
+`16b2c3e5626b9fcdb01100ad32cfa5e75f07c9b876136ed7ea2b2c217d977203`,
+`9f357828702a96ae9b89abd14a84d0589892728e97947cd4385148a64d873192`,
+`ce32080f2d5c665ee0ed9bebeae551e0c299580c29b917baff8a7f790abd87cb`.
+
+**Next implication.** The internal score of a typical block
+gives only $(g-o(1))k^{3/2}$ in (3). To reach the deletion
+criterion, control the interaction with the complement at
+scale $k\sqrt N$ after optimizing the surviving spins. Repeating
+the internal game on larger sparse samples cannot recover that
+factor.
+
 **Value of observing the block, 16 December.** Starting at
 `d50dfe78e123e1b5b11de7568f13aa3e291342ca` the first task was to
 test whether the new comparison could be sharp to the required
