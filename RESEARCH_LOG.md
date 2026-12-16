@@ -744,6 +744,19 @@ the vertex or a property specific to exact optimization.
 
 ## Last major checkpoint
 
+The [sparse sample draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
+and handoff were pushed and verified on `main` at
+`4d27fb63824a381ff2a490fe7639c75d73383181`. The full working tree and
+both Git metadata archives compared with the source, the
+16-ref history bundle verified and every checksum passed.
+The snapshot for this SHA is on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261216T174953Z-4d27fb63824a-sparse-sample-universality.3mSUgh`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`ebc71d3bdc6b5239e3f18dcf7b51872eac3919555f849f5559951e32244b0859` and
+`e8d73ce08cc2e1c0d5a49c63b8f07dffcaa95a3c264620957223b4375a9ae8ef`.
+
+## December 16 row comparison checkpoint
+
 The [cut comparison](evidence/NOTE_2026-12-16_CUT_COMPARISON.md),
 [marked deletion certificate](evidence/marked_row_20261216/) and
 [row remainder](evidence/NOTE_2026-12-16_ROW_REMAINDER.md)
