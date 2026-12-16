@@ -1,5 +1,15 @@
 # Preserved research artifacts
 
+## 2026-12-16 pressure radius and matching
+
+[Radius draft](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md),
+[matching draft](evidence/NOTE_2026-12-16_MATCHED_PRESSURE_COEFFICIENTS.md),
+[first zero](evidence/pressure_radius_20261216/),
+[seed](scripts/pressure_zero_seed.py), [interval checker](scripts/pressure_zero_certificate.py),
+[inputs](evidence/pressure_radius_20261216/inputs.sha256), [enclosure](evidence/pressure_radius_20261216/interval.json),
+[tests](tests/test_pressure_radius_and_matching.py),
+[test inputs](evidence/pressure_radius_20261216/checks/inputs.json) and [results](evidence/pressure_radius_20261216/checks/result.json).
+
 ## 2026-12-16 pressure coefficients
 
 [Draft](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md), [calculation](scripts/pressure_series.py),

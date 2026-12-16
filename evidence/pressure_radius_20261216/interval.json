@@ -1,0 +1,34 @@
+{
+  "absolute_tail_bound": "1e-60",
+  "bits": 384,
+  "convergence_proved": false,
+  "derivative_bound": 64,
+  "flint": "0.9.0",
+  "inner": {
+    "count": 1,
+    "grid_denominator": 1000000000000000000000000000000,
+    "imag_numerators": [
+      1851037955019316640035971968687,
+      1851037955019316640035971968688
+    ],
+    "maximum_depth": 7,
+    "pieces": 273,
+    "real_numerators": [
+      1723503033888471557697870786672,
+      1723503033888471557697870786673
+    ]
+  },
+  "outer": {
+    "count": 1,
+    "maximum_depth": 12,
+    "pieces": 1208,
+    "rectangle": [
+      "0",
+      "7/4",
+      "0",
+      "4"
+    ]
+  },
+  "python": "3.14.4",
+  "schema": "qml_first_pressure_zero_v1"
+}

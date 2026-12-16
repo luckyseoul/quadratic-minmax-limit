@@ -11,6 +11,12 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**Pressure radius, pending review.** The [finite radius](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md)
+is asymptotic to $1/\sqrt n$, with [first correction](evidence/pressure_radius_20261216/).
+A [second law](evidence/NOTE_2026-12-16_MATCHED_PRESSURE_COEFFICIENTS.md)
+can match a positive fraction of the coefficients up to order
+$n^2$ and change the pressure by a fixed amount. [40 checks](evidence/pressure_radius_20261216/checks/result.json).
+
 **Pressure coefficients, pending review.** For a smoothed choice
 of orientation, [each fixed Taylor coefficient](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md)
 converges, with exact polynomials in board size through degree 20.

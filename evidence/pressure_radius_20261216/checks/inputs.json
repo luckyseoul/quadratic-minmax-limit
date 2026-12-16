@@ -1,0 +1,11 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-16_MATCHED_PRESSURE_COEFFICIENTS.md": "85b9784ae885e9c8a6c7323098c6360c5924f9746790a9c66d5a1f1b23f5cb7c",
+  "evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md": "e01b97d8842555a9a888ff7a558575db3bc7f54f41555b98548268485da8f392",
+  "evidence/NOTE_2026-12-16_PRESSURE_SERIES.md": "0be369d7330eb7ee33a5b3bb6649ff96a16182dbbe2cc979f3874220507ff99c",
+  "evidence/pressure_radius_20261216/README.md": "9a1010ffe874975ff55b2af383f1c4f1bb8a5407cc55982716f8a74b9aa0a481",
+  "evidence/pressure_radius_20261216/interval.json": "468ce7d037937133d28fb2df3b456629a771b82a84f77f47ef3648b1929670c0",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/pressure_zero_certificate.py": "96d6ee1b0796c872592fd5185a9b0195d00cf03e4cd4f81b52cc006ac7527d4e",
+  "tests/test_pressure_radius_and_matching.py": "dfeb67632ec4980bd69f405c9b703927c6aaa26d17a5088c332f98d93e363991"
+}

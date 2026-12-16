@@ -2,6 +2,19 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-16 — Where the finite series stops
+
+The [first singularity](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md)
+is at distance $n^{-1/2}+a_*/n+o(1/n)$ with
+[$a_*\approx1.723503$](evidence/pressure_radius_20261216/).
+Review (5), (8) and the final loop. A [change of law](evidence/NOTE_2026-12-16_MATCHED_PRESSURE_COEFFICIENTS.md)
+can match $\delta n^2$ coefficients while changing the real
+pressure by more than one at $c=40$, even at exponentially
+small relative entropy. For a route to real values try the
+distribution of spectra under the exact tilted weights.
+Continuing the formal **limit** is a separate question from
+continuing the finite functions.
+
 ## 2026-12-16 — A pressure series with coefficient limits
 
 [The fixed-degree theorem](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md#2-a-polynomial-in-the-number-of-vertices)

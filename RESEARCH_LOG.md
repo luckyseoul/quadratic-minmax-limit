@@ -21,6 +21,42 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Radius and matching, 16 December.** The coefficient theorem was
+published at `b750bf3cc43a4da1da2784a340b5ac2ab7cb6f3e`.
+For fixed positive $d,\lambda$ the fair pressure has Taylor radius
+$n^{-1/2}+a_*/n+o(1/n)$. See [the proof](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md)
+and the [interval certificate](evidence/pressure_radius_20261216/).
+A leading eigenvalue close to one gives the only exceptional
+case in (4). In (5) its eigenvector forces a quartic integral.
+Inside the predicted disk, (8) and (9) control typical and
+exceptional signings separately. At a spin zero from the all-positive
+board, every affected term in (1) returns with exactly the same
+change around a loop. This handles arbitrary positive powers.
+[Matching](evidence/NOTE_2026-12-16_MATCHED_PRESSURE_COEFFICIENTS.md)
+rules out relying on even $\delta n^2$ exact coefficients and
+exponentially accurate relative entropy for a substitute law.
+Keep the full law on rare events. Neither result excludes a
+real limit near zero or at large arguments.
+
+The radius and matching drafts have SHA-256 digests
+`e01b97d8842555a9a888ff7a558575db3bc7f54f41555b98548268485da8f392` and
+`85b9784ae885e9c8a6c7323098c6360c5924f9746790a9c66d5a1f1b23f5cb7c`.
+The first seed from `python3 -B scripts/pressure_zero_seed.py`
+was $1.723503033888+1.851037955019\mathrm i$.
+On Soulkiller, `python -B scripts/pressure_zero_certificate.py interval.json`
+using python-flint 0.9.0 gave winding one on both rectangles.
+The [inputs](evidence/pressure_radius_20261216/inputs.sha256) and
+[output](evidence/pressure_radius_20261216/interval.json) have digests
+`adf1ad01ad45fd283814056d8bc75ee0a7e84c549dd4bdf5b4697c9b84eb6dbe` and
+`468ce7d037937133d28fb2df3b456629a771b82a84f77f47ef3648b1929670c0`.
+The [separate inputs](evidence/pressure_radius_20261216/checks/inputs.json) and
+[40 checks](evidence/pressure_radius_20261216/checks/result.json) on 24 CPU workers have digests
+`d54b8939ed63bfd11abaf4cc2d628e9df5a03d72c94016c638e1791a259407e4` and
+`0bbdd3b9940bb7714dfe6d9dc960df874f1d1db37c2e05b3e981825e1679c3ec`.
+The binomial tests use all spin counts through order 262144 for
+one all-positive board at each indicated order. These checks
+do not certify the asymptotic estimates.
+
 **Comparing pressure coefficients, 16 December.** Resumed from
 `34bf3f99651b6e58c09843f7e0f5e13bd54ede6e`.
 The [two-temperature expression](evidence/NOTE_2026-12-16_PRESSURE_SERIES.md)
