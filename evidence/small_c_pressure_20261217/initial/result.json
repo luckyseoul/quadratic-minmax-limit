@@ -1,0 +1,52 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 13,
+  "input_manifest_sha256": "a2231d50e6a4d00aca9ec18dcd2aa96d66698018f9bd03b94393d8d470934da4",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "38",
+        "--dist=load",
+        "tests/test_small_c_pressure.py"
+      ],
+      "exit_code": 1,
+      "seconds": 6.2056,
+      "started_utc": "2026-12-17T00:05:56.241786+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n........................................................................ [ 64%]\n....................F.....F.............                                 [100%]\n=================================== FAILURES ===================================\n_____________________ test_continuation_with_atom[1.0-0.1] _____________________\n[gw4] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_small_c_pressure.py:329: in test_continuation_with_atom\n    assert abs(integrate(lambda y, v: k*y/(w*v))+atom-1) < 5e-10\nE   assert 8.298055131916726e-09 < 5e-10\nE    +  where 8.298055131916726e-09 = abs(((0.33858563289116905 + 0.6614143754068862) - 1))\nE    +    where 0.33858563289116905 = <function test_continuation_with_atom.<locals>.integrate at 0x7602c82e0ca0>(<function test_continuation_with_atom.<locals>.<lambda> at 0x7602c82e0e00>)\n_____________________ test_continuation_with_atom[1.0-0.5] _____________________\n[gw28] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_small_c_pressure.py:329: in test_continuation_with_atom\n    assert abs(integrate(lambda y, v: k*y/(w*v))+atom-1) < 5e-10\nE   assert 9.874479678373405e-09 < 5e-10\nE    +  where 9.874479678373405e-09 = abs(((0.35505102572178243 + 0.6449489841526973) - 1))\nE    +    where 0.35505102572178243 = <function test_continuation_with_atom.<locals>.integrate at 0x7e2a5b7e8eb0>(<function test_continuation_with_atom.<locals>.<lambda> at 0x7e2a5b7e8e00>)\n=========================== short test summary info ============================\nFAILED tests/test_small_c_pressure.py::test_continuation_with_atom[1.0-0.1]\nFAILED tests/test_small_c_pressure.py::test_continuation_with_atom[1.0-0.5]\n2 failed, 110 passed in 5.87s\n",
+      "timeout": 150
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 38
+}

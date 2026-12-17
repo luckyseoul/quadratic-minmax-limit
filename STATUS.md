@@ -1,6 +1,6 @@
 # Current mathematical status
 
-Updated 2026-12-16. The original MO limit is OPEN.
+Updated 2026-12-17. The original MO limit is OPEN.
 The [one-page proof map](GOAL.md) explains the active question.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
@@ -10,6 +10,14 @@ collect the main findings and the proposed deletion test.
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**Real pressure, pending review.** The [small coupling theorem](evidence/small_c_pressure_20261217/)
+computes the limiting pressure at every fixed $0<c\le2^{-16}$
+with $0<128e^4\lambda c^2\le1$. It yields an [exact rate](evidence/NOTE_2026-12-17_PRESSURE_COUNTS.md)
+for counting signings by their pressure in an interval of the
+lower tail. The [planar formula](evidence/NOTE_2026-12-16_PLANAR_SERIES.md)
+agrees there and fails for large $c$ at fixed $\lambda$.
+[112 checks](evidence/small_c_pressure_20261217/result.json).
 
 **Pressure radius, pending review.** The [finite radius](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md)
 is asymptotic to $1/\sqrt n$, with [first correction](evidence/pressure_radius_20261216/).

@@ -35,6 +35,14 @@ or [read the precise test and its limits](GOAL.md#one-deletion-that-would-suffic
 
 [Reviewed results](CORE.md) · [Current status](STATUS.md) · [Research log](RESEARCH_LOG.md) · [Research archive](ARTIFACTS.md)
 
+**December 17 research draft.** Replace the player's maximum and
+the designer's minimum by exponential averages. For a small fixed
+weight on the spin score, [the resulting pressure has an explicit
+limit](evidence/small_c_pressure_20261217/). A second calculation,
+counting graphs drawn on a sphere, gives the same formula. At
+large weight the formula grows too slowly to track the original
+game. The proof guide explains where each argument applies.
+
 ## A game on five vertices
 
 Give the five outer edges sign $+1$ and the diagonals sign $-1$.

@@ -21,6 +21,53 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Real pressure limit, 17 December.** The radius and matching
+results were published at `ad2979e99bd11e9cc909588513d8456c187fda28`.
+On the original fair sign space the [real limit](evidence/small_c_pressure_20261217/)
+now follows for $0<c\le2^{-16}$ and $0<128e^4\lambda c^2\le1$
+in a new draft. The signed spin and edge inverse temperatures
+are $c/\sqrt n$ and $\lambda n$, respectively, using log spin
+sums as the edge objective. A smooth minorant on the sign cube
+gives a dimension-independent variance inequality. Two vertex
+removals in different laws give a closed resolvent equation.
+The admissible root of its discriminant fixes the pressure slope.
+The [counting rate](evidence/NOTE_2026-12-17_PRESSURE_COUNTS.md)
+uses differentiability in the tilt at fixed $c$. This is a
+positive-temperature count, with an interval of accessible
+thresholds. The formula for the rate follows by differentiating
+the integral. An exploratory symbolic calculation of a second
+primitive timed out after 40 seconds. No second primitive is
+needed. The test checks the first derivative algebraically.
+
+Separately, identifying the surviving walks with maps on a sphere
+gives the [whole limiting series](evidence/NOTE_2026-12-16_PLANAR_SERIES.md).
+Its analytic continuation has the wrong growth at large $c$ and
+the wrong entropy at large $\lambda$. The [feasibility boundary](evidence/NOTE_2026-12-17_SPECTRAL_BOUNDARY.md)
+of the spectral equation is exact. The conditional law may depart
+from the equation before that boundary. An atom restores
+feasibility but still fails the large-$\lambda$ entropy test.
+Do not use either continuation as the real answer. For arbitrary
+fixed $c$ the [operator bound](evidence/NOTE_2026-12-16_SIGNING_OPERATOR.md)
+still applies to positive fixed smoothing of the orientation. A
+lower covariance bound alone cannot justify the second removal.
+
+**Evidence.** The [guide](evidence/small_c_pressure_20261217/)
+has SHA-256 `c4b7233c994c9f0e9c5b7334651b53d1bc054675167ae1dba524fd9254b28ddc`.
+On Soulkiller the [first inputs](evidence/small_c_pressure_20261217/initial/inputs.json)
+and [result](evidence/small_c_pressure_20261217/initial/result.json)
+had SHA-256 digests
+`a2231d50e6a4d00aca9ec18dcd2aa96d66698018f9bd03b94393d8d470934da4` and
+`7032e73deeff31582754d6cdaaba3f690e77a8a1488dd4ee47c7bae61e14adcd`.
+Two endpoint checks lost precision under a square root. Factoring
+that difference gives exact zero there. With unchanged tolerances
+all 112 tests passed on 34 CPU workers. The [final inputs](evidence/small_c_pressure_20261217/inputs.json)
+and [result](evidence/small_c_pressure_20261217/result.json) have SHA-256 digests
+`c6ebe59d9b2e72aec558351b83deb608620ada4a9e8782be43067a833ff811e1` and
+`c203d282100ea25847aac3cc711d2609c7b3f380e70e64ef379e6f67791c8040`.
+These include the hashes of all eight new notes. In the earlier
+radius certificate the enclosure guide now makes explicit the
+check for an enlarged disk. No certificate computation changed.
+
 **Radius and matching, 16 December.** The coefficient theorem was
 published at `b750bf3cc43a4da1da2784a340b5ac2ab7cb6f3e`.
 For fixed positive $d,\lambda$ the fair pressure has Taylor radius

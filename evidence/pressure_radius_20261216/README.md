@@ -47,8 +47,9 @@ For each segment from $u$ to $v$ along a counterclockwise
 boundary, enclose $f$ by the disk centered at $p(u)$ with
 radius $f'(2)|v-u|$ plus the polynomial error, using rigorous
 upper bounds. Subdivide until the disk excludes zero. The
-straight line from $p(u)$ to $p(v)$ also belongs to this disk,
-by the same endpoint bounds. Thus the polygon has the same
+straight line from $p(u)$ to $p(v)$ is checked to belong to
+this disk or to the disk enlarged to radius $|p(v)-p(u)|$
+when this is still below $|p(u)|$. Thus the polygon has the same
 winding as the curve by a straight line homotopy. Multiply
 all vertices by $1+\mathrm i$ to avoid ray endpoints and count
 oriented crossings of the positive real ray. All required
@@ -66,6 +67,8 @@ Use Python with python-flint 0.9.0 in a fresh directory containing
 the [three inputs](inputs.sha256) at their repository paths. The
 [checker](../../scripts/pressure_zero_certificate.py) writes a
 fresh file only. Its assertions are mandatory.
+Its reference to §7 of the radius draft refers to this separate
+enclosure note, following the six analytic sections.
 
 ```sh
 sha256sum -c inputs.sha256

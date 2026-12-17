@@ -1,5 +1,21 @@
 # Preserved research artifacts
 
+## 2026-12-17 real pressure and counting
+
+[Guide](evidence/small_c_pressure_20261217/),
+[orientation](evidence/NOTE_2026-12-16_SMALL_C_ORIENTATION.md),
+[spin covariance](evidence/NOTE_2026-12-16_SPIN_CAVITY.md),
+[row covariance](evidence/NOTE_2026-12-16_SPECTRAL_ROW.md),
+[pressure limit](evidence/NOTE_2026-12-16_SMALL_C_LIMIT.md),
+[rate](evidence/NOTE_2026-12-17_PRESSURE_COUNTS.md),
+[planar maps](evidence/NOTE_2026-12-16_PLANAR_SERIES.md),
+[spectral equation](evidence/NOTE_2026-12-17_SPECTRAL_BOUNDARY.md)
+and [operator estimate](evidence/NOTE_2026-12-16_SIGNING_OPERATOR.md).
+[Tests](tests/test_small_c_pressure.py), [first inputs](evidence/small_c_pressure_20261217/initial/inputs.json),
+[first run](evidence/small_c_pressure_20261217/initial/result.json),
+[final inputs](evidence/small_c_pressure_20261217/inputs.json) and
+[112 checks](evidence/small_c_pressure_20261217/result.json).
+
 ## 2026-12-16 pressure radius and matching
 
 [Radius draft](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md),

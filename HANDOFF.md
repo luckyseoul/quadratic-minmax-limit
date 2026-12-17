@@ -2,6 +2,26 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-17 — Convergence of the real pressure at small coupling
+
+Start at [the guide](evidence/small_c_pressure_20261217/).
+This is a result about the values at fixed positive coupling.
+It uses the real spin laws and the original uniform law on
+the signs. Review the two row arguments, especially (11) of
+[the first](evidence/NOTE_2026-12-16_SPIN_CAVITY.md) and (12)–(14)
+of [the second](evidence/NOTE_2026-12-16_SPECTRAL_ROW.md).
+There is an independent derivation of the same formula from
+the [limiting Taylor coefficients](evidence/NOTE_2026-12-16_PLANAR_SERIES.md).
+
+**Next implication.** Real limits for $c$ arbitrarily large with
+$c\lambda\to\infty$ would suffice. The present proof uses a
+small spectral norm for the spin covariance upper bound and a
+small $\lambda c^2$ for a variance bound on signings. The
+[formula cannot continue unchanged](evidence/NOTE_2026-12-17_SPECTRAL_BOUNDARY.md).
+Keep the spin response beyond a covariance approximation, or
+compare hard optima by reoptimizing the survivor. The estimates
+at fixed low degree alone cannot recover these limits.
+
 ## 2026-12-16 — Where the finite series stops
 
 The [first singularity](evidence/NOTE_2026-12-16_PRESSURE_RADIUS.md)

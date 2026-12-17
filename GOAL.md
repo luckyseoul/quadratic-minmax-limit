@@ -8,6 +8,16 @@ The original MO limit is OPEN. Either a complete convergence proof or a
 complete nonconvergence proof answers the question. Identifying a value
 is a separate claim and is not required for an existence proof.
 
+## A second sufficient comparison
+
+The [real pressure](evidence/small_c_pressure_20261217/) uses two
+exponential averages over the same signings and spins as the game.
+Its value divided by $c$ differs from $\alpha_n$ by at most
+$(1+1/n+1/(2\lambda))(\log 2)/c$. Convergence at arbitrarily
+large fixed $c$ with $c\lambda\to\infty$ would therefore suffice.
+The new argument proves convergence on a small interval of
+positive $c$. The formula there [cannot hold throughout](evidence/NOTE_2026-12-16_PLANAR_SERIES.md#5-why-continuing-the-series-does-not-reach-low-temperature).
+
 ## One deletion that would suffice
 
 Allow each edge to flip independently with a small fixed probability
