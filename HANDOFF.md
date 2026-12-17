@@ -2,6 +2,20 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-17 — Paying for the change of spins after a deletion
+
+The [hard game](evidence/NOTE_2026-12-16_SHRINKAGE.md) permits
+reducing edges at a cost. Its averaged comparison is (12).
+For the [unique signed correlations](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md)
+start with (5) and the budget (8). Try to predict the removed
+row's log cosh by changing the surviving coefficients.
+[Equation (3)](evidence/NOTE_2026-12-17_ROW_RESPONSE.md#2-a-test-under-just-the-full-law)
+evaluates the cost of any candidate in the original law.
+Equation (7) also admits changes of sign. Optimizing it globally
+uses the entire smaller minimum. The useful step would be to
+bound it using a specific correction, with control of the lower
+tail in both spin orientations.
+
 ## 2026-12-17 — Convergence of the real pressure at small coupling
 
 Start at [the guide](evidence/small_c_pressure_20261217/).

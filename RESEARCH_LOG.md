@@ -21,6 +21,37 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Changing the survivor, 17 December.** The real pressure result
+was published at `4c8475cc50cf8c8e295d264e5f13e4e1682cb7c2`.
+The [hard comparison (11)](evidence/NOTE_2026-12-16_SHRINKAGE.md#4-what-would-suffice-for-convergence)
+chooses the scale of the quadratic penalty jointly with the
+signing. The change in edge costs cancels the penalty in the
+first-order target. Every erased edge can simultaneously have
+its correlation specified in a box by choosing a winning law.
+[Two variants](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md)
+give a unique vector of signed correlations, with an exact
+price for changing the survivor law in either direction.
+At positive temperature the [response (2) and (3)](evidence/NOTE_2026-12-17_ROW_RESPONSE.md)
+is an integrated regression error or a centered exponential
+moment under the original marginal. Allowing signs to change
+also gives the continuous objective (6) by optimizing the
+rounding cost at each edge. Its penalty is concave near zero.
+A small variance alone need not give a useful exponential
+moment. The missing estimate is (8) of the second note, or
+a construction giving sufficiently cheap signed corrections
+in (7) of the third.
+
+**Evidence.** On Soulkiller 24 workers passed all 76 checks
+of independent minimizations, full spin marginals, quadrature,
+the centered correction and random rounding. The [staged
+inputs](evidence/survivor_response_20261217/inputs.json) and
+[result](evidence/survivor_response_20261217/result.json) have SHA-256
+`96a56e0dcc002a24b8e1391afdb67b3e491cebc56b9adfa36657f1bdfff4a2cd` and
+`a5b052a1f96677011723f4693df59b15b56ffd7e21049ef2f4ab6002c738123f`.
+After testing, closing a typesetting brace in (3) changed
+the response note digest to
+`b4878fa3a70a2fe53d92320c592b99943342d7518b67986eacfffeed2164b195`.
+
 **Real pressure limit, 17 December.** The radius and matching
 results were published at `ad2979e99bd11e9cc909588513d8456c187fda28`.
 On the original fair sign space the [real limit](evidence/small_c_pressure_20261217/)
@@ -871,6 +902,18 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The small-coupling pressure limit and the planar formula were published at
+`4c8475cc50cf8c8e295d264e5f13e4e1682cb7c2`. The full working tree and
+both Git metadata archives compared with the source, the
+16-ref history bundle verified and every checksum passed.
+The snapshot for this SHA is on `/dev/sda2` at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261217T000827Z-4c8475cc50cf-real-pressure-limit.l3qM6F`.
+The SHA-256 digests of `SHA256SUMS` and `receipt.json` are
+`1a758301542fa72580a22301c85a6c625c1ad49b0d749e59d39782a9ec00db8f` and
+`4ab3097b23926776164b594ae22890afa22cc1d17a2e43e90cb1684c66e7e23b`.
+
+## December 16 sparse sample checkpoint
 
 The [sparse sample draft](evidence/NOTE_2026-12-16_SPARSE_SAMPLE_UNIVERSALITY.md)
 and handoff were pushed and verified on `main` at

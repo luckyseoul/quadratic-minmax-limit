@@ -11,6 +11,15 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**17 December, survivor comparison draft.** Allowing a quadratic
+charge for [reducing every magnitude](evidence/NOTE_2026-12-16_SHRINKAGE.md)
+gives an arbitrarily accurate approximation with a common
+scale in the deletion step. In [two variants](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md)
+the correlations are unique. The [response identity](evidence/NOTE_2026-12-17_ROW_RESPONSE.md)
+measures exactly how much the player recovers when the designer
+can readjust the remaining edges. Bounding this recovery in
+(8) of the correlation note would suffice for convergence.
+
 **Real pressure, pending review.** The [small coupling theorem](evidence/small_c_pressure_20261217/)
 computes the limiting pressure at every fixed $0<c\le2^{-16}$
 with $0<128e^4\lambda c^2\le1$. It yields an [exact rate](evidence/NOTE_2026-12-17_PRESSURE_COUNTS.md)

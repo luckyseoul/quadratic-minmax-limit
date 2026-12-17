@@ -1,5 +1,13 @@
 # Preserved research artifacts
 
+* 17 December 2026. [Hard deletion](evidence/NOTE_2026-12-16_SHRINKAGE.md),
+  [unique correlations](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md) and
+  [row response](evidence/NOTE_2026-12-17_ROW_RESPONSE.md) with
+  [76 numerical checks](evidence/survivor_response_20261217/result.json),
+  [inputs](evidence/survivor_response_20261217/inputs.json) and
+  [test code](tests/test_survivor_response.py). The research log records a
+  post-test typesetting fix.
+
 ## 2026-12-17 real pressure and counting
 
 [Guide](evidence/small_c_pressure_20261217/),
