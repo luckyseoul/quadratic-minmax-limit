@@ -21,6 +21,43 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Coordinated edits, 17 December.** The spin amplitude comparison
+was published at `9da39c8191c9d866c2e43a5ced286e9ea1d7206a`.
+An [inclusion polynomial](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md#2-rounding-by-a-generating-polynomial)
+lets the designer propose edits on overlapping pairs, then
+carry out a disjoint subcollection. For pairs there is no
+rounding loss at any positive temperature. The unsigned term
+in (5) uses the **same** law for all proposals. For larger
+groups, charge only conflicts of opposite effects in (4).
+A [single vertex](evidence/NOTE_2026-12-17_COMPLETE_PAIRS.md) can have a
+$\sqrt n$ pair saving on a set of edges where each individual
+reversal hurts. An [attachment to an arbitrary board](evidence/NOTE_2026-12-17_NEAR_MINIMUM_PAIRS.md)
+retains this effect across a set of $\Theta(n)$ edges with
+$O_\alpha(\sqrt n\log n)$ new vertices. Choosing the original
+board optimally gives vanishing normalized error, for either
+the hard score or the pressure at $T=\alpha\sqrt n$. The gain
+is in the pressure. This does not apply the construction to
+an exact minimizer of the larger order. An early version with
+all additional spins aligning lacked control of the single-edge
+prices. In the proof the probability of an active pair offsets
+the combined field. Average completions weighted by their
+partition sums to bound its second moment and choose one
+completion meeting all requirements. No balanced sign array
+is needed. To use these bounds for convergence one still
+needs enough gain on a restriction of an exact minimum.
+
+**Evidence.** All 110 finite checks passed on 30 Soulkiller
+workers. The [inputs](evidence/coordinated_edits_20261217/inputs.json)
+and [result](evidence/coordinated_edits_20261217/result.json) have
+SHA-256 `65ac845c4213d5fbb9966a38c20822e0a04b0a2fc222103998ce2a4f3ae70695`
+and `6c1a57118652df808ef7d65f4d808fd9edbc5c4a524b06970f20f388429ca254`.
+The inclusion probabilities were tested in rational arithmetic.
+The spin checks use floating point and include an independent
+complete signing with the cliques conditioned to align.
+After the checks, replacing a TeX space at the end of a line
+in the pair note with a thin space changed its SHA-256 to
+`34b486ece5b2951198dcf9ccaafd93cea65c0e76cb51a429caf2ea5d775576bc`.
+
 **Single-spin moves, 17 December.** The survivor formulas were
 published at `ad4ba7d47cf37f2fa6bb1cf3f75e1639f2880887`.
 A [transverse field](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)

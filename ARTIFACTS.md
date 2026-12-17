@@ -1,5 +1,12 @@
 # Preserved research artifacts
 
+* 17 December 2026. [Overlapping edits](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md),
+  [a complete example at one vertex](evidence/NOTE_2026-12-17_COMPLETE_PAIRS.md)
+  and [an embedding near the minimum](evidence/NOTE_2026-12-17_NEAR_MINIMUM_PAIRS.md).
+  [Inputs](evidence/coordinated_edits_20261217/inputs.json),
+  [result](evidence/coordinated_edits_20261217/result.json) and
+  [110 finite tests](tests/test_coordinated_edits.py).
+
 * 17 December 2026. [Transverse field deletion](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)
   and [finite comparisons](evidence/transverse_field_20261217/) with
   [code](scripts/transverse_field.py) and [67 checks](tests/test_transverse_field.py).

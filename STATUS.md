@@ -11,6 +11,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**17 December, coordinated edits draft.** A [single spin
+law](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md) prices overlapping
+pairs with no loss in passing to disjoint moves. On
+[complete signings approaching the minimum](evidence/NOTE_2026-12-17_NEAR_MINIMUM_PAIRS.md),
+the pair estimate saves order $\sqrt n$ at positive temperature
+on a set where each single flip hurts. This leaves the question
+of how much can be saved on an actual restriction of an optimum.
+
 **17 December, transverse field draft.** A [variation
 penalty](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md) on spin amplitudes
 approximates the hard game with normalized error at most

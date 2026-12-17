@@ -2,6 +2,18 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-17 — Coordinated changes in the survivor
+
+The [pair comparison](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md)
+charges every pair and individual flip using a single law.
+Start with (1), (5) and (6). The unsigned term is essential
+in the [example approaching the minimum](evidence/NOTE_2026-12-17_NEAR_MINIMUM_PAIRS.md).
+The key selection step is (3)–(5) there. Review especially the
+change of measure on completions. The example distinguishes
+two tests on a prescribed set of edges. The target is now to
+bound the joint cost after a deletion at an exact minimum,
+including the entropy cost of evading all proposed edits.
+
 ## 2026-12-17 — Single-spin moves and deletion
 
 In the [transverse field draft](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)
