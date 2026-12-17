@@ -2,6 +2,35 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-17 — Pause after coordinated edits
+
+The last research commit is `2dac8b97ed26321dd121568e8cc176167fb4e817`.
+The [evidence](evidence/coordinated_edits_20261217/) covers 110
+passing finite checks. No computation needs restarting.
+
+On the controller, the unfinished drafts are in
+`~/quadratic-minmax-drafts/20261217-2dac8b9/`.
+Verify `sha256sum -c SHA256SUMS` there before review.
+These are working files outside Git. Their claims are pending review.
+
+1. For deletion, check `qml-interval.md` and `qml-frame.md` before
+   `qml-response-floor.md`. The question is whether the cost of
+   changing the spin law is always of order $\sqrt n$ under its
+   hypotheses. Even a positive answer leaves the coefficient in the
+   [deletion budget](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md)
+   to determine. The files on weighted boards, ties and near ties
+   have supporting arguments.
+2. For pressure, check the triangle and square identities (7) and
+   covariance (8) in `qml-pair-curvature.md`, then the second
+   deletion in `qml-quartic-scale.md`. Check the order of limits in
+   `qml-fourth-rate.md` before using the proposed counting formula.
+   The [published range](evidence/small_c_pressure_20261217/) stands
+   until review.
+3. For large coupling, review `qml-third-cumulants.md`,
+   `qml-cavity-rank-sharper.md` and `qml-cavity-variance.md`
+   together. Check the passage from negative directions to
+   covariance errors and which conditional laws are used.
+
 ## 2026-12-17 — Coordinated changes in the survivor
 
 The [pair comparison](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md)

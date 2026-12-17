@@ -21,6 +21,14 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Pause, 17 December.** The coordinated edits below were pushed at
+`2dac8b97ed26321dd121568e8cc176167fb4e817`. The two evidence hashes
+were rechecked at the pause. The [handoff](HANDOFF.md#2026-12-17--pause-after-coordinated-edits)
+indexes three pending reviews. The local manifest for the 15 draft
+files has SHA-256
+`dd827517fda8efa113bdcce7194991eb7188b7fba8b2c710740e4e3078bae409`.
+The drafts do not change any bounds or theorem status.
+
 **Coordinated edits, 17 December.** The spin amplitude comparison
 was published at `9da39c8191c9d866c2e43a5ced286e9ea1d7206a`.
 An [inclusion polynomial](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md#2-rounding-by-a-generating-polynomial)
