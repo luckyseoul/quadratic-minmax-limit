@@ -11,6 +11,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**17 December, transverse field draft.** A [variation
+penalty](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md) on spin amplitudes
+approximates the hard game with normalized error at most
+$2/(3K)$. It gives an exact spectral deletion test and a
+[finite comparison](evidence/transverse_field_20261217/) of three ways
+to evaluate or bound it. The eventual inequality (7) still
+requires a proof at minimizing signings.
+
 **17 December, survivor comparison draft.** Allowing a quadratic
 charge for [reducing every magnitude](evidence/NOTE_2026-12-16_SHRINKAGE.md)
 gives an arbitrarily accurate approximation with a common

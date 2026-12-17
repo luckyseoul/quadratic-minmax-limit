@@ -21,6 +21,37 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**Single-spin moves, 17 December.** The survivor formulas were
+published at `ad4ba7d47cf37f2fa6bb1cf3f75e1639f2880887`.
+A [transverse field](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)
+charges squared differences of amplitudes on the spin cube.
+At a joint minimum the field strength is comparable to
+$\sqrt n/K$ and common across comparisons. Use the Schur
+complement (6) for the exact deletion test or (9) for several
+rows together. Failure at a row implies the whole family of
+tilted field restrictions (12)–(14) on that particular survivor.
+Different rows use different laws. For comparison, two independent
+spins at half the inverse temperature in a fixed orientation
+give disagreement weights proportional to the product of the
+two original partition functions on complementary sets. At one
+vertex this recovers the old affinity identity. No useful
+estimate for larger sets followed from that identity alone.
+
+**Evidence.** The [calculation](evidence/transverse_field_20261217/)
+used 32 Soulkiller workers on the stored exact classes. The
+[manifest](evidence/transverse_field_20261217/inputs.sha256) and
+[table](evidence/transverse_field_20261217/table.json) have SHA-256
+`768c4873f52f734f56763ac7bb2207c7187cc4da6d5577622233a3699e8049ee` and
+`a985a33dbfbbaad17c503b0ea7b77450b5d71162db2a9a592919fff1d30f6012`.
+The initial check failed on a transpose in the block test. All
+67 checks then passed with 24 workers and unchanged tolerances.
+The [inputs](evidence/transverse_field_20261217/inputs.json) and
+[result](evidence/transverse_field_20261217/result.json) have SHA-256
+`f3992e3858676c5f5a9326ff503e53b012ae52e02f74ad55c70ebe327a559283` and
+`7beff86f1c443fca34af7aeb1fa683fe417ab5fffe59a5b6d1768c9a33b393b6`.
+At order seven the first-component restriction misses a saving
+that is available in the full test. Retain both components.
+
 **Changing the survivor, 17 December.** The real pressure result
 was published at `4c8475cc50cf8c8e295d264e5f13e4e1682cb7c2`.
 The [hard comparison (11)](evidence/NOTE_2026-12-16_SHRINKAGE.md#4-what-would-suffice-for-convergence)

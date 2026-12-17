@@ -1,0 +1,52 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 6,
+  "input_manifest_sha256": "b2031214da0484529f38691ba1eca1b7236249c75897ecf7079b1e1a6c2dd645",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "24",
+        "--dist=load",
+        "tests/test_transverse_field.py"
+      ],
+      "exit_code": 1,
+      "seconds": 3.0945,
+      "started_utc": "2026-12-17T00:56:25.595422+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n.....................................F.F.FF...FFFF..FFFFFFFF.......      [100%]\n=================================== FAILURES ===================================\n____________________________ test_block[0.35-1-7-3] ____________________________\n[gw23] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)\n____________________________ test_block[0.35-1-4-1] ____________________________\n[gw21] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1 is different from 3)\n___________________________ test_block[0.35--1-7-3] ____________________________\n[gw20] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)\n___________________________ test_block[0.35--1-4-1] ____________________________\n[gw18] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1 is different from 3)\n____________________________ test_block[0.35-1-5-2] ____________________________\n[gw21] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)\n___________________________ test_block[0.35--1-5-2] ____________________________\n[gw18] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)\n____________________________ test_block[0.35-1-6-2] ____________________________\n[gw22] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 4)\n___________________________ test_block[0.35--1-6-2] ____________________________\n[gw19] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 4)\n___________________________ test_block[1.17--1-7-3] ____________________________\n[gw15] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)\n____________________________ test_block[1.17-1-6-2] ____________________________\n[gw9] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 4)\n___________________________ test_block[1.17--1-5-2] ____________________________\n[gw1] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)\n___________________________ test_block[1.17--1-4-1] ____________________________\n[gw3] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1 is different from 3)\n____________________________ test_block[1.17-1-7-3] ____________________________\n[gw4] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 3 is different from 4)\n___________________________ test_block[1.17--1-6-2] ____________________________\n[gw10] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 4)\n____________________________ test_block[1.17-1-4-1] ____________________________\n[gw0] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 1 is different from 3)\n____________________________ test_block[1.17-1-5-2] ____________________________\n[gw12] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_transverse_field.py:80: in test_block\n    w = s * x @ A[t:, :t].T\n        ^^^^^^^^^^^^^^^^^^^\nE   ValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?,k),(k,m?)->(n?,m?) (size 2 is different from 3)\n=========================== short test summary info ============================\nFAILED tests/test_transverse_field.py::test_block[0.35-1-7-3] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[0.35-1-4-1] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[0.35--1-7-3] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[0.35--1-4-1] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[0.35-1-5-2] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[0.35--1-5-2] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[0.35-1-6-2] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[0.35--1-6-2] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[1.17--1-7-3] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[1.17-1-6-2] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[1.17--1-5-2] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[1.17--1-4-1] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[1.17-1-7-3] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[1.17--1-6-2] - ValueError: ...\nFAILED tests/test_transverse_field.py::test_block[1.17-1-4-1] - ValueError: m...\nFAILED tests/test_transverse_field.py::test_block[1.17-1-5-2] - ValueError: m...\n16 failed, 51 passed in 2.77s\n",
+      "timeout": 150
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 24
+}

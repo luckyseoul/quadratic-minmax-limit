@@ -1,0 +1,8 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md": "6a29d8bdcf5cf2a4ddb071937368ba5c2429af41b3ba1ee162813c29e5e10d39",
+  "evidence/transverse_field_20261217/table.json": "a985a33dbfbbaad17c503b0ea7b77450b5d71162db2a9a592919fff1d30f6012",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "scripts/transverse_field.py": "6ae6a0448f3f64214082ffb04d2bd838168b3c14ee4458cd2b35fe54bb44f66f",
+  "tests/test_transverse_field.py": "83ae95aa22670588d8a6a039dd9f89285b33ab74857ffd6c9a33c7e30cc1c149"
+}

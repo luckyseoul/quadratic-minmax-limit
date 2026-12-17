@@ -1,5 +1,10 @@
 # Preserved research artifacts
 
+* 17 December 2026. [Transverse field deletion](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)
+  and [finite comparisons](evidence/transverse_field_20261217/) with
+  [code](scripts/transverse_field.py) and [67 checks](tests/test_transverse_field.py).
+  The table uses the exact hard classes and numerical eigensolves.
+
 * 17 December 2026. [Hard deletion](evidence/NOTE_2026-12-16_SHRINKAGE.md),
   [unique correlations](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md) and
   [row response](evidence/NOTE_2026-12-17_ROW_RESPONSE.md) with

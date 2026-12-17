@@ -2,6 +2,17 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-17 — Single-spin moves and deletion
+
+In the [transverse field draft](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md)
+the change after deleting a vertex is measured by a Schur
+complement. Try to reach (7) using both components in (6).
+At [order seven](evidence/transverse_field_20261217/) the first
+component must be allowed to vary to pass the neutral threshold
+at $K=12$. Failing all deletions puts simultaneous bounds on
+exponential tilts of the different smaller states by (12).
+The obstacle is relating these states across deletions.
+
 ## 2026-12-17 — Paying for the change of spins after a deletion
 
 The [hard game](evidence/NOTE_2026-12-16_SHRINKAGE.md) permits
