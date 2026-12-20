@@ -68,6 +68,22 @@ stop when no addition, drop or exchange helps](evidence/NOTE_2026-12-16_LOCAL_ED
 Either costs at most the allowed error compared with the best list
 of at most $r$ edits. It remains to show enough saving.
 
+## When the designer can see noise
+
+At order ten [one bit about four flips](evidence/preprint_delta_20261220/)
+lets the designer choose between two deletions and meet the target
+throughout the test interval. The conditional survivor law changes.
+For an all-orders proof the cost of this change matters.
+
+In the [protected version](evidence/NOTE_2026-12-20_PARITY_REPAIRS.md)
+the designer may ask product questions, choose the vertex, rearrange
+the edges and replace individual signs with products. A total of
+$O_q(n/\log^2 n)$ questions and replacements fits the error above.
+Choosing **only** the vertex has [limited benefit](evidence/NOTE_2026-12-20_PARITY_PRICES.md).
+At that budget it improves the best fixed deletion by $o(\sqrt n)$.
+The remaining test is to achieve the slope with an affordable rule
+at an exact minimum, including the change in the fee.
+
 For a deletion alone, [seeing a first round of flips](evidence/NOTE_2026-12-16_EARLY_FLIPS.md#4-which-comparisons-the-bound-permits)
 at rate $O_q(1/\log^6 n)$ costs at most the allowed error.
 [Paying to leave some signs fixed](evidence/NOTE_2026-12-16_PROTECTED_EDGES.md#5-use-the-smaller-boards-freedom-to-protect-edges)

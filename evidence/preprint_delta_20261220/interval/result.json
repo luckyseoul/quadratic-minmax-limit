@@ -1,0 +1,28 @@
+{
+  "command": [
+    "/home/nick/.venvs/mo-exact/bin/python",
+    "-B",
+    "scripts/deletion_query_interval.py",
+    "evidence/deletion_game_20261215/exact",
+    "evidence/preprint_delta_20261220/queries/values.json",
+    "--workers",
+    "30"
+  ],
+  "convergence_proved": false,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "host": "soulkiller",
+  "inputs_sha256": "9447b4adf1afd69152513339e3a4dda7eadd1ea73e0a4c6a2e632fdac041b0f0",
+  "seconds": 6.804,
+  "started": "2026-12-20T05:43:42.280790+00:00",
+  "stderr": "",
+  "unchanged": true,
+  "values_sha256": "301bc8ebe0baea8486a83ed352cdc91dc749670829a823961c741cd2d0327d1a",
+  "workers": 30
+}

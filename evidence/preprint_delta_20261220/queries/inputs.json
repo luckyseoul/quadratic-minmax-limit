@@ -1,0 +1,7 @@
+{
+  "evidence/deletion_game_20261215/exact/distance.json": "8bc44910b68f061f3c46476336551de9822db3e257d95f34536bfd83a17fedd1",
+  "evidence/deletion_game_20261215/exact/polynomials_9.npz": "7322f4148bbc84f7361d69dc04b49bf6d82bf9e7799c919731fcc77771ec2a8c",
+  "scripts/deletion_game_common.py": "f218f6ebeeccdb88e02eb99c3b1dd55c24e542a77105d795d88003f3bea25f5f",
+  "scripts/deletion_game_exact.py": "5e01bdb415606482ad1d38e95f134b6d73e240c3cec68e5a9f5d022b52974a75",
+  "scripts/deletion_game_queries.py": "254bd57a4d0b3583f1b5bf9fe9fe1d607b25154515792668832a81784413afab"
+}

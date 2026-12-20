@@ -1,0 +1,52 @@
+{
+  "convergence_proved": false,
+  "cpu_count": 88,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "host": "soulkiller",
+  "input_count": 13,
+  "input_manifest_sha256": "4ad4b0b562585a7fadcf0228974c6ad71cc5a96bda90ac0da908d443cfcf64e4",
+  "inputs_unchanged": true,
+  "python": "3.14.4",
+  "runs": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "pytest",
+        "-o",
+        "addopts=",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "-p",
+        "xdist.plugin",
+        "-n",
+        "24",
+        "--dist=load",
+        "tests/test_completion_repairs.py"
+      ],
+      "exit_code": 1,
+      "seconds": 3.67,
+      "started_utc": "2026-12-20T04:52:22.296675+00:00",
+      "stderr": "",
+      "stdout": "bringing up nodes...\nbringing up nodes...\n\n..............................F..............                            [100%]\n=================================== FAILURES ===================================\n________________ test_row_moment_upper_bound_and_tilts[0.001-3] ________________\n[gw21] linux -- Python 3.14.4 /usr/bin/python3\ntests/test_completion_repairs.py:277: in test_row_moment_upper_bound_and_tilts\n    assert np.max(np.abs(2 * lam * np.linalg.eigvalsh(N))) < 1 / 8\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/home/nick/.local/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:3123: in max\n    return _wrapreduction(a, np.maximum, 'max', axis, None, out,\n/home/nick/.local/lib/python3.14/site-packages/numpy/_core/fromnumeric.py:83: in _wrapreduction\n    return ufunc.reduce(obj, axis, dtype, out, **passkwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ValueError: zero-size array to reduction operation maximum which has no identity\n=========================== short test summary info ============================\nFAILED tests/test_completion_repairs.py::test_row_moment_upper_bound_and_tilts[0.001-3]\n1 failed, 44 passed in 3.33s\n",
+      "timeout": 150
+    }
+  ],
+  "schema": "qml_soulkiller_research_v1",
+  "unset": [
+    "FIRST",
+    "SECOND_SIGN",
+    "PYTEST_ADDOPTS",
+    "PYTHONPATH"
+  ],
+  "worker_budget": 24
+}

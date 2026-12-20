@@ -2,6 +2,34 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-20 — New observations in the deletion game
+
+Start with the [four preprints and transfers](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md).
+The [order-ten game](evidence/preprint_delta_20261220/) now has exact
+thresholds on what can be observed. Reuse the corrected record.
+The earlier game on preselected edits is unchanged. These small
+examples do not need extending to another census.
+
+1. [Pricing a decision](evidence/NOTE_2026-12-20_PARITY_PRICES.md)
+   bounds what adaptive product queries can buy relative to a fixed
+   menu. [Comparing with the minimum](evidence/NOTE_2026-12-20_PARITY_REPAIRS.md)
+   permits all permutations and reversals of the survivor, even with
+   a large menu. The actual lower estimate is (12) of
+   [informed deletion](evidence/NOTE_2026-12-20_INFORMED_DELETION.md).
+   For other signals check (7) of
+   [posterior noise](evidence/NOTE_2026-12-20_POSTERIOR_NOISE.md).
+2. [Exact completion costs](evidence/NOTE_2026-12-20_COMPLETION_REPAIRS.md)
+   leave (8). Try (11) when one extra row is hidden. Check against
+   the [resolvent credit](evidence/NOTE_2026-12-20_TERMINAL_RESOLVENT.md)
+   before combining bounds. The ordinary signing entropy already
+   consumes part of the information in the deleted row.
+3. [Common prediction](evidence/NOTE_2026-12-20_SHARED_DELETION.md)
+   leaves the weighted one-site estimate (7). It has a different
+   choice of temperature and law. The [fourth moment count](evidence/NOTE_2026-12-20_STAR_FOURTH.md)
+   concerns shrinking spectral deviations, independently of the
+   unpublished December 17 work below. All 15 earlier draft hashes
+   were rechecked. Their review is still pending.
+
 ## 2026-12-17 — Pause after coordinated edits
 
 The last research commit is `2dac8b97ed26321dd121568e8cc176167fb4e817`.

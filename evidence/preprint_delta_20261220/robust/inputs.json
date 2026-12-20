@@ -1,0 +1,13 @@
+{
+  "evidence/NOTE_2026-12-20_PARITY_PRICES.md": "34d481bb0f9310a59a6e87f6d5f30c6ca96e51f9def9d883d412693c9a222b2f",
+  "evidence/deletion_game_20261215/exact/polynomials_10.npz": "549b1cc4fb2d6c6722fe01e5d5646e0a0799652ce079b42a28dfb585204b237b",
+  "evidence/deletion_game_20261215/exact/polynomials_9.npz": "7322f4148bbc84f7361d69dc04b49bf6d82bf9e7799c919731fcc77771ec2a8c",
+  "evidence/preprint_delta_20261220/interval/values.json": "301bc8ebe0baea8486a83ed352cdc91dc749670829a823961c741cd2d0327d1a",
+  "evidence/preprint_delta_20261220/queries/values.json": "9e359bcfa66d175f0b2f2af2a1174950dda17e5c47729d97d4d39b8eb8be8059",
+  "scripts/deletion_game_common.py": "f218f6ebeeccdb88e02eb99c3b1dd55c24e542a77105d795d88003f3bea25f5f",
+  "scripts/deletion_game_exact.py": "5e01bdb415606482ad1d38e95f134b6d73e240c3cec68e5a9f5d022b52974a75",
+  "scripts/deletion_game_interval.py": "2e7f4c54b47d1bb41335d10d156699660effc22b69d02658c43aacff6ecdb03f",
+  "scripts/deletion_game_queries.py": "254bd57a4d0b3583f1b5bf9fe9fe1d607b25154515792668832a81784413afab",
+  "scripts/deletion_query_interval.py": "1b381acd540000ce888b8c3bd5143936c522788a71ec5fbf5cf5c47a0ce570c8",
+  "scripts/deletion_query_robust.py": "37cb437e38611c19c82ca064607c9ec3268fa1f8a415742828d6fe681ec2aeb0"
+}

@@ -1,6 +1,6 @@
 # Current mathematical status
 
-Updated 2026-12-17. The original MO limit is OPEN.
+Updated 2026-12-20. The original MO limit is OPEN.
 The [one-page proof map](GOAL.md) explains the active question.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
@@ -10,6 +10,21 @@ collect the main findings and the proposed deletion test.
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**20 December, information in a deletion.** [Four new source
+papers](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md) suggested ways
+to compare choices made after observing the signs. The [finite
+certificate](evidence/preprint_delta_20261220/) finds a one-bit
+rule using four signs that reaches the order-ten target throughout
+$[31/512,33/512]$. Three adaptive inspections fail at the left
+endpoint. [At large orders](evidence/NOTE_2026-12-20_PARITY_PRICES.md),
+selecting only a vertex by $d=o(n/\log n)$ product questions can
+improve the best fixed choice by only $o(\sqrt n)$ at fixed noise.
+The [protected comparison](evidence/NOTE_2026-12-20_PARITY_REPAIRS.md)
+also permits repairing the survivor. The [entropy comparison](evidence/NOTE_2026-12-20_COMPLETION_REPAIRS.md)
+keeps track of information already credited. The required saving
+at exact minima has yet to be shown. All new analytic results are
+drafts for review.
 
 **17 December, coordinated edits draft.** A [single spin
 law](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md) prices overlapping

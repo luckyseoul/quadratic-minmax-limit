@@ -21,6 +21,31 @@ updated in place as evidence changes.
 
 ## Live comparison
 
+**20 December, observations and adaptive repairs.** The [family 386
+scan](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md) compares Git trees
+from `d8a83e95` to `25d68c07`. It led to comparisons by redrawing
+one input, using a common hidden deletion and retaining the removed
+signs in an entropy calculation. [The evidence](evidence/preprint_delta_20261220/)
+records 198 distinct passing tests after scoped corrections, the
+initial errors and exact calculations on the previously certified
+order-ten optimum. SHA-256 of [the manifest](evidence/preprint_delta_20261220/SHA256SUMS)
+is `52490a08ca424fcd38ade0ee6a4cd62dd8ac9935444ecb3cb51dce265cc584a8`.
+
+* At $1/16$ three inspections can achieve the slope with a single
+  answer bit only if allowed to adapt. A fixed four-edge OR and a
+  fixed five-edge parity each work on the whole interval. Both
+  sizes are minimal for their respective tests on that interval.
+* At fixed positive noise [the price bound](evidence/NOTE_2026-12-20_PARITY_PRICES.md)
+  limits what this can do at growing orders. To address a shortfall
+  proportional to $\sqrt n$ within the product query budget, seek a
+  large collection of repairs or a different observation. Keep the
+  [two cut conditions](evidence/NOTE_2026-12-20_NOISE_GRAPH.md) for
+  any use of uniform spin stability with arbitrary potentials.
+* For [two temperatures](evidence/NOTE_2026-12-20_COMPLETION_REPAIRS.md)
+  the unresolved comparison is (8). A credit of order $\sqrt n$
+  from recovering information about the removed row might already
+  be paid to the signing entropy. Use the exact balance (7).
+
 **Pause, 17 December.** The coordinated edits below were pushed at
 `2dac8b97ed26321dd121568e8cc176167fb4e817`. The two evidence hashes
 were rechecked at the pause. The [handoff](HANDOFF.md#2026-12-17--pause-after-coordinated-edits)

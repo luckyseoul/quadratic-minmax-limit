@@ -1,0 +1,65 @@
+{
+  "repository": "openai/math",
+  "directory": "preprints",
+  "pull_request": 10,
+  "base": "d8a83e95f2784780115951f4e26343f0de305676",
+  "base_root_tree": "10bec7c9ae370a59b5ba05ada2f4cabc77687e1a",
+  "base_catalog": {
+    "manuscripts": 752,
+    "families": 380,
+    "blob": "19c168eaca27b4f13916b581adbbe99ac37a5bb4"
+  },
+  "tree_before": "7a801a1bee159fb4d8b28a96b783fbb2e8b5f6a5",
+  "entries_before": 783,
+  "head": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "head_root_tree": "13ae10ea3f57f27ad97d081884434f99fdc44983",
+  "head_catalog": {
+    "manuscripts": 756,
+    "families": 381,
+    "blob": "c9e389cdccda7b8a6dac719f2edbff4dfd4e989e"
+  },
+  "tree_after": "3eaddf079c7afb4d5823d773b055f341427e646d",
+  "entries_after": 787,
+  "merged_at_utc": "2026-12-20T01:19:35Z",
+  "removed": [],
+  "modified": [],
+  "unchanged": 783,
+  "added": [
+    {
+      "directory": "Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026",
+      "tree": "e61ce9b8a81f99ebcc1896e631a339bf3b2644f0",
+      "files": 3,
+      "main_tex_blob": "3b3f90d44fd6e929c9b0eba93b8d7a18e15f6c52",
+      "main_tex_sha256": "214b3e25ee3dc8a41ee104ddaf2df62ea3df59bf48789fcce0d62b93640d99f1",
+      "main_tex_bytes": 2450879,
+      "main_tex_lines": 51043
+    },
+    {
+      "directory": "On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026",
+      "tree": "f7734ac433bff40c8c8e8a2fb90894f9e15b8638",
+      "files": 3,
+      "main_tex_blob": "04e0b4a41be2fdc88596c83f35bddeaec91e2a3f",
+      "main_tex_sha256": "aa26ec0068ed70e5c10946955c071b14e724c1193859699f76f7aa595c60e756",
+      "main_tex_bytes": 3634790,
+      "main_tex_lines": 62370
+    },
+    {
+      "directory": "The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026",
+      "tree": "a9937a02dd4706837a7a4f335a8231b1b5f4228a",
+      "files": 3,
+      "main_tex_blob": "12fe1d7513ec9d97d2b1977f44b4a49fa674d521",
+      "main_tex_sha256": "54f32184eb39b15c5a567d847c6425fc6e8799ba484889baf247d7a4fd237830",
+      "main_tex_bytes": 3948705,
+      "main_tex_lines": 47907
+    },
+    {
+      "directory": "The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026",
+      "tree": "5a68e6f2444f5461227d76d6f907f7c8a7f7e721",
+      "files": 9,
+      "main_tex_blob": "66d7275fe37cab2e6c5ea2a7ae5d510cde362134",
+      "main_tex_sha256": "d73acd897ea2c02ebd181b69b0e86de4b694e69177f11aa0cf679962bb369115",
+      "main_tex_bytes": 319644,
+      "main_tex_lines": 6701
+    }
+  ]
+}

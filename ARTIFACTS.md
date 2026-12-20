@@ -1,5 +1,15 @@
 # Preserved research artifacts
 
+* 20 December 2026. [Family 386 and applications](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md),
+  [tree comparison](evidence/preprint_delta_20261220/scan.json),
+  [exact information thresholds and run history](evidence/preprint_delta_20261220/),
+  [corrected record](evidence/preprint_delta_20261220/corrected/values.json)
+  and [checksums](evidence/preprint_delta_20261220/SHA256SUMS).
+  The 198 targeted checks are in [informed deletion](tests/test_informed_deletion.py),
+  [terminal edits](tests/test_completion_repairs.py),
+  [posterior noise](tests/test_posterior_noise.py) and
+  [query prices](tests/test_parity_prices.py).
+
 * 17 December 2026. [Overlapping edits](evidence/NOTE_2026-12-17_COORDINATED_EDITS.md),
   [a complete example at one vertex](evidence/NOTE_2026-12-17_COMPLETE_PAIRS.md)
   and [an embedding near the minimum](evidence/NOTE_2026-12-17_NEAR_MINIMUM_PAIRS.md).

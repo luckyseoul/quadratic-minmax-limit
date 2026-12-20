@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/home/nick/.venvs/mo-exact/bin/python",
+    "-B",
+    "scripts/deletion_query_robust.py",
+    "evidence/deletion_game_20261215/exact",
+    "evidence/preprint_delta_20261220/queries/values.json",
+    "evidence/preprint_delta_20261220/interval/values.json",
+    "--workers",
+    "1",
+    "--reuse",
+    "evidence/preprint_delta_20261220/robust/values.json"
+  ],
+  "convergence_proved": false,
+  "environment": {
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 1,
+  "host": "soulkiller",
+  "inputs_sha256": "99a1600a233f5cbe2adad787517d10287f71c55acd83ff90129ea211eb7199bf",
+  "seconds": 2.827,
+  "started": "2026-12-20T05:59:40.880674+00:00",
+  "stderr": "Traceback (most recent call last):\n  File \"/tmp/qml-family386.Yup20Xln/rows/repo/scripts/deletion_query_robust.py\", line 360, in <module>\n    print(json.dumps(solve(a.folder, json.loads(a.record.read_text()),\n                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                           json.loads(a.interval.read_text()), a.workers, a.reuse), indent=2))\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/qml-family386.Yup20Xln/rows/repo/scripts/deletion_query_robust.py\", line 338, in solve\n    assert row[\"product\"] == saved[\"row\"][\"product\"]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "stdout": "",
+  "unchanged": true,
+  "workers": 1
+}
