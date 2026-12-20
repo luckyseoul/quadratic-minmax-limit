@@ -2,6 +2,28 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-20 — Paused after the family 386 comparison
+
+Research stopped at `025aa90b0e5c4c2ba5656a17e2bfc0796c10ab6d`.
+The [evidence](evidence/preprint_delta_20261220/) and backup cover
+that research commit. No worker needs restarting.
+
+**Park the extra-row calculation suggested below.** The weighted
+sum of successive row prediction errors rearranges the December 15
+[signing entropy](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
+and December 20 [completion balance](evidence/NOTE_2026-12-20_COMPLETION_REPAIRS.md).
+It gives no additional saving by itself. The two-row interaction
+already appears in [the earlier comparison](evidence/NOTE_2026-12-15_COMPLETION_COSTS.md#3-a-comparison-on-one-base).
+Reopen only with a separate quantitative estimate toward (8) of
+the completion balance at exact optima. Skip further rewrites of
+these identities and repeats of the order-ten census.
+
+The unreviewed scratch calculation is outside Git at
+`~/quadratic-minmax-drafts/20261220-025aa90/` on the controller.
+Its verified `SHA256SUMS` has SHA-256
+`398a46bbe63b8e8c6585d97c7a04c213a01fb900315e587e76fbe534d85cd7ce`.
+No further computation or agent work was scheduled.
+
 ## 2026-12-20 — New observations in the deletion game
 
 Start with the [four preprints and transfers](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md).
