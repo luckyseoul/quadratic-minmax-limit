@@ -2,6 +2,29 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-21 — Stop after the final Soulkiller run
+
+All session computations are complete. The [last run](evidence/repair_targets_20261221/)
+found that every shortest five-edge repair to score 23 on the 13
+nontrivial deletions of the order-15 board extends uniquely to a
+six-edge repair to 21. There are two all-positive vertices. Copying
+the deleted row onto either one explains the entire list. Keep this
+as a finite example. There is no need to extend the censored census.
+
+The [new corollary](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md) separates
+two targets. At some exact minima, reaching any other exact minimum
+cheaply is rare simultaneously for all block sizes up to half the
+board. For a target allowing small normalized drift, the argument
+obtains local optimality near the liminf. The drafts need independent
+review. One exceptional deletion can still work.
+
+**Next implication.** Compare the actual values. In the [moment
+approach, (10)](evidence/NOTE_2026-12-21_MOMENT_PRICES.md), control
+the removed row evaluated on an optimal law of the survivor, including
+the nonnegative residual. A stationary row still present on the board
+does not supply this estimate. See the [log](RESEARCH_LOG.md#21-december-final-comparison)
+for the saved state and precise stopping point.
+
 ## 2026-12-21 — Paused after the repair comparison
 
 Read [the latest log](RESEARCH_LOG.md#21-december-after-the-audit).

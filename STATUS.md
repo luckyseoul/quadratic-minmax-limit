@@ -13,6 +13,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**21 December, final comparison.** The [block deletion draft](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)
+bounds the fraction of cheap repairs for all block sizes on one board.
+It has separate conclusions for local and global minimizers and awaits
+independent review. [At order 15](evidence/repair_targets_20261221/),
+13 of 15 deletions require five edits to preserve the normalized score
+and six to reach 21. The remaining two need none. The example leaves
+the best choice of deletion available. No change to the bounds.
+
 **21 December, after the audit.** The [repair cost draft](evidence/NOTE_2026-12-21_REPAIR_COST.md)
 gives an obstruction for consecutive Boolean minimizers under uniform
 deletion. The [sparse sample draft](evidence/NOTE_2026-12-21_SPARSE_EDITS.md)

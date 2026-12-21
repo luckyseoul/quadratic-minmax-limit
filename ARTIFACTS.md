@@ -4,6 +4,15 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**21 December 2026, final comparison.** [Local and exact minimizers](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)
+and [three Soulkiller searches](evidence/repair_targets_20261221/).
+SHA-256 digests follow in file order.
+
+* Proof draft `488c9813fff910ec3fb5e332b01f62a2850f34f8f9fa693e129259c665b344c7`
+* [Inputs](evidence/repair_targets_20261221/inputs.sha256) `cbfddf5eb3bfc2369a941628a8389cb11018202c4b5ec555a601865b3f3a5e14`
+* [Outputs](evidence/repair_targets_20261221/outputs.sha256) `1cc239dc6644ad83d7585b21d03ec4d432caaaa8ed7694aa6d1be02d1b09f68e`
+* [Order 14](evidence/repair_targets_20261221/followup.sha256) `17cbae83ce622f8c8e927d61ce282877c35ccbe83d0b5737059cc03572a9d5e9`
+
 **21 December 2026, post-audit proof drafts.** [Repair comparison](evidence/NOTE_2026-12-21_REPAIR_COST.md),
 [sparse edits](evidence/NOTE_2026-12-21_SPARSE_EDITS.md) and
 [moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md).

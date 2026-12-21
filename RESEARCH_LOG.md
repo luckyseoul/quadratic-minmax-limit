@@ -21,6 +21,40 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 21 December final comparison
+
+**Paused.** [Block deletions](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)
+use a stopping order and a union bound over permutation suffixes.
+Pricing same-order improvements keeps the repair budget under control
+and yields a near-minimum with no small improving edit. Requiring exact
+minimizers on both ends instead gives (5) in every large dyadic interval.
+This leaves the possibility of a single good deletion and does not
+control changes in the minimum value. The conditional spin comparison
+in the preceding repair draft is still a review dependency.
+
+[Finite comparison](evidence/repair_targets_20261221/). The older
+order-ten test had positive noise. Here 55,585 Boolean restrictions
+initially showed no saving through three edits. At order 14, parity
+permits distinct caps 23 and 21. Branching on a violated spin exposed
+18 strict differences through radius six, 13 from order 15 and five
+from order 16. The final search classified all shortest solutions
+for the 13 cases. Two interchangeable vertices explain the extensions.
+Do not infer any general optimizer structure. The remaining 115
+order-16 cases at this layer are censored for both caps. Reopen only
+with a new quantitative comparison of the values, such as the missing
+field and residual bound (10) in the [moment draft](evidence/NOTE_2026-12-21_MOMENT_PRICES.md).
+The [hash index](ARTIFACTS.md) identifies the files. No active jobs.
+
+**Previous published milestone and verified backup.** The remote main
+branch was verified at `8b318c4e8383896a61871efb8211ebb3a923e2e3`.
+The full backup covers that commit before the supporting corollary and
+finite comparison. It was verified on the storage volume at
+`/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261221T181039Z-8b318c4e8383-uniform-deletion-repair.dABINf`.
+The SHA-256 of `SHA256SUMS` is
+`c90fe77e765b70c4ae0f68487cf7c37c01e6576095fc5f88a35a3d73eee97c3f`.
+The SHA-256 of `receipt.json` is
+`6c4e4acc2958dd3583b85173211d6f9b5acece5e2124cf4b104fc252dba2b727`.
+
 ## 21 December after the audit
 
 Paused after three analytic drafts, based on `c7cc0d1`. They require
