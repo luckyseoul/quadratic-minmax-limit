@@ -2,6 +2,25 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-21 — Paused after the repair comparison
+
+Read [the latest log](RESEARCH_LOG.md#21-december-after-the-audit).
+The three analytic drafts extend the snapshot covered by the audit.
+No jobs are running from this session. No independent review is claimed.
+
+* [Repair cost, (3)–(4)](evidence/NOTE_2026-12-21_REPAIR_COST.md#4-selection-or-changes-to-the-edges)
+  rules out following the optima through uniform deletions with
+  sublinear expected edits at every step. The policy may reoptimize
+  globally. An exceptional chosen deletion can evade this theorem.
+* [Sparse edits](evidence/NOTE_2026-12-21_SPARSE_EDITS.md) supplies a
+  separate proof at small fractions. Check the conditional fourth
+  moment estimate in §1 and the Gaussian comparison in §3.
+* [Moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md) gives a
+  precise outstanding test in (10). On the smaller board the removed
+  row has no stationarity equation. Bound its average field moment
+  and the extra gain at exact minima, or obtain a different comparison
+  of the values. No inference from Hamming distance alone will suffice.
+
 ## 2026-12-21 — Paused after the audit
 
 Start with the [scorecard](AUDIT.md), [proof benchmarks](docs/audit/benchmarks.md)

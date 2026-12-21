@@ -12,6 +12,12 @@ largest possible drop between any two sufficiently late normalized
 minima tends to zero. The audit separates that requirement from the
 optional strategies below.
 
+**After the audit, 21 December.** A [new proof draft](evidence/NOTE_2026-12-21_REPAIR_COST.md)
+shows that deleting uniformly from $2n$ to $n$ while returning to an
+optimum requires at least $\eta n^2$ edge changes with high probability,
+for some fixed $\eta>0$. This measures how much the signings must change.
+Their optimal scores could still be close. [Current handoff](HANDOFF.md)
+
 **[One-page proof map](GOAL.md)** · [Paper (PDF)](paper/quadratic-minimax.pdf) · [Short writeup](paper/) · [LaTeX](paper/quadratic-minimax.tex)
 
 The December 15 paper collects the bounds, proves a new estimate for

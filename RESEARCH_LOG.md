@@ -21,6 +21,47 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 21 December after the audit
+
+Paused after three analytic drafts, based on `c7cc0d1`. They require
+independent review. No finite computation or new test run was used.
+Searches covered the current notes and code, linked checkout, branch
+and archive snapshots, campaign tarballs and the two preserved draft
+directories. The older audit remains a dated snapshot.
+
+* [Consecutive optimum repair](evidence/NOTE_2026-12-21_REPAIR_COST.md).
+  The masked test supplies a score averaged over masks. Smooth the
+  updates in reverse order to bound the spin correlation operator
+  **conditional on every mask**. Even an arbitrary choice of edits
+  after seeing the set then needs order $k^2$ changes, except on an
+  exponentially rare set. The same proof charges biased deletion by
+  its entropy cost. This rules out a cheap uniform path through the
+  optima, without comparing their values.
+* [Sparse restrictions](evidence/NOTE_2026-12-21_SPARSE_EDITS.md).
+  Products of sampled columns control a quadratic test chosen from
+  those columns. This lets the diagonal resolvent argument apply to
+  small restrictions. A bounded spin correlation norm survives
+  adversarial edits. The older independent-sign threshold is stronger
+  without edits. Do not infer the same threshold after edits.
+* [One moment constraint per coordinate](evidence/NOTE_2026-12-21_MOMENT_PRICES.md).
+  The approximation is uniform on the same signing. Duplicating a
+  cheap vertex gives bounded prices at every exact minimum of this
+  game. Both Hessian inequalities apply because each sign has positive
+  probability. Equation (12) gains even at zero missing field. The
+  coefficient in (14) decays with the exponent. Reopen with a new
+  estimate on the **survivor** in (10). The full-board field floor
+  applies only to present rows.
+
+**Other checks.** Allowing empty spins with a linear reward for each
+absence leaves the all-empty competitor. At zero temperature the full
+board cannot beat it once that reward exceeds the mean score per
+vertex, below the required marginal price. A forced number of absences
+leaves a boundary term. Product budgets that admit a random $k$-set
+of active spins of magnitude $(n/k)^{3/4}$ also fail as uniform
+approximations. The normalized payoff then equals the sample's
+normalized score, which typically exceeds $1/2$ at sparse density.
+The earlier successive-row entropy balance was left closed.
+
 ## Live comparison
 
 **20 December, observations and adaptive repairs.** The [family 386

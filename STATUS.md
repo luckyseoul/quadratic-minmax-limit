@@ -13,6 +13,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**21 December, after the audit.** The [repair cost draft](evidence/NOTE_2026-12-21_REPAIR_COST.md)
+gives an obstruction for consecutive Boolean minimizers under uniform
+deletion. The [sparse sample draft](evidence/NOTE_2026-12-21_SPARSE_EDITS.md)
+handles both orientations below $2/\pi$ with a quadratic edit budget
+at sufficiently small sampling fractions. The [moment draft](evidence/NOTE_2026-12-21_MOMENT_PRICES.md)
+gives positive upper and lower multiples of $\sqrt n$ for increments
+of an approximating game. Its lower coefficient falls short of the
+one needed in (10). All three await independent review. The audited
+bounds and the proof registry are unchanged.
+
 **20 December, information in a deletion.** [Four new source
 papers](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md) suggested ways
 to compare choices made after observing the signs. The [finite

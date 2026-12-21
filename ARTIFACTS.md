@@ -4,6 +4,19 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**21 December 2026, post-audit proof drafts.** [Repair comparison](evidence/NOTE_2026-12-21_REPAIR_COST.md),
+[sparse edits](evidence/NOTE_2026-12-21_SPARSE_EDITS.md) and
+[moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md).
+The following SHA-256 digests identify the proof texts. No numerical
+run or status promotion accompanies this update.
+
+* `NOTE_2026-12-21_MOMENT_PRICES.md`
+  `9f4b5af7511cc779d05b7e649bbe101ddd96705e35cf0d424660cd32040000c5`
+* `NOTE_2026-12-21_REPAIR_COST.md`
+  `7cd5ace880863772a24e209b9df9599dda4f9a590884505ef5f76d6009053a89`
+* `NOTE_2026-12-21_SPARSE_EDITS.md`
+  `bc297e36c47f3d910bd9586bfcac1be8d97d60f405844c7cead0202ccbd2fa99`
+
 * 20 December 2026. [Family 386 and applications](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md),
   [tree comparison](evidence/preprint_delta_20261220/scan.json),
   [exact information thresholds and run history](evidence/preprint_delta_20261220/),
