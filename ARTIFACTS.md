@@ -1,5 +1,9 @@
 # Preserved research artifacts
 
+The [21 December audit](docs/audit/README.md) records coverage, branch
+ancestry, manifest checks, failed runs and corrections. Its [filterable
+index](docs/audit/work-index.xlsx) covers the paused research snapshot.
+
 * 20 December 2026. [Family 386 and applications](evidence/NOTE_2026-12-20_PREPRINT_DELTA.md),
   [tree comparison](evidence/preprint_delta_20261220/scan.json),
   [exact information thresholds and run history](evidence/preprint_delta_20261220/),
@@ -255,12 +259,15 @@ range only. The larger even orders keep `residual_ii_full_closed=False`.
 For a Paley reference `C_p` of order `n=p^2+1`, let
 `delta_p = Phi(C_p) - m_n >= 0`.
 
-`delta_p <= 2` is the strong uniform-gap target. `delta_p = o(p^3)` is
-asymptotic reference optimality. The former implies the latter; the reverse
-has not been proved. Combined with the proved asymptotic reference value
-and ratio-dense orders, the latter suffices for `L=1/2`. Neither is known
-necessary for convergence without specifying its value. Historical `E1`
-notation is overloaded: inspect the explicit formula before reusing it.
+The literal `delta_p <= 2` for every prime `p >= 5` fails at
+[orders 26 and 50](evidence/NOTE_2026-09-19_PALEY_P2_CLUSTER.md).
+An eventual bound of two would imply `delta_p = o(p^3)`, which is
+asymptotic reference optimality. The exact reference score and
+ratio-dense orders would then give a limit of `1/2`.
+The [December draft](evidence/NOTE_2026-12-12_STRICT_UPPER.md) would
+exclude even this weaker assertion. Neither asymptotic condition is known
+necessary for convergence without specifying its value. Check the explicit
+formula before reusing historical `E1` notation. It has several meanings.
 
 Legacy `main_L_from_e1` fields are route-local implication diagnostics,
 not global status. The authoritative original-problem registry is

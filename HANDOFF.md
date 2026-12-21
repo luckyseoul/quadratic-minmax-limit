@@ -2,6 +2,20 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-21 — Paused after the audit
+
+Start with the [scorecard](AUDIT.md), [proof benchmarks](docs/audit/benchmarks.md)
+and [results by route](docs/audit/routes.md). The [evidence index](docs/audit/README.md)
+covers `8f1dc09`, including the December 20 pause below. No research,
+proof rerun or follow-up job was started for this audit. The [registry](src/original_mo_status.py)
+is unchanged. The December analytic claims still need independent review.
+
+The last comparison still needs a lower bound on the **net** saving
+at exact optima. For the two-temperature version this is [equation (8)](evidence/NOTE_2026-12-20_COMPLETION_REPAIRS.md#3-which-part-of-the-entropy-is-available-for-the-slope).
+The successive-row calculation duplicates the entropy balance. Check
+the index for the same quantity, assumptions and required error before
+any future work. The older entries below are historical.
+
 ## 2026-12-20 — Paused after the family 386 comparison
 
 Research stopped at `025aa90b0e5c4c2ba5656a17e2bfc0796c10ab6d`.

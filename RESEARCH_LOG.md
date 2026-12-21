@@ -7,6 +7,8 @@ and [STATUS](STATUS.md) distinguish reviewed claims from drafts.
 [HANDOFF](HANDOFF.md) gives the history and [the prior audit](evidence/PROPOSITION_DEDUP_AUDIT_2026-08-30.md)
 indexes earlier propositions. This page covers the current attempts.
 It is not an exhaustive history.
+The [21 December audit](AUDIT.md) consolidates the earlier work and
+the [verification record](docs/audit/README.md). Research remains paused.
 
 ## How to avoid a repeat
 
@@ -1003,6 +1005,15 @@ the vertex or a property specific to exact optimization.
 | Critical pressure and disorder averaging | [The common-temperature estimates](evidence/NOTE_2026-09-02_THERMODYNAMIC_INTERPOLATION_GATE.md) leave an extensive gap. [The exact balanced interpolation, (19)](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md) retains a signed imbalance. | Control the imbalance at the actual minimum or the exponentially weighted disorder law. The 14 December inverse-partition attempt leaves an edge-removal correction. An interpolation allowing repeated edges also permits cancellations forbidden in the complete signing. No comparison with the required model was obtained. |
 
 ## Last major checkpoint
+
+The family 386 comparisons and finite certificates were published at
+`025aa90b0e5c4c2ba5656a17e2bfc0796c10ab6d`. The [verification record](docs/audit/README.md#last-research-backup)
+gives the backup path, digests and coverage. The December 20 pause
+`8f1dc094124fed8b7465b54a23dc60452ed923d7` added only a handoff.
+The [two-temperature estimate](docs/audit/benchmarks.md#two-temperatures-and-the-duplicate-calculation)
+remains open. No new saving follows from successive-row accounting.
+
+## December 17 pressure checkpoint
 
 The small-coupling pressure limit and the planar formula were published at
 `4c8475cc50cf8c8e295d264e5f13e4e1682cb7c2`. The full working tree and

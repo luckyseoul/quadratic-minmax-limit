@@ -4,6 +4,14 @@
 [MathOverflow question 413935](https://mathoverflow.net/questions/413935).
 The key difficulty is comparing the best scores at different orders.
 
+**[Research audit · 21 December](AUDIT.md)** · [Proof benchmarks](docs/audit/benchmarks.md) · [Results by route](docs/audit/routes.md) · [Work index (Excel)](docs/audit/work-index.xlsx)
+
+**Status — OPEN, research paused.** The bounds locate all possible
+limiting scores. To prove convergence it suffices to show that the
+largest possible drop between any two sufficiently late normalized
+minima tends to zero. The audit separates that requirement from the
+optional strategies below.
+
 **[One-page proof map](GOAL.md)** · [Paper (PDF)](paper/quadratic-minimax.pdf) · [Short writeup](paper/) · [LaTeX](paper/quadratic-minimax.tex)
 
 The December 15 paper collects the bounds, proves a new estimate for

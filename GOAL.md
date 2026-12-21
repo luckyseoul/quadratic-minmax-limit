@@ -7,6 +7,8 @@ Does $\alpha_n=m_n/n^{3/2}$ converge? [See the game](README.md#a-game-on-five-ve
 The original MO limit is OPEN. Either a complete convergence proof or a
 complete nonconvergence proof answers the question. Identifying a value
 is a separate claim and is not required for an existence proof.
+The [audit](AUDIT.md) gives the exact finish line, [error budgets](docs/audit/benchmarks.md)
+and [what has already been tried](docs/audit/routes.md).
 
 ## A second sufficient comparison
 

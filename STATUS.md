@@ -1,6 +1,8 @@
 # Current mathematical status
 
-Updated 2026-12-20. The original MO limit is OPEN.
+Audited 2026-12-21. The original MO limit is OPEN. Research is paused.
+The [audit](AUDIT.md) separates completed results, [quantitative proof
+benchmarks](docs/audit/benchmarks.md) and [unresolved work](docs/audit/routes.md).
 The [one-page proof map](GOAL.md) explains the active question.
 The [research log](RESEARCH_LOG.md) tracks active and paused attempts.
 The [paper](paper/quadratic-minimax.pdf) and [short writeup](paper/README.md)
@@ -514,11 +516,16 @@ $K^2\approx0.145451$. Only the scalar integral for $g$ uses the
 [integer certificate](scripts/adaptive_gaussian_floor.py).
 The upper comparison of actual minima remains open.
 
-**E(1) has a proposed disproof.** The [strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+**Paley gap correction.** The [order-26 and order-50 witnesses](evidence/NOTE_2026-09-19_PALEY_P2_CLUSTER.md)
+give raw gaps of at least 4 and 6. So the statement “the gap is at most
+two for every prime $p\ge5$” is false. An eventual bound allows finite
+exceptions. See [the distinct quantifiers](docs/audit/routes.md#paley-and-the-historical-propositions).
+
+**Asymptotic E(1) has a proposed disproof.** The [strict upper bound](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
 gives $\limsup_n\alpha_n\le 1/2-c$ for an unspecified absolute $c>0$.
 At $n=p^2+1$, the [exact Paley value](evidence/PROOF_rho_eq_1.md)
 is $np/2$. Thus the normalized gap has liminf at least $c$ on these
-orders alone. Both asymptotic optimality and the stronger gap-two
+orders alone. Both asymptotic optimality and an eventual gap-two
 inequality would fail. Independent review is pending. Keep the reviewed
 bounds and the global completion registry unchanged during review.
 
@@ -925,9 +932,10 @@ they do not establish sharp proportional restriction or convergence.
 Residual (ii) is parked as an optional route-local open lemma. Its former
 status as an unavoidable obstacle was a bookkeeping error. The same applies
 to treating an E1/bi-tight conjunction as an if-and-only-if test for the
-original limit. The gap-two condition is stronger than the asymptotic
-optimality needed to transfer the value `1/2`; neither has been proved
-necessary for convergence.
+original limit. An eventual gap-two bound is stronger than the asymptotic
+optimality needed to transfer the value `1/2`. The literal all-prime bound
+has [finite counterexamples](docs/audit/routes.md#paley-and-the-historical-propositions).
+Convergence to an unspecified value does not require choosing this route.
 
 The active global proof registry is `src/original_mo_status.py`.
 `src/e1_main_chain_status.py` retains separate optional-route diagnostics.
