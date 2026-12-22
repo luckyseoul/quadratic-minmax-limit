@@ -2,6 +2,22 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-22 — Paused at the comparison of vertex budgets
+
+Stopped at Nick's request. No jobs remain. Do not replay the
+[finite checks](evidence/moment_comparison_20261221/) or expand the
+deletion census. The order-ten example repeats the strategic lesson
+from December 15 for a different objective.
+
+The [new analytic draft](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
+starts at a common quadratic endpoint and reaches the Boolean score
+exactly. It needs independent review. Read (7) for the consequence
+of a gap and (8) for a sufficient comparison. The missing step is
+to use actual minimizing signings to control the excess in capped
+vertex budget use between orders. Stationarity and a tail bound
+alone do not give that ordering. Resume only with a quantitative
+mechanism for this step or a distinct implication. No bound changed.
+
 ## 2026-12-21 — Stop after the final Soulkiller run
 
 All session computations are complete. The [last run](evidence/repair_targets_20261221/)

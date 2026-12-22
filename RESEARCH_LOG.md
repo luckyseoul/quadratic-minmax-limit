@@ -21,6 +21,25 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 22 December pause
+
+Started from verified main at `5fdb560d4028c7f7edfa3dc4a9affcf2bddf6c22`.
+[Contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md) varies
+the moment exponent at fixed order. Its derivative involves one
+vertex under an optimal play, distinct from predicting successive
+rows of a random signing. The dimension-free bound (3) permits
+fixed cutoffs. The cross-order inequality (8) is unproved.
+The draft has not been independently reviewed.
+
+[Soulkiller checks](evidence/moment_comparison_20261221/) completed.
+Park the finite line. The redesigned order-nine class already
+appears in the December 15 comparison. No further search is queued.
+SHA-256 of the draft is
+`90ba206d2692f218fe196bbd06dbb2a5969c7e463e150fe4db7987f6d6ab4796`.
+The [check manifest](evidence/moment_comparison_20261221/check.sha256)
+has SHA-256
+`55f0bdc1d140226b90af129b3a6a2065b452aabfc044893050d220ddf6a21746`.
+
 ## 21 December final comparison
 
 **Paused.** [Block deletions](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)

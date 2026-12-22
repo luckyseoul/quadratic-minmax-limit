@@ -13,6 +13,11 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**22 December, paused.** The [vertex budget draft](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
+gives an interpolation and a sufficient comparison in (8). That
+inequality is unproved. The [finite checks](evidence/moment_comparison_20261221/)
+are complete. No change to the audited bounds or proof registry.
+
 **21 December, final comparison.** The [block deletion draft](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)
 bounds the fraction of cheap repairs for all block sizes on one board.
 It has separate conclusions for local and global minimizers and awaits
