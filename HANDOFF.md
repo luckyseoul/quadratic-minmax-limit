@@ -18,6 +18,21 @@ vertex budget use between orders. Stationarity and a tail bound
 alone do not give that ordering. Resume only with a quantitative
 mechanism for this step or a distinct implication. No bound changed.
 
+**Literature to check when work resumes.** These are leads only.
+The pause and reopening criteria above still apply.
+
+1. Read [Gozlan on convex-order projections](https://arxiv.org/abs/2612.13123)
+   with [Che et al. on observable constraints](https://arxiv.org/abs/2612.02887).
+   Check whether the contact equations can bound the coupling error in
+   (9) without assuming convex order or martingale feasibility.
+2. For the pressure route, check [Chen, Issa and Mourrat](https://arxiv.org/abs/2612.07384)
+   for a change of variables that could distinguish global optimizers
+   from stationary points. Their spherical setting differs from ours.
+3. Secondary checks include [Wu and Peng on transport costs](https://arxiv.org/abs/2612.00092)
+   if convex order is established, and [Young on partial Hadamard matrices](https://arxiv.org/abs/2612.12372)
+   for cross-order constructions. Partial orthogonality alone gives no
+   comparison of minimizing signings.
+
 ## 2026-12-21 — Stop after the final Soulkiller run
 
 All session computations are complete. The [last run](evidence/repair_targets_20261221/)
