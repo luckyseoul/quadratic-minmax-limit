@@ -13,6 +13,13 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**23 December, Astra.** A direct `gpt-6.3-astra` call at effort
+`ultra` returned UNCERTAIN. It did not prove \(H=L\) or \(H>L\).
+The unreviewed contact-floor estimates are in
+[that note](evidence/NOTE_2026-12-23_ASTRA_CONTACT_FLOORS.md).
+The earlier same-day gluing suggestion was `gpt-6.1-sol` and is not
+this consult. No change to the audited bounds or proof registry.
+
 **23 December.** The five literature leads queued on 22 December do
 not bound the coupling excess in (9) of the vertex-budget draft.
 Inequality (8) stays unproved. One referee suggestion, almost

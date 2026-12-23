@@ -2,6 +2,20 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-23 — Astra on the contact floors
+
+The original MO limit is OPEN. Nothing below was entered in
+`src/original_mo_status.py`. No bound changed.
+
+The gluing suggestion in the next section came from `gpt-6.1-sol`.
+That was the old referee pin. It is not the consult. A direct Codex
+0.179.0 call on `gpt-6.3-astra` at effort `ultra` returned
+UNCERTAIN, confidence 0.95. It did not prove \(H=L\) or \(H>L\).
+The text is saved, unreviewed, in
+[the contact-floor note](evidence/NOTE_2026-12-23_ASTRA_CONTACT_FLOORS.md).
+Do not cite those estimates as theorems. The open question it left
+is the one-sided cap comparison on compact height intervals.
+
 ## 2026-12-23 — Literature check and one gluing suggestion
 
 The original MO limit is OPEN. Nothing below was entered in
