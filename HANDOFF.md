@@ -2,6 +2,60 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-23 — Literature check and one gluing suggestion
+
+The original MO limit is OPEN. Nothing below was entered in
+`src/original_mo_status.py`. No bound changed. Do not repeat these
+five reads, and do not open a signing-gluing attack from the
+suggestion below.
+
+The five leads queued on 22 December were read. None bounds the
+coupling excess in (9) of the
+[contact-spread draft](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md).
+Inequality (8) stays unproved. Resume only with a quantitative
+mechanism for that excess, or with a distinct implication.
+
+1. Gozlan, arXiv:2612.13123, proves that the forward quadratic
+   Wasserstein projection of \(\nu\) onto the convex-order upper set
+   of \(\mu\) equals \(\mu\) when \(\mu=e^{V}\gamma\) and
+   \(\nu=e^{-W}\gamma\) with \(V\) and \(W\) convex. Martingale
+   couplings are confined to affine contact sets only after convex
+   order is already known. The budget marginal \(R\) is not known to
+   lie in that Gaussian class.
+2. Che, Das, Lim and Sun, arXiv:2612.02887, prove duality for
+   martingale optimal transport after adding finitely many observable
+   prices. The argument assumes the martingale-feasible set is
+   already nonempty. It does not bound the distance to that set.
+3. Chen, Issa and Mourrat, arXiv:2612.07384, identify the
+   Crisanti–Sommers formula with the Hopf formula for spherical
+   multi-species spin glasses by the change of variables
+   \(p=\lambda_\infty\odot(\Phi\circ Q_\zeta)\). Uniqueness of that
+   maximizer, for spherical zero field and for centered Ising, is a
+   statement about a disorder-averaged free energy. It does not
+   separate a global Seidel minimizer from a stationary signing.
+4. The cited arXiv:2612.00092 is a data-poisoning note by Kurnala
+   and Elsayed, not a transport-cost paper. Convex order was not
+   established, so no transport-cost bound applies.
+5. Young, arXiv:2612.12372, proves that there are at least
+   \(n-O(n^{3/4})\) pairwise orthogonal vectors in \(\{\pm1\}^n\)
+   when \(4\mid n\). Partial orthogonality does not compare
+   minimizing signings. The Hadamard route stays closed.
+
+A `suggest_direction` call (Codex, `gpt-6.1-sol`, effort ultra)
+returned one sufficient inequality: for \(b_n=m_n/\sqrt n\), a
+universal \(K\) and \(n_0\) with
+\(b_{r+s}\le b_r+b_s+K\sqrt{r+s}\) whenever
+\(n_0\le r\le s\le 3r\). A balanced merge of blocks of size about
+\(n\) would then give \(H\le\alpha_n+O(n^{-1/2})\), hence \(H=L\).
+The call also recorded why a triangle inequality cannot prove it:
+every cross block has infinity-to-one norm at least
+\((\sqrt{2/\pi}+o(1))n^{3/2}\), above the rescaling slack
+\((\sqrt2-1)n^{3/2}\). Exact subadditivity of \(b_n\) already fails
+at orders \(5+5\)
+([Fekete note](HANDOFF.md#2026-10-21-feketes-lemma-does-not-apply-to-the-certified-minima)).
+The cancellation needed to beat the triangle inequality is the same
+cross-block control already left open. Do not restart it.
+
 ## 2026-12-22 — Paused at the comparison of vertex budgets
 
 Stopped at Nick's request. No jobs remain. Do not replay the

@@ -13,6 +13,14 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**23 December.** The five literature leads queued on 22 December do
+not bound the coupling excess in (9) of the vertex-budget draft.
+Inequality (8) stays unproved. One referee suggestion, almost
+subadditivity of \(m_n/\sqrt n\) with an error \(K\sqrt{r+s}\), is a
+sufficient comparison whose triangle-inequality proof is the existing
+cross-block obstruction. No change to the audited bounds or proof
+registry. The original MO limit is OPEN.
+
 **22 December, paused.** The [vertex budget draft](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
 gives an interpolation and a sufficient comparison in (8). That
 inequality is unproved. The [finite checks](evidence/moment_comparison_20261221/)

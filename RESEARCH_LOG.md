@@ -21,6 +21,24 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 23 December literature check
+
+Read the five leads named in the 22 December handoff. None bounds
+the excess of \(Y=\mathbb E[R_n\mid R_m]\) over \(R_m\) in (9) of
+[contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md).
+Gozlan's projection identity needs the Caffarelli density class.
+The observable-transport duality assumes a nonempty martingale set.
+The spherical Hopf change of variables does not select a Seidel
+minimizer. The cited transport identifier is a different paper, and
+convex order was not established. Young's partial Hadamard theorem
+does not compare minima. Do not reread these for (9).
+
+The one suggested gluing bound on \(m_n/\sqrt n\) is unproved. Its
+triangle-inequality route is the recorded cross-block budget gap.
+Exact subadditivity already fails at orders \(5+5\). Do not open
+another gluing search. Inequality (8) remains the unproved
+comparison.
+
 ## 22 December pause
 
 Started from verified main at `5fdb560d4028c7f7edfa3dc4a9affcf2bddf6c22`.
