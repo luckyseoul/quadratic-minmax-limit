@@ -2,6 +2,51 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-23 — Contact-floor proofs, weak-transport duality and crossovers
+
+The original MO limit is OPEN. Nothing below was entered in
+`src/original_mo_status.py`. No bound changed.
+
+The [new analytic draft](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
+(pending independent review, with [93 staged checks](evidence/contact_projections_20261223/result.json))
+supplies self-contained proofs for the four contact-floor estimates recorded
+in [Astra contact floors](evidence/NOTE_2026-12-23_ASTRA_CONTACT_FLOORS.md),
+extends the simultaneous floor inequality to all signings $A\in\mathcal S_n$
+($n\ge3$), proves quadratic endpoint rigidity $F_0(A)=n\sqrt{n-1}/2\iff A^2=(n-1)I_n$
+with an explicit operator-norm stability bound, and resolves the variational
+form of the compact-height cap comparison:
+
+* For any unit-mean laws $\mu_m,\mu_n$ on $[0,\infty)$, the one-sided
+  barycentric convex-order projection deficit in (9) of
+  [contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md) equals
+  $\overline{\mathcal T}_+(\mu_n\mid\mu_m)=\frac12\inf_{\zeta\le_{\rm cx}\mu_n}W_1(\mu_m,\zeta)
+  =\sup_{h>0}[S_n(h)-S_m(h)]_+$. Combined with the polynomial-in-$p$
+  contact-floor bound and the $(1+t/2)$-moment cap, (8), the optimal
+  coupling cost in (9) and $\sup_{h\in[b,U]}[S_n(t,h)-S_m(t,h)]_+$ on
+  compact height intervals are two-sided quantitatively equivalent at
+  every $t\in(0,1)$ and bounded universally by $I_m(t)$. (Bibliographic
+  note: the 1D martingale transport paper intended by `2612.00092` is
+  Wu and Peng, `hexagon:2612.00092v2`; it requires $\mu_m\le_{\rm cx}\mu_n$,
+  where $\overline{\mathcal T}_+=0$ already.)
+* Contact entropy rigidity gives $I_A(t)=0\iff R=1\text{ a.s.}\iff F_t(A)=\Phi(A)$.
+  On $C_6$, $F_t(C_6)=(3\sqrt5)^{1-t}5^t$ with $t$-independent contact
+  marginal $\frac16\delta_3+\frac56\delta_{3/5}$, so $\min_i\rho_i(t)=3/5<1$
+  right down to $t\downarrow0$ on a global minimizer. At Paley square orders
+  $n=q^2+1$ where every symmetric conference signing attains
+  $\frac12 n\sqrt{n-1}>m_n$, the conference plateau ends at $0<t_*(n)<1$
+  with coexisting global minimizers having separated contact laws ($\delta_1$
+  versus $\mu_*$ with $\overline{\mathcal T}_+(\delta_1\mid\mu_*)=1-S_{\mu_*}(1)>0$);
+  at $n=10$, quantitative stability and the stored $p=7$ rational box
+  certificate bracket $7.48\times10^{-7}<t_*(10)<5/7$ without a new census.
+
+**Next implication.** Inequality (8) of [contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
+remains unproved. Because equal optimal scores can coexist with separated
+contact marginals at conference crossovers, single-order stationarity and
+closeness of $f_n(t),f_m(t)$ cannot bound $\sup_{h\in[b,U]}[S_n(t,h)-S_m(t,h)]_+$
+by themselves; resume only with a cross-order mechanism controlling which
+contact marginals arise along minimizing sequences away from isolated
+conference plateaus, or with a distinct convergence comparison in [GOAL.md](GOAL.md).
+
 ## 2026-12-23 — Astra on the contact floors
 
 The original MO limit is OPEN. Nothing below was entered in

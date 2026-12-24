@@ -1,0 +1,11 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-21_CONTACT_SPREAD.md": "90ba206d2692f218fe196bbd06dbb2a5969c7e463e150fe4db7987f6d6ab4796",
+  "evidence/NOTE_2026-12-23_ASTRA_CONTACT_FLOORS.md": "037014e79427603cb5f6fc6461ad0f01eb4308620efd1f69768d360bd27b1850",
+  "evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md": "f0ba29b39ae604adb7edb487ef76cd531444673273f348f857059452e4147b61",
+  "evidence/moment_comparison_20261221/crossover.json": "8710e1683d24fdb2d4f68460637f4d6101150bcebc7a7cf271c5f8fa4e9ab740",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "src/original_mo_status.py": "9e181f39b92bc0fd92d2b62eebd22f9d79eb16a4b9098b6d3aba673cb2ad138e",
+  "tests/test_contact_projections.py": "4cec333c01a78719e57312f1226604938b760e669142576d9c0c75f819eac252",
+  "tests/test_original_mo_status.py": "1bb471b783e367b01bc3a100f54110cb22930c740f1cc9b40bea6cd7f471dadf"
+}

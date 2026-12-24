@@ -21,6 +21,30 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 23 December contact floors, projection duality and crossovers
+
+[Contact projections](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
+supplies self-contained proofs (pending independent review) for the four
+contact-floor claims saved in
+[Astra contact floors](evidence/NOTE_2026-12-23_ASTRA_CONTACT_FLOORS.md),
+using $\epsilon$-free $C^2$ contact Hessians and pairing $D_x-sA\succeq0$
+with $W+sA\succeq0$ on $\sqrt{n-1}\,e_i\pm sAe_i$ so the cubic term
+$\mp se_i^TA^3e_i$ cancels on every signing. It also proves quantitative
+conference rigidity at $t=0$, exact 1D weak-transport hinge duality
+$\overline{\mathcal T}_+(\mu_n\mid\mu_m)=\frac12\inf_{\zeta\le_{\rm cx}\mu_n}W_1(\mu_m,\zeta)
+=\sup_{h>0}[S_n(h)-S_m(h)]_+$ (establishing two-sided quantitative
+equivalence between (8), (9) and compact height intervals $[b,U]$ without
+$2^p$ loss near $t=1$, and recording that the intended 1D martingale
+transport paper `hexagon:2612.00092v2` by Wu and Peng applies only after
+convex order holds), contact entropy rigidity, the exact curve
+$F_t(C_6)=(3\sqrt5)^{1-t}5^t$ ($\rho_i\equiv3/5$), and coexisting separated
+contact laws at Paley square crossovers ($7.48\times10^{-7}<t_*(10)<5/7$
+using Theorem 1 stability and the stored $p=7$ rational box certificate).
+[Staged Soulkiller verification](evidence/contact_projections_20261223/result.json)
+passed 93 checks across 24 workers. Inequality (8) remains open because
+value closeness and single-order stationarity do not exclude separated
+contact marginals across orders.
+
 ## 23 December literature check
 
 Read the five leads named in the 22 December handoff. None bounds

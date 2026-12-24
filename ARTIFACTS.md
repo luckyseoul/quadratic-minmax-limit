@@ -4,6 +4,22 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**23 December 2026, contact floors and projection duality.**
+[Analytic draft](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md),
+[verification tests](tests/test_contact_projections.py),
+[staged inputs](evidence/contact_projections_20261223/inputs.json) and
+[93 checks](evidence/contact_projections_20261223/result.json).
+No status promotion accompanies this update; independent review is pending.
+
+* `evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md`
+  `f0ba29b39ae604adb7edb487ef76cd531444673273f348f857059452e4147b61`
+* `tests/test_contact_projections.py`
+  `4cec333c01a78719e57312f1226604938b760e669142576d9c0c75f819eac252`
+* `evidence/contact_projections_20261223/inputs.json`
+  `c5dcfeecf9ed82db6c1db5ad832566ebc0dfefcc7c3a089ee05639cb6ac6609a`
+* `evidence/contact_projections_20261223/result.json`
+  `01dc2be5a26e175dd84f193454330e5ce91a0eca2c239a5d2dbf5a0abeed9cdb`
+
 **21 December 2026, final comparison.** [Local and exact minimizers](evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md)
 and [three Soulkiller searches](evidence/repair_targets_20261221/).
 SHA-256 digests follow in file order.

@@ -13,6 +13,21 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**23 December, contact projections draft.** The
+[contact-projections draft](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
+proves the four contact-floor estimates recorded in the Astra note below
+(with the simultaneous floor bound holding on every signing), establishes
+quadratic endpoint conference rigidity with quantitative stability, proves
+exact weak-transport hinge duality
+$\overline{\mathcal T}_+(\mu_n\mid\mu_m)=\sup_{h>0}[S_n(h)-S_m(h)]_+$
+linking (8), (9) and compact height intervals in the vertex-budget draft,
+computes $F_t(C_6)=(3\sqrt5)^{1-t}5^t$ in closed form, and exhibits
+coexisting separated contact marginals at first-order conference crossovers
+($7.48\times10^{-7}<t_*(10)<5/7$ at order ten). Independent review is
+pending. [93 checks](evidence/contact_projections_20261223/result.json).
+Inequality (8) stays unproved, and no change is made to the audited bounds
+or proof registry.
+
 **23 December, Astra.** A direct `gpt-6.3-astra` call at effort
 `ultra` returned UNCERTAIN. It did not prove \(H=L\) or \(H>L\).
 The unreviewed contact-floor estimates are in
