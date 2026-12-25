@@ -4,6 +4,22 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**25 December 2026, affine-line residuals, cores and blow-up obstructions.**
+[Analytic draft](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md),
+[verification tests](tests/test_affine_residual_obstructions.py),
+[staged inputs](evidence/affine_residual_obstructions_20261225/inputs.json) and
+[61 checks](evidence/affine_residual_obstructions_20261225/result.json).
+No status promotion accompanies this update; independent review is pending.
+
+* `evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md`
+  `89e79b307a939ec94035c6cbbab100881dbb2357fdebae4366b0c3370951ec49`
+* `tests/test_affine_residual_obstructions.py`
+  `9ed0586d85474e8b5a074d660104dcf5a21d23a7c416170ffb2666e89b616fc4`
+* `evidence/affine_residual_obstructions_20261225/inputs.json`
+  `651f01a4a3735a436de6889031bc7b60984316fd83bb30a4a10626d1915d9b20`
+* `evidence/affine_residual_obstructions_20261225/result.json`
+  `1233df27c23a7b79490c3b6fc3869f3cf399594884c97dca2332a97896ca44d8`
+
 **24 December 2026, cross-order envelopes and deletion obstructions.**
 [Analytic draft](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md),
 [verification tests](tests/test_cross_order_envelopes.py),

@@ -2,6 +2,69 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-25 — Small-coefficient residuals, Bondareva–Shapley cores and obstructions to affine-line blow-ups
+
+The original MO limit is OPEN. Nothing below was entered in
+`src/original_mo_status.py`. No bound changed.
+
+The [new analytic draft](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md)
+(pending independent review, with [61 staged checks](evidence/affine_residual_obstructions_20261225/result.json))
+resolves the open small-coefficient and priced allocation structure in
+§6 of [affine allocations](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+and establishes an elementary width-one all-orders obstruction across
+bounded-norm near-minimizers:
+
+* **Price-floor invariance, Bondareva–Shapley cores and exact minimizer gaps.**
+  For every $A\in\mathcal S_n$, $s\in\{\pm1\}$ and $d\in[0,\infty)^n$,
+  $\frac12\sum_{i=1}^n d_i+W_{*,s}(d)\ge\max(W_{*,s}(0),\max_{y\in[-1,1]^n}[sQ_A(y)+\frac12\sum_{i=1}^n d_i(1-y_i^2)])\ge W_{1,s}(A)\ge P_s(A)$,
+  so nonnegative diagonal prices in (8)–(9) of
+  [affine allocations](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+  cannot lower the allocation term below $W_*(A)$ and embed the
+  variance-charged functional of
+  [scalar replication](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md).
+  At width $k=1$, $W_{1,s}(A)=P_s(A)$ holds iff the coalition game
+  $S\mapsto P_s(A[S])$ has a nonempty Bondareva–Shapley core, giving an
+  all-block-sizes deletion deficit bound. While every Boolean-attaining
+  conference signing (including all Paley square orders $n=q^2+1$) has
+  $W_1(C_n)=W_*(C_n)=\Phi(C_n)=\frac12 n\sqrt{n-1}$, on $C_6$
+  ($\Phi(C_6)=5$) one has $W_1(C_6)=W_2(C_6)=6$ and $W_3(C_6)=63/10$,
+  and **every** exact Boolean minimizer at orders $5\le n\le10$, $C_{14}$
+  ($W_1=49/2>21$) and the stored order-15 exact minimizer ($W_1=61/2>27$)
+  satisfies $W_1(A)>\Phi(A)$ (with $W_1(A)/n^{3/2}>1/2$ on all exact
+  minimizers of orders $7,10,15$, reversing the ordering against $C_{10}$).
+* **Variational lower bound on the polynomial-cutoff residual $D_s(d)$.**
+  Partitioning each fiber into deterministic row-$0$ sites and
+  smoothed-Gaussian line sites concentrates all active lines inside
+  $R_{q^{-\beta}}(X)$ ($0<\beta<1/4$ under $\|w^{i,t}/\sqrt q\|_{\rm op}\le 1+q^{-1/2}$
+  alone, and $0<\beta<1/2$ on permuted Paley site matrices) and proves
+  $\liminf_{q\to\infty}\max_x D_{q^{-\beta},s}(x)\ge\max_{u\in[0,1]^n,\Sigma\succeq0,\Sigma_{ii}=1}[\frac{2}{\pi}\sum_{i<j}sA_{ij}u_i u_j\Sigma_{ij}-\frac12\sum_i d_i u_i]$.
+  In particular, $D_s(0)\ge(2/\pi)V_s(A)\ge(2/\pi)P_s(A)$ never vanishes
+  on any signing ($\frac12(D_+(0)+D_-(0))\ge n\sqrt{n-1}/\pi$), every
+  fiber completion $B\in\mathcal S_{nq^2}$ obeys
+  $\liminf_{q\to\infty}a(B)\ge\max(W_*(A)/n^{3/2},(2/\pi)v(A))$, and
+  achieving $\Phi(A)+\varepsilon n^{3/2}$ in (8)–(9) forces
+  $\sum_{i\in S}d_i^{(s_*)}\ge(4/\pi)V_{s_*}(A[S])-2\varepsilon n^{3/2}$
+  for every $S\subseteq[n]$.
+* **Elementary $C_5$-triangle obstruction near $L$.**
+  For every $t>0$, planting a weak five-class $C_5$ block alongside a
+  spectrally regularized near-minimizer produces arbitrarily large
+  complete signings $A\in\mathcal S_n$ with $\|A\|_{\rm op}=O_t(\sqrt n)$
+  and $a(A)\le L+0.99t$, yet already at width $k=1$ (with no
+  high-dimensional Grothendieck input) $W_1(A)/n^{3/2}\ge L+1.21t$, so
+  both $\liminf_{q\to\infty}a(B)$ (for every fiber completion) and the
+  priced bound (8)–(9) (for all $d^{(+)},d^{(-)}\in[0,\infty)^n$) exceed
+  $L+1.21t$. On the $(1-\eta)/2$ signings $A_n$ of
+  [scalar replication](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md),
+  $W_1(A_n)/n^{3/2}\ge(1-\eta/5)/2>(1-\eta)/2+o(1)$.
+
+**Next implication.** Neither unpriced nor nonnegatively priced
+affine-line blow-ups can preserve thresholds above $L$ on general
+bounded-norm near-minimizers. Any constructive blow-up proof of $H=L$
+along $\alpha_{n_j}\to L$ must either exploit an exact-minimizer structural
+property absent from planted near-minimizers and small exact minimizers
+($n\le15$), or replace independent-line affine lifts with a non-orthogonal
+coupled replication avoiding fractional subset-packing gains.
+
 ## 2026-12-24 — Two-endpoint order selection, price-regular contacts and average-deletion obstructions
 
 The original MO limit is OPEN. Nothing below was entered in

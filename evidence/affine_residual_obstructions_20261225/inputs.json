@@ -1,0 +1,20 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/K15_exact_minimizer_20260911.json": "4de6bae5ce2c3fd144748407b98c3b26bd1bfa397f557130fa7568aa59ad9f37",
+  "evidence/NOTE_2026-09-05_SAME_ORDER_SPECTRAL_REGULARIZATION.md": "8a52b7e4f171cc2089a00a6fd288e041d52605f820e49ace419ddd5fe850bec8",
+  "evidence/NOTE_2026-12-13_ORTHOGONAL_LIFT_GAP.md": "7e45d0fe2922d1cf84885f0b9152afca4c5f7090a29dbc12031dbab8c8d31772",
+  "evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md": "5c7dfa3bc3c752e01c656b283906f534559e50204276dc063469167cfbf0d866",
+  "evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md": "75369cad80e2ee9c82e6e13a1128fddbc052e3a1f0c9518fe76e6fb2c4982eb6",
+  "evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md": "89e79b307a939ec94035c6cbbab100881dbb2357fdebae4366b0c3370951ec49",
+  "evidence/deletion_game_20261215/exact/games_10.json": "45c21f3dd81a2d9d7a9857957dde9828e888d776211c7fc924aeb4615da1f539",
+  "evidence/deletion_game_20261215/exact/games_4.json": "66c4ee21a0aa7c0ec7eed34be84af1ccb23a79de9ea2aced4685749f5c8f8b93",
+  "evidence/deletion_game_20261215/exact/games_5.json": "69d7b6e89d59e915163bb4f16670a8fc7b0e62a3b380cf8bfc35ed2ae47b1667",
+  "evidence/deletion_game_20261215/exact/games_6.json": "f32919897c268412026ebe07bc8033014803faf86b8795ee0e4561a1ddfc37a7",
+  "evidence/deletion_game_20261215/exact/games_7.json": "1cdc87ef0af464e59fc0ccd74eec9f7a7027aeb048a074166ba29e4523615c11",
+  "evidence/deletion_game_20261215/exact/games_8.json": "4dd4ee22ffacfb33babc5025746d1b31abc8c36aed2799e03bceac162a657098",
+  "evidence/deletion_game_20261215/exact/games_9.json": "02412826d6efed2f689ac89e6ab5c443aaf065f9bc90b8250bb78a806fe06479",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "src/original_mo_status.py": "9e181f39b92bc0fd92d2b62eebd22f9d79eb16a4b9098b6d3aba673cb2ad138e",
+  "tests/test_affine_residual_obstructions.py": "9ed0586d85474e8b5a074d660104dcf5a21d23a7c416170ffb2666e89b616fc4",
+  "tests/test_original_mo_status.py": "1bb471b783e367b01bc3a100f54110cb22930c740f1cc9b40bea6cd7f471dadf"
+}

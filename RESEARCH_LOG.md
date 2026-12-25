@@ -21,6 +21,47 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 25 December affine-line small-coefficient residuals, Bondareva–Shapley cores and near-minimizer obstructions
+
+[Affine residual obstructions](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md)
+analyzes the open priced upper bound (8)–(9) in §6 of
+[affine allocations](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+(pending independent review):
+
+* Level-1 Walsh Bessel inequality and $[-1,1]$-valued coordinate tests
+  give $\frac12\sum_i d_i+W_{k,s}(d)\ge\max(W_{k,s}(0),\max_{y\in[-1,1]^n}[sQ_A(y)+\frac12\sum_i d_i(1-y_i^2)])\ge W_{1,s}(0)\ge P_s(A)$
+  for all $d\in[0,\infty)^n$. At width $k=1$, Bondareva–Shapley LP duality
+  identifies $W_{1,s}(0)=P_s(A)$ with nonemptiness of the core of
+  $S\mapsto P_s(A[S])$. Every Boolean-attaining conference matrix
+  (including Paley square orders $n=q^2+1$) has $W_1(C_n)=W_*(C_n)=\Phi(C_n)$,
+  whereas $C_6$ ($\Phi=5$) has $W_1(C_6)=W_2(C_6)=6$ and $W_3(C_6)=63/10$
+  (via $5|Q_{C_6}(v)|\le 7(b_1+3b_2)$ on $\{-2,\dots,2\}^6$), and every
+  exact Boolean minimizer at orders $5\le n\le10$, $C_{14}$ ($W_1=49/2$)
+  and the stored order-15 exact minimizer ($W_1=61/2$) has $W_1(A)>\Phi(A)$
+  (with $W_1(A)/n^{3/2}>1/2$ on all exact minimizers of orders $7,10,15$).
+* Partitioning fiber $i$ into $(1-u_i)q$ deterministic row-$0$ sites and
+  $u_i q$ clipped-Gaussian line sites concentrates all active lines inside
+  $R_{q^{-\beta}}(X)$ ($0<\beta<1/4$ in general, $0<\beta<1/2$ on permuted
+  Paley site arrays) and proves
+  $\liminf_{q\to\infty}\max_x D_{q^{-\beta},s}(x)\ge\max_{u\in[0,1]^n,\Sigma\succeq0,\Sigma_{ii}=1}[\frac{2}{\pi}\sum_{i<j}sA_{ij}u_i u_j\Sigma_{ij}-\frac12\sum_i d_i u_i]$.
+  Hence $D_s(0)\ge(2/\pi)V_s(A)$ never vanishes, every fiber completion
+  $B\in\mathcal S_{nq^2}$ satisfies
+  $\liminf_{q\to\infty}a(B)\ge\max(W_*(A)/n^{3/2},(2/\pi)v(A))$, and
+  achieving $\Phi(A)+\varepsilon n^{3/2}$ in (8)–(9) requires
+  $\sum_{i\in S}d_i^{(s_*)}\ge(4/\pi)V_{s_*}(A[S])-2\varepsilon n^{3/2}$
+  for all $S\subseteq[n]$.
+* Planting a weak five-class $C_5$ block alongside a spectrally
+  regularized near-minimizer gives bounded-norm signings $A\in\mathcal S_n$
+  with $a(A)\le L+0.99t$ yet $W_1(A)/n^{3/2}\ge L+1.21t$ via the five
+  cyclic balanced $3$-class subsets in either orientation (and
+  $W_1(A_n)/n^{3/2}\ge(1-\eta/5)/2>(1-\eta)/2+o(1)$ on the signings of
+  [scalar replication](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)).
+
+[Staged Soulkiller verification](evidence/affine_residual_obstructions_20261225/result.json)
+passed 61 checks across 24 workers. Whether an infinite sequence of
+**exact** global minimizers $\alpha_{n_j}\to L$ can close
+$(W_*(A_{n_j})-\Phi(A_{n_j}))/n_j^{3/2}\to0$ remains open.
+
 ## 24 December cross-order envelopes, price-regular contacts and deletion obstructions
 
 [Cross-order envelopes](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)

@@ -13,6 +13,24 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**25 December, affine residuals and core obstructions draft.** The
+[affine-residual obstructions draft](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md)
+proves that nonnegative diagonal prices in (8)–(9) of the affine-line
+allocation bound never lower the main allocation term below $W_*(A)$,
+identifies $W_{1,s}(A)=P_s(A)$ with Bondareva–Shapley core nonemptiness
+(certifying $W_1(C_6)=6$, $W_3(C_6)=63/10$ and $W_1(A)>\Phi(A)$ on every
+exact Boolean minimizer at orders $5\le n\le10$ and $n=14,15$, with
+$W_1(A)/n^{3/2}>1/2$ on all exact minimizers of orders $7,10,15$), proves
+a smoothed-Gaussian variational lower bound on the polynomial-cutoff
+small-coefficient residual giving $D_s(0)\ge(2/\pi)V_s(A)$ and explicit
+subset-price floors, and constructs bounded-norm near-minimizers with
+$a(A)\le L+0.99t$ whose width-one triangle packing forces both
+$\liminf_{q\to\infty}a(B)$ and the priced bound (8)–(9) above $L+1.21t$.
+Independent review is pending.
+[61 checks](evidence/affine_residual_obstructions_20261225/result.json).
+The original MO limit stays OPEN, and no change is made to the audited
+bounds or proof registry.
+
 **24 December, cross-order envelopes draft.** The
 [cross-order envelopes draft](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)
 proves two-endpoint order-price selection (forcing sub-tangent deletion
