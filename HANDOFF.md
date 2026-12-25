@@ -2,6 +2,70 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-24 — Two-endpoint order selection, price-regular contacts and average-deletion obstructions
+
+The original MO limit is OPEN. Nothing below was entered in
+`src/original_mo_status.py`. No bound changed.
+
+The [new analytic draft](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)
+(pending independent review, with [76 staged checks](evidence/cross_order_envelopes_20261224/result.json))
+supplies the cross-order selection mechanism requested after the order-ten
+crossover obstruction in
+[contact projections](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
+and establishes an all-orders average-deletion obstruction across the
+continuously readjusted approximations:
+
+* **Two-endpoint order-price selection and moment contact concentration.**
+  For any nondecreasing $n^{3/2}$-scaled sequence $M(k)$ with
+  $\underline\mu<\overline\mu$, lower-supported orders $m_j\to\infty$
+  ($\mu(m_j)\to\underline\mu$) satisfy the global quadratic price bound
+  with curvature $\gamma=\underline\mu/5$, while maximizing
+  $\mu(k)\mp c/\log k$ on oscillating windows yields **upper-limit**
+  orders $\mu(N_j)\to\overline\mu$ and $\mu(K_j)\to\overline\mu$ where
+  deletion savings fall below
+  $3M(N_j)/(2N_j)-c\sqrt{N_j}/(\log N_j)^2$ and one-vertex extension
+  costs exceed $M(K_j)[(1+1/K_j)^{3/2}-1]+c\sqrt{K_j}/(\log K_j)^2$. On
+  any $\kappa$-price-regular signing in the coordinate-moment game
+  ($\max_i(F_{p,\epsilon}(A)-F_{p,\epsilon}(A^{-i}))\le\kappa\bar d$,
+  supplied with $\kappa=3/4$ at both $L_{p,\epsilon}$ and $H_{p,\epsilon}$
+  under oscillation), the exponential $2^p-1$ duplication factor drops to
+  $d_{\max}\le\kappa p\bar d$, and at $\epsilon=0$ every contact point
+  $(s,x)\in\mathcal K_t(A)$ satisfies
+  $|x_i|\ge[(1-1/n)^2/(4\kappa p(p-1)(2p+1)f_{\mathrm{norm}}^2)]^{1/(p-2)}
+  =1-O((\log p)/p)\to1$ uniformly across all vertices as $p\to\infty$.
+* **Price-regular, plateau-separated reduction of contact spread (8).**
+  The order-limit envelopes $\underline f=\liminf f_n$ and
+  $\overline f=\limsup f_n$ on $[0,1]$ are nonincreasing and absolutely
+  continuous with derivative majorant $B(t)\le 4\log(4/(1-t))$. Applying
+  two-endpoint selection to an integrated functional $\mathcal W(k)$ with
+  Markov rearrangement and a last-exit Grönwall bound reduces inequality
+  (8) of [contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md) to
+  the restricted domain $\mathcal D_{N,m}(\kappa,\delta)$ where
+  $f_N(t)-f_m(t)\ge 2\delta$, $f_m(t)\le\log(1/2)-\delta$ (macroscopically
+  separated in operator norm from every flat conference plateau signing),
+  and both orders $N,m$ are $\kappa$-price-regular.
+* **Average-deletion and scarcity obstructions under continuous readjustment.**
+  Deterministic rescaled sparse rounding couples $B\odot(1-h)$ to a
+  complete signing $\widetilde B$, transferring the fixed-fraction bound
+  of [repair cost](evidence/NOTE_2026-12-21_REPAIR_COST.md) as a black box
+  to [quadratic shrinkage](evidence/NOTE_2026-12-16_SHRINKAGE.md),
+  [unique correlations](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md),
+  [moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md) and
+  [transverse field](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md). Even
+  allowing full continuous readjustment on every survivor, near-optimal
+  principal restrictions of exact global minimizers fail the averaged
+  single-vertex deletion threshold by at least $(\delta/4)\sqrt m$ at
+  arbitrarily large orders, and $d_*$-locally-optimal boards have at most
+  $e^{-c_0 t}$ fraction of successful $b_0 tn$-edited $t$-deletions
+  simultaneously for all $1\le t\le n/2$.
+
+**Next implication.** Inequality (17) of
+[cross-order envelopes](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)
+(equivalently (8) of [contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
+restricted to $\kappa$-price-regular, plateau-separated pairs) remains
+unproved, and any proof of the averaged deletion tests must use global
+minimality at the tested order itself.
+
 ## 2026-12-23 — Contact-floor proofs, weak-transport duality and crossovers
 
 The original MO limit is OPEN. Nothing below was entered in

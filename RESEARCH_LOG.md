@@ -21,6 +21,58 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 24 December cross-order envelopes, price-regular contacts and deletion obstructions
+
+[Cross-order envelopes](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)
+addresses the cross-order selection gap recorded after the order-ten
+conference crossover in
+[contact projections](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
+and tests near-optimal shortcuts on the averaged deletion benchmarks
+(pending independent review):
+
+* Two-endpoint order-price selection proves that for any oscillating
+  nondecreasing $n^{3/2}$-scaled sequence $M(k)$, shifted upper-envelope
+  maximizers of $\mu(k)\mp c/\log k$ yield upper-limit sequences
+  $\mu(N_j)\to\overline\mu$ with sub-tangent deletion cap
+  $M(N_j)-M(N_j-t_j)\le(3M(N_j)/(2N_j)-c\sqrt{N_j}/(\log N_j)^2(1-o(1)))t_j$
+  and $\mu(K_j)\to\overline\mu$ with super-tangent extension floor
+  $M(K_j+1)-M(K_j)\ge M(K_j)[(1+1/K_j)^{3/2}-1]+c\sqrt{K_j}/(\log K_j)^2(1-o(1))$,
+  alongside global lower-envelope support with curvature $\underline\mu/5$.
+* Extending the single-deletion bounds of
+  [moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md) to
+  $\epsilon=0$ ($F_t(A)$) and using the AM–GM Gaussian cap
+  $C(t)=2^t\|G\|_p^2\le p+2$ ($B(t)\le 4\log(4/(1-t))$), any
+  $\kappa$-price-regular board has $d_{\max}\le\kappa p\bar d$ and
+  pointwise contact-coordinate lower bound
+  $|x_i|\ge[(1-1/n)^2/(4\kappa p(p-1)(2p+1)f_{\mathrm{norm}}^2)]^{1/(p-2)}\to1$
+  as $p\to\infty$ (whereas the $(2^p-1)$ duplication floor stalled at
+  $1/2$).
+* Applying two-endpoint selection to the integrated monotone functional
+  $\mathcal W(k)=(1-s_1)^{-1}\int_{s_1}^1 M_t(k)\,dt+\epsilon_0\int_0^1 M_t(k)\,dt$
+  together with Markov rearrangement $\int_E B\le 4\delta(1+\log(4/\delta))$
+  and a last-exit Grönwall estimate reduces inequality (8) of
+  [contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md) to the
+  domain $\mathcal D_{N,m}(\kappa,\delta)$ where $f_N(t)-f_m(t)\ge 2\delta$,
+  $f_m(t)\le\log(1/2)-\delta$ (forcing $\|A_m-C\|_{\rm op}\ge(1-e^{-\delta}-o(1))\sqrt m$
+  against every flat conference plateau signing $C$), and both orders are
+  $\kappa$-price-regular.
+* Folding $h_e>1\mapsto 2-h_e$ and rounding $C/(1+\delta_{\mathrm{var}})$
+  transfers the fixed-fraction bound of
+  [repair cost](evidence/NOTE_2026-12-21_REPAIR_COST.md) to
+  [quadratic shrinkage](evidence/NOTE_2026-12-16_SHRINKAGE.md),
+  [unique correlations](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md),
+  [moment prices](evidence/NOTE_2026-12-21_MOMENT_PRICES.md) and
+  [transverse field](evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md):
+  optional stopping on $k=\lfloor N/2\rfloor$ exhibits principal
+  restrictions of exact global minimizers failing the averaged
+  single-vertex deletion threshold by $(\delta/4)\sqrt m$, and penalized
+  descent gives $e^{-c_0 t}$ scarcity across all $1\le t\le n/2$ on
+  $d_*$-locally-optimal boards.
+
+[Staged Soulkiller verification](evidence/cross_order_envelopes_20261224/result.json)
+passed 76 checks across 24 workers. Inequality (17) on
+$\mathcal D_{N,m}(\kappa,\delta)$ remains open.
+
 ## 23 December contact floors, projection duality and crossovers
 
 [Contact projections](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)

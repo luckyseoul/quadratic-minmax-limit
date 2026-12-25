@@ -4,6 +4,22 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**24 December 2026, cross-order envelopes and deletion obstructions.**
+[Analytic draft](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md),
+[verification tests](tests/test_cross_order_envelopes.py),
+[staged inputs](evidence/cross_order_envelopes_20261224/inputs.json) and
+[76 checks](evidence/cross_order_envelopes_20261224/result.json).
+No status promotion accompanies this update; independent review is pending.
+
+* `evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md`
+  `67ba5220155400401a45e968f41b18598b2f4b482cf95d48edbb7a066d25df63`
+* `tests/test_cross_order_envelopes.py`
+  `aa2704f26ea584ec30f83ad127d89c4da00cd5c347b674c42be5e57ffbbfb317`
+* `evidence/cross_order_envelopes_20261224/inputs.json`
+  `708fc7c9cdf54a71a4cc4570fd1e6d50df471afeecbd99f22bf7ad3a0de16c3d`
+* `evidence/cross_order_envelopes_20261224/result.json`
+  `35b1489e1a78cdc270999de053cc0aa45278cd78c6d2aaf5c58150476e605162`
+
 **23 December 2026, contact floors and projection duality.**
 [Analytic draft](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md),
 [verification tests](tests/test_contact_projections.py),

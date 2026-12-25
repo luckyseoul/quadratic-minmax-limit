@@ -1,0 +1,22 @@
+{
+  "conftest.py": "6077d7256b823159912933666c9d711374047ec23f591808ced86f3b1f1150e9",
+  "evidence/NOTE_2026-12-14_VERTEX_PRICES.md": "e3e3b1909bcc2765acfdec58fb1495626078c68c8f190cad18c1028fdaf6ce97",
+  "evidence/NOTE_2026-12-16_SHRINKAGE.md": "39a76929191d2fa4b73c23f05e020a3131cf969a8848370baeee4dcb4823dbd1",
+  "evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md": "a7376495b6a8ad62f6a499182ea1dd547b869cafbf53158ceeebd926e344d90d",
+  "evidence/NOTE_2026-12-17_TRANSVERSE_FIELD.md": "6a29d8bdcf5cf2a4ddb071937368ba5c2429af41b3ba1ee162813c29e5e10d39",
+  "evidence/NOTE_2026-12-21_CONTACT_SPREAD.md": "90ba206d2692f218fe196bbd06dbb2a5969c7e463e150fe4db7987f6d6ab4796",
+  "evidence/NOTE_2026-12-21_LOCAL_OPTIMA.md": "488c9813fff910ec3fb5e332b01f62a2850f34f8f9fa693e129259c665b344c7",
+  "evidence/NOTE_2026-12-21_MOMENT_PRICES.md": "9f4b5af7511cc779d05b7e649bbe101ddd96705e35cf0d424660cd32040000c5",
+  "evidence/NOTE_2026-12-21_REPAIR_COST.md": "7cd5ace880863772a24e209b9df9599dda4f9a590884505ef5f76d6009053a89",
+  "evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md": "f0ba29b39ae604adb7edb487ef76cd531444673273f348f857059452e4147b61",
+  "evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md": "67ba5220155400401a45e968f41b18598b2f4b482cf95d48edbb7a066d25df63",
+  "evidence/deletion_game_20261215/exact/games_4.json": "66c4ee21a0aa7c0ec7eed34be84af1ccb23a79de9ea2aced4685749f5c8f8b93",
+  "evidence/deletion_game_20261215/exact/games_5.json": "69d7b6e89d59e915163bb4f16670a8fc7b0e62a3b380cf8bfc35ed2ae47b1667",
+  "evidence/deletion_game_20261215/exact/games_6.json": "f32919897c268412026ebe07bc8033014803faf86b8795ee0e4561a1ddfc37a7",
+  "evidence/deletion_game_20261215/exact/games_7.json": "1cdc87ef0af464e59fc0ccd74eec9f7a7027aeb048a074166ba29e4523615c11",
+  "evidence/exact_m_table.json": "6bb19159345cd2c37e8c3072dd715ae4c298281e99c67cf13db627843fd05a77",
+  "pytest.ini": "233f356838d779752521813abdfecd18da3e423ccc3f1585fda9600ae6659319",
+  "src/original_mo_status.py": "9e181f39b92bc0fd92d2b62eebd22f9d79eb16a4b9098b6d3aba673cb2ad138e",
+  "tests/test_cross_order_envelopes.py": "aa2704f26ea584ec30f83ad127d89c4da00cd5c347b674c42be5e57ffbbfb317",
+  "tests/test_original_mo_status.py": "1bb471b783e367b01bc3a100f54110cb22930c740f1cc9b40bea6cd7f471dadf"
+}

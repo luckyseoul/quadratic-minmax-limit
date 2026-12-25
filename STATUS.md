@@ -13,6 +13,23 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**24 December, cross-order envelopes draft.** The
+[cross-order envelopes draft](evidence/NOTE_2026-12-24_CROSS_ORDER_ENVELOPES.md)
+proves two-endpoint order-price selection (forcing sub-tangent deletion
+caps and super-tangent extension floors along sequences approaching
+*both* $L$ and $H$ under oscillation), eliminates the exponential $2^p$
+duplication factor on $\kappa$-price-regular moment boards to give
+uniform pointwise contact-amplitude convergence $|x_i|\to1$ as
+$p\to\infty$, reduces inequality (8) of the vertex-budget draft to
+$\kappa$-price-regular pairs macroscopically separated from flat
+conference plateaus, and transfers the fixed-fraction repair obstruction
+via sparse rounding to rule out near-optimal shortcuts for the averaged
+deletion tests in quadratic shrinkage, unique correlations, moment prices
+and transverse-field energy. Independent review is pending.
+[76 checks](evidence/cross_order_envelopes_20261224/result.json).
+Inequality (8) stays unproved, and no change is made to the audited
+bounds or proof registry.
+
 **23 December, contact projections draft.** The
 [contact-projections draft](evidence/NOTE_2026-12-23_CONTACT_PROJECTIONS.md)
 proves the four contact-floor estimates recorded in the Astra note below
