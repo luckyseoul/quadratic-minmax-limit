@@ -2,6 +2,25 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Fractional packing is strictly below one half at fixed width
+
+[Interval proof](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md),
+[attempt record](RESEARCH_LOG.md#29-december-2026--does-the-allocation-minimum-also-fall-below-one-half)
+and [32 checks](evidence/interval_shuffles_20261229/result.json).
+Equation (2) charges a relative loss on every ternary packet of
+every size, so fractional packing of principal subsets cannot force
+one half. Equation (22) handles each fixed width. Together with the
+activation lower estimate the normalized minimum at each fixed width
+has liminf strictly above $0.47274$ and limsup strictly below $1/2$,
+subject to review of both drafts. This is a bound on a relaxation.
+
+**Next comparison.** The grid charge (18) competes with the cost
+of the internal signs in (19). A width-independent gap would require
+another estimate, in particular for tiny coefficients added around
+sparse plays. The earlier uniform approximation error exceeds the
+saving available here. Comparing the allocation minimum to the Boolean
+one and controlling a full lift remain separate questions.
+
 ## 2026-12-29 — Independent arrays lose at full density
 
 [Path calculation](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md) and

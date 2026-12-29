@@ -1,0 +1,38 @@
+{
+  "scope": "Exact finite checks for routing, signs, normalization and width prices. Numerical checks on noisy pair symmetry and overloaded intervals. These checks do not decide the asymptotic estimates.",
+  "base": "d38d7b2be22dc55375e23b26d63d07cb3bca49e9",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "6 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "6",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_interval_shuffles.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "f8c9af7f16b050753a52825d6efd59d6db5b70aa98a0b370864335e757b6aa70",
+  "run_log_sha256": "ea047083671f7f3b5a391fca3564e85e307d6233114e67b3e8c54e0d0621f6af",
+  "exit_code": 0,
+  "passed": 32,
+  "failed": 0
+}

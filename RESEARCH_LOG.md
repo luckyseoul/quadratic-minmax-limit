@@ -21,6 +21,83 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Does the allocation minimum also fall below one half?
+
+**Implication under test.** Is $\limsup_n\min_A W_*(A)/n^{3/2}<1/2$?
+Reuse [the shuffle and corner](evidence/NOTE_2026-12-12_STRICT_UPPER.md)
+and the majority costs in [the common price estimate](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md).
+Dense separation is charged per play there. Allocation may divide all
+mass among plays of vanishing density. The new target is a loss
+proportional to total mass across such plays. Checked the audit,
+working trees, archives and drafts for sparse support bounds, matching
+splits, column sampling, masks, thinning and superposition.
+
+**Guardrails.** Randomly adding independent signed packets can give
+unbounded integer coordinates. The bounded-support step in §1.3 of
+the shuffle proof no longer follows. Sparse inverse predictions at
+a split might force pairs of equal magnitudes, but these pairs can
+concentrate entirely in one child. Also, an error small at sufficiently
+low density cannot simply be compared with a constant selected *after*
+the dense cutoff. Don't count any of these as a separation theorem.
+
+**Change of construction.** Instead reuse [the directed shuffle](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md#1-a-complete-signing)
+with $2K+1$ groups. Its external edges alone have factor
+$\sqrt{2K/(2K+1)}<1$. When a play has ternary vertex entries,
+the magnitudes sent and received in a pair exclude simultaneous
+units and require simultaneous halves. Test whether their mutual
+information pays for the internal variance, including plays of
+arbitrarily small support by a separate sparse bound. The earlier
+complementary support identity used Boolean inputs. Checked the
+audit, archives and drafts for partial supports, internal sign
+costs, receiving estimates and first-level stability. For continuous
+packets, the [width-independent estimate (6)](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#5-a-bound-uniform-in-the-number-of-arguments)
+controls the squared error of rounding. Its coefficient alone need
+not absorb the linear response of the internal edges.
+
+**Pooling check.** The 15 December exploratory wiring entry already
+suggested interleaving offsets. In the two-source version of the
+first stage, pair up streams with a common pool of $K/2$ final
+destinations. Disjoint short odd cycles of such pairs look useful
+against sending every half-entry down one branch. But two distinct
+odd components are impossible. Each outside vertex receives from
+an even number of vertices in each component, since a pool gives
+it two arcs or none. Counting the arcs between two odd components
+in both directions would give even parity for an odd product.
+Keep this obstruction when considering the cost of routing.
+
+**New test.** In the cyclic tournament, group the $K$ offsets
+into $D$ intervals of $B=K/D$ offsets. Each absolute interval
+occurs at exactly $D$ senders. Pool the streams *before* splitting
+to its $B$ destinations. Take $\sqrt K\ll D\ll K$. If many
+half-valued sending groups route nearly all their energy down one
+branch, their streams have order $D$ mean square, while *the entire
+interval* has receiving capacity $B$ in group units. Seek a mixing
+cost of order at least $1/D$ per such group, to dominate a cost
+polynomial in $\log K$ divided by $K$. Searched for intermediate
+pools, cyclic intervals, shared destinations, tournament rectangles
+and split costs. The 15 December entry lacked the load comparison.
+Coupling the two sending branches internally instead fails the
+zero-cost test when exactly one of each two entries is active.
+
+**Result and stop rule.** The [interval proof](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md)
+puts the internal edges entirely on the sending coordinates. The
+smoothed coupling (11) must sample partners conditionally on **noisy**
+inputs. Coupling before adding the noise could recover dependencies
+that the estimate discarded. The half-integer lattice test and the
+pool capacity together give (10), hence a relative gap for *every*
+ternary subset and for the allocation minimum at every fixed width.
+[32 finite checks](evidence/interval_shuffles_20261229/result.json)
+passed. No nearest-target replacement or four-coordinate wiring is
+needed. The latter with four whole senders would require indegrees
+zero or three inside that four-set. This is impossible for a tournament.
+
+For the width supremum, (18) needs a tilt growing at least with the
+inverse square of the grid size in this proof. Then (19) needs a
+larger $K$, and (22) loses its uniform gap. Neither taking widths
+one by one nor adding the existing compression error closes this.
+Reopen only with control of the residual for arbitrarily small entries
+or another width-independent argument.
+
 ## 29 December 2026 — Can the array for sparse supports work at full density?
 
 **Implication.** The empirical arrays in

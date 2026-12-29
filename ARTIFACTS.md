@@ -4,7 +4,20 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, interval shuffles.**
+[Draft](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md) and
+[finite checks](tests/test_interval_shuffles.py). Six CPU workers
+on Soulkiller passed all 32 checks of the new routing, edge identities,
+pool projection, split symmetry and scalar estimates. The hashes cover
+the inputs before and after the run. Finite verification does not
+establish the asymptotic assertions.
+
+* [Staged inputs](evidence/interval_shuffles_20261229/inputs.sha256) `f8c9af7f16b050753a52825d6efd59d6db5b70aa98a0b370864335e757b6aa70`
+* [Run log](evidence/interval_shuffles_20261229/run.log) `ea047083671f7f3b5a391fca3564e85e307d6233114e67b3e8c54e0d0621f6af`
+* [Result](evidence/interval_shuffles_20261229/result.json) `d37fcab27a72247ceeed9dafa183464df0d3e7a511a00297c62df17bd251e7c1`
+
 **29 December 2026, independent site arrays.**
+Published to `origin/main` at `d38d7b2be22dc55375e23b26d63d07cb3bca49e9`.
 [Path expansion](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md) and
 [integer and numerical checks](tests/test_incidence_gram.py).
 All 31 checks passed on Soulkiller. The checks are separate from
