@@ -1,0 +1,37 @@
+{
+  "scope": "Finite checks of orientation loads, individual slot weights, one matching round with dummy deletions, site-dependent signs, nontrivial masks, Fourier terms inside sites and the empirical support function. No convergence or asymptotic proof.",
+  "base": "4cdec96b03e055a16ca1a2e939ea182c0f99bc9e",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "Six CPU workers for independent finite checks. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "6",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_transversal_allocations.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "0eaa9302a01195097641102baaad72cf8612f0a9a3ab2769d978b3fc274dc1b9",
+  "run_log_sha256": "8ce8b4190bcdf4256b73701b83bf1c98b6029a4ee18117667fc8290a79aa6d45",
+  "exit_code": 0,
+  "passed": 36,
+  "failed": 0
+}

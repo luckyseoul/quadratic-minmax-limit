@@ -21,6 +21,48 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can changing the source on each line prevent allocation?
+
+**Implication.** Replace the specially placed
+slopes of [December 14, §4](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#4-exact-allocation-at-fixed-and-growing-widths)
+by arbitrary transversal designs with a separate source signing on
+each line. Is the average oriented allocation still attainable?
+The packet matching in that proof required identical sources and
+base-$K$ digits. The new test randomizes the available coefficients
+at sites, then rounds a weighted matching with small pair codegrees.
+Checked the audit, notes, branch and working archives for varying
+sources, placements, fractional hypergraph matching and nibble
+rounding. The old packing counts alone do not certify placement or
+the effect of arbitrary within-site edges.
+
+**Additional test.** For the game retaining up to $k$ rows per
+site, can the designer match this obstruction when $k=o(q)$?
+The December 14 universal directions argument has the term
+$k^r/\sqrt q$. Here choose the sign array by empirical approximation
+on all sparse supports, charge the row errors with the common source
+diagonal, and optimize the source itself. Checked for earlier sparse
+row support-function and random-array comparisons. This would need
+a separate step for unrestricted spins.
+
+**Result.** The [transversal draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md)
+proves the weighted lower bound (2) by matching with slot and
+line capacities. Pairwise independence of site labels and a
+two-deletion argument then give (3) for the unmasked game for all
+$n\to\infty$, $n=o(\log q)$. No bound on the site arrays is required
+there. In that range (11) also determines the optimum with arbitrary
+masks of width $k=o(q)$ up to vanishing absolute normalized error.
+[36 finite checks](evidence/transversal_allocations_20261229/result.json)
+passed. Independent review is pending.
+
+**Stop rule.** Randomizing placements or changing the source from
+line to line within this range cannot beat the minimum allocation
+value to leading order. No further sparse-mask experiments are
+needed. A positive result via these designs needs control when a
+positive fraction of rows is used **and** source orders with
+$\min_A W_*(A)/n^{3/2}\to L$. The second condition does not require
+exact Boolean optimizers. Different growth regimes need their own
+matching or upper estimates.
+
 ## 29 December 2026 — Can the two signs hide large overlaps?
 
 **Implication.** For complete signings within

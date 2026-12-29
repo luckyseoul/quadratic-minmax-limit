@@ -4,7 +4,19 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, allocation with varying source signings.**
+[Proof draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md)
+and [tests](tests/test_transversal_allocations.py). Six CPU workers
+on Soulkiller passed all 36 checks in a fresh stage. The receipts
+cover finite calculations. No exhaustive search over signing families
+or proof of an asymptotic claim is inferred from them.
+
+* [Staged inputs](evidence/transversal_allocations_20261229/inputs.sha256) `0eaa9302a01195097641102baaad72cf8612f0a9a3ab2769d978b3fc274dc1b9`
+* [Run log](evidence/transversal_allocations_20261229/run.log) `8ce8b4190bcdf4256b73701b83bf1c98b6029a4ee18117667fc8290a79aa6d45`
+* [Result](evidence/transversal_allocations_20261229/result.json) `f3b86ec8500a41c73ab94fa735aae07c8c43257c914f50e805e58dad4419f365`
+
 **29 December 2026, unsigned overlap.**
+Published to `origin/main` at `4cdec96b03e055a16ca1a2e939ea182c0f99bc9e`.
 [Analytic proof draft](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md),
 SHA-256 `b896262cc257b545e107ddad292ad4d50fcef579f584fb814266baa8cdfb6476`.
 No finite runs were needed for these inequalities. See

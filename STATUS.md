@@ -13,6 +13,15 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, varying source signings.** For $n\to\infty$ with
+$n=o(\log q)$ the [transversal design draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md)
+bounds the full score on $nq^2$ spins below by
+$\min_A W_*(A)/n^{3/2}-o(1)$ even with arbitrary sources on the
+lines. For a mask of at most $k=o(q)$ coefficients at each site
+the optimal cross score equals $\min_A W_k(A)/n^{3/2}+o(1)$.
+This solves a restricted comparison, pending independent review.
+The full upper estimate and the comparison to $L$ are separate.
+
 **29 December, overlap.** The [conditional estimate](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md)
 gives a near-winning law with $\|\mathbb E xx^T\|_F=o(n)$ when
 $W-m_n=o(n^{3/2})$. Its weighted estimate for $\mathbb E sxx^T$

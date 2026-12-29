@@ -2,6 +2,24 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Every line may have a different source
+
+[Transversal draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md),
+[attempt record](RESEARCH_LOG.md#29-december-2026--can-changing-the-source-on-each-line-prevent-allocation)
+and [36 checks](evidence/transversal_allocations_20261229/result.json).
+Equation (11) settles the optimum for retaining **any vanishing
+fraction** of coefficients in each site, with $n\to\infty$ and
+$n=o(\log q)$. The full score in this regime is at least
+$\min_A W_*(A)/n^{3/2}-o(1)$. Thus neither changing the placements
+nor alternating the preferred signs can evade the allocation floor.
+The comparison requires no classification of minimizing signings.
+
+The missing upper estimate concerns a positive fraction of the
+$q$ coefficients per site. The random arrays used in §6 only control
+sparse supports. Matching the full construction to its lower bound
+would still require $\liminf_n \min_A W_*(A)/n^{3/2}=L$ to finish
+this route. Keep the two questions separate.
+
 ## 2026-12-29 — From signed to unsigned overlap
 
 [Draft](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md) and
