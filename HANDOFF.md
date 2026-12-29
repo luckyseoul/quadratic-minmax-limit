@@ -2,6 +2,20 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — A different construction for the unrestricted width question
+
+[Proof](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md),
+[record](RESEARCH_LOG.md#29-december-2026--can-an-involution-give-a-uniform-gap)
+and [18 checks](evidence/transpose_lattice_20261229/result.json).
+The two-layer transpose and rotation make a symmetric involution,
+with only a vanishing operator error to the physical signing. Near
+saturation forces a definite part of the transformed energy past
+the first $q^{1/8}/100$ entries of each row, in aggregate. This
+applies to the full score including arbitrary allocation width.
+It leaves the case of energy spread over more entries. In particular
+the spectral and width-one estimates from **different boards** here
+and below cannot be combined.
+
 ## 2026-12-29 — Fractional packing is strictly below one half at fixed width
 
 [Interval proof](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md),

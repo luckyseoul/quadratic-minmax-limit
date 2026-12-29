@@ -13,6 +13,12 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, an alternative construction.** The [two-layer draft](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md)
+has asymptotic normalized operator norm one. At any allocation width
+a sequence reaching one half must leave a positive share of energy
+outside the best $q^{1/8}/100$ transformed entries per site and layer.
+No full-score separation is claimed. Independent review is pending.
+
 **29 December, fixed-width allocation.** The [interval draft](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md)
 gives $\limsup_n\min_A W_w(A)/n^{3/2}<1/2$ for every fixed $w$.
 Its width-one estimate gives a uniform relative loss on every principal

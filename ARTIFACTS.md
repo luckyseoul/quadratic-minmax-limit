@@ -4,7 +4,26 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, two-layer transpose.**
+[Draft](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md) and
+[finite checks](tests/test_transpose_lattice.py). Four CPU workers
+on Soulkiller passed 18 checks of the edge identities, lattice
+calculation and constants. The small tests are independent of the
+asymptotic threshold on $q$.
+
+* [Staged inputs](evidence/transpose_lattice_20261229/inputs.sha256) `715e9bebb00426c40f81eb8f841bcda78101c42ec0b2751974ef2a48dd4b0f66`
+* [Run log](evidence/transpose_lattice_20261229/run.log) `9fda695a80a5b0e2af73834adb3f8400d4f3452c726427c6e5076655e0171dcd`
+* [Result](evidence/transpose_lattice_20261229/result.json) `001123e4fd3481f855f09a8687b6691e03d2c27fe0bf5cd8d4ff98b170e80411`
+
 **29 December 2026, interval shuffles.**
+Published to `origin/main` at `3f6381bde26aaad9d86d5a624aee180167504ade`.
+The verified large-drive checkpoint covers that HEAD and includes
+both untracked endpoint files outside the commit.
+
+* Directory `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T092657Z-3f6381bde26a-shared-interval-ternary-gap.2qU3H8`
+* SHA256SUMS digest `997261ad23938126181ee7b3d1606da1a3f9ddded44f88a64a9e8a8ae31ac033`
+* Receipt digest `83a593a48da1764a9da67a26efad1dd78b267897730f52e38ea5b2d98f908c2c`
+
 [Draft](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md) and
 [finite checks](tests/test_interval_shuffles.py). Six CPU workers
 on Soulkiller passed all 32 checks of the new routing, edge identities,

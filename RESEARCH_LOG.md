@@ -21,6 +21,68 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can an involution give a uniform gap?
+
+**Implication under test.** Construct a signing with operator norm
+at most $(1+o(1))\sqrt N$ while retaining (2) of
+[the interval proof](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md)
+with any fixed positive loss. Then [the first-level conversion (5)](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#5-a-bound-uniform-in-the-number-of-arguments)
+gives the strict upper bound at all widths, without (18). In the
+interval construction an arbitrary small coefficient can follow
+the internal field. Estimating it by Cauchy–Schwarz and charging
+only quadratic Fourier mass does not give the required constant.
+
+**New mechanism.** In two layers of $q$ sites each, transform each
+of the $q$-spin vectors by a separate nearly flat orthogonal basis.
+Apply the normalized sum and difference to the two resulting matrices
+and transpose both. These commute, giving a symmetric involution.
+On the two transformed matrices $D,E$, near equality requires
+$E\simeq\pm\sqrt2\,D^T-D$. The transpose alone allows a single
+pair of rows to match. The new constraint forbids that elementary
+solution. Checked archived and working texts for site swapping,
+two layers, transposed couplings, lattice and sparse concentration,
+the commutator audit and the affine lift. There is no requirement of
+a commuting symmetric and skew pair in this test. The remaining
+problem is a *uniform* relative distance including small inputs.
+
+**Checks to keep.** If the two layer bases are independent signed
+permutations of well-distributed orthogonal rows, a vector supported
+on a fixed number of transformed rows has a limiting independent-sign
+description. An exact ternary linear form on those signs has
+half-integer coefficients, incompatible with the displayed irrational
+relation at any nonzero edge. This requires control of the *remaining*
+energy. Independently resampling signed columns to predict large
+locations from an input of density $p$ can be costed by conditioning
+the sample to land with the correct sign on that input, with probability
+$(p/2)^s$ for $s$ samples. The per-threshold estimate cannot be
+added over an unbounded number of scales without an extra bound.
+Increasing a fixed number of subgroups still lets a sparse input
+use one branch. Poisson sums alone do not resolve this. If jumps
+route independently by branch, marking Poisson events gives exactly
+independent children even under changed rates. No general claim of
+incompatibility follows from those independence tests.
+
+**Quantitative test.** Use the distinct-root estimate from the
+affine construction through degree eight. For a ternary input
+close to a row sum $Z$, control $(Z^3-Z)^2$ by clipping where
+$Z$ is large, using the low degree of the residual itself. Test
+the integer lattice by the characteristic function at $2\pi$.
+This should work for a small constant times $q^{1/8}$ rows per
+site, uniformly in relative mass. Checked for prior cubic residual,
+half-lattice, ternary saturation, moment and sparse row tests.
+The previous norm-price and allocation arguments do not enforce
+the irrational relation across connections.
+
+**Result and stop rule.** [The two-layer draft](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md)
+proves (2) for $k\le q^{1/8}/100$ using the low-degree multiplication
+bound and the characteristic function. Equation (9) puts at least
+$10^{-10}$ of the transformed mass outside those masks in any
+allocation approaching saturation. [18 checks](evidence/transpose_lattice_20261229/result.json)
+passed. Improving this positive constant alone would not exclude
+saturation. The remaining case is a positive share of energy beyond
+the masks. Treat the choice of bases and the distribution of that
+energy as the variables still available.
+
 ## 29 December 2026 — Does the allocation minimum also fall below one half?
 
 **Implication under test.** Is $\limsup_n\min_A W_*(A)/n^{3/2}<1/2$?

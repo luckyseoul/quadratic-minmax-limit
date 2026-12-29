@@ -1,0 +1,38 @@
+{
+  "scope": "Finite checks of transpose, edge and norm identities, cubic residuals, one-row and two-row inputs, lattice spacing and proof constants. No full-game bound certified.",
+  "base": "3f6381bde26aaad9d86d5a624aee180167504ade",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_transpose_lattice.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "715e9bebb00426c40f81eb8f841bcda78101c42ec0b2751974ef2a48dd4b0f66",
+  "run_log_sha256": "9fda695a80a5b0e2af73834adb3f8400d4f3452c726427c6e5076655e0171dcd",
+  "exit_code": 0,
+  "passed": 18,
+  "failed": 0
+}
