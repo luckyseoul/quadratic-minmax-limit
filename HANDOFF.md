@@ -2,6 +2,25 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Fractional packing versus centered Boolean rules
+
+The [activation draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md)
+applies to actual minimizing sequences. It forces a positive width-one
+gain along orders approaching $L$ if $L<0.47274$. This premise is
+unknown. Conversely tight affine allocation there forces $L>0.47274$
+by the strict margin of the certified test. Neither conditional
+direction is a new unconditional bound on $L$.
+
+**Do not repeat.** [Two certificate runs](evidence/ternary_activation_20261229/)
+pin the constants. The centered Boolean term is below $0.46832$ even
+with arbitrary rounds, shared seed and disjoint terminal rules.
+The centered ternary ratio is at most $0.49125$. Combining disjoint
+packets on one centered predictor list cannot realize the certified
+fractional coefficient. A direct Boolean improvement must use more
+information than this particular reduction to a common list, or use
+an additional contribution such as the triangle term. See the
+[attempt register](RESEARCH_LOG.md#29-december-2026--field-dependent-activation-in-a-fractional-packet).
+
 ## 2026-12-29 — Uniform width versus exact width
 
 Read the [attempt register](RESEARCH_LOG.md#29-december-2026--can-increasing-allocation-width-hide-a-fixed-gain)

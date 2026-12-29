@@ -13,6 +13,13 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, field-dependent activation.** The [draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md)
+gives a lower bound $0.47274+0.22944|\tau|-o(1)$ for the normalized
+fractional packing $W_1$ on bounded-score sequences, with
+$\tau=\operatorname{tr}(A^3)/n^{5/2}$. The triangle-independent
+coefficient for centered Boolean rules is below $0.46832$. This is
+a method comparison. Neither number changes the Boolean bounds above.
+
 **29 December, width and field comparisons.** The
 [attempt register](RESEARCH_LOG.md#29-december-2026--can-increasing-allocation-width-hide-a-fixed-gain)
 separates exact finite-width detection, uniform relative approximation

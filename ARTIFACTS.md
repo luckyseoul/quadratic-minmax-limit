@@ -4,7 +4,26 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, field-dependent activation.**
+[Proof draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md) and [reproduction instructions](evidence/ternary_activation_20261229/README.md)
+distinguish the rejected cut, floating-point proposals and two
+integer-interval certificates. The shared interval module is pinned
+in both input lists.
+
+* [Ternary inputs](evidence/ternary_activation_20261229/inputs.sha256) `d893e2b4f7da8e6ae1c83deaf6847250e98e7f5cb5803e50ca38dc109db26225`
+* [Ternary result](evidence/ternary_activation_20261229/result.json) `c93e5b9f6e8612c6d1c17d009704ce7aaa95e3a05823d4bfcc7296452e925edb`
+* [Boolean inputs](evidence/ternary_activation_20261229/boolean-inputs.sha256) `d69cabc123d82903b1dd2fabedeb2047b90fec9575353b66722b5ba3845d5699`
+* [Boolean result](evidence/ternary_activation_20261229/boolean.json) `7d611f24d56e5c21c9cb4662cb007c41d7b162b0916a29698002edf8d5e3afda`
+
 **29 December 2026, uniform affine width and field prices.**
+Published to `origin/main` at `d0eee6f61855719361a84df2cee6ae5336f2e3dc`.
+The verified large-drive checkpoint covers that HEAD and the two existing
+untracked endpoint files, which were excluded from the commit.
+
+* Directory `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T065129Z-d0eee6f61855-affine-uniform-width.i7NsiL`
+* SHA256SUMS digest `26d9bb45d74250c65b39fdebed9dee87572858a064ae9794fb302e4d295dc08c`
+* Receipt digest `c4aee3ec314420f31fe3589d5663d7d198a86a4cf830ad3a5cb234bde001c6f3`
+
 [Uniform approximation](evidence/NOTE_2026-12-29_AFFINE_COMPRESSION.md),
 [exact-width counterexample](evidence/NOTE_2026-12-29_AFFINE_WIDTH.md),
 [fields and moment laws](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md),

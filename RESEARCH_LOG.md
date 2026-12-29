@@ -21,6 +21,44 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Field-dependent activation in a fractional packet
+
+**Implication.** A centered field test with a ternary terminal
+$R$ of activity $\rho>0$ gives a universal lower bound
+$W_1(A)/n^{3/2}\ge g/\rho-o(1)$. A coefficient exceeding the limiting
+Boolean score at a sequence would rule out allocation tightness there.
+The activity is decided **after** the fields. Reuse the one-vertex
+expansion and nested projection in
+[centered fields](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md).
+[Masked fields](evidence/NOTE_2026-12-16_MASKED_FIELDS.md) instead
+requires a given independent subset. The [older adaptive mask](evidence/original_mo_all_law_adaptive_nuclear_gain_author_review.md)
+modifies a Boolean play at a spectral cost. Neither uses the payoff
+per expected occupied vertex of a freely chosen ternary packet.
+
+**Result and stopping rule.** The [activation draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md)
+gives $W_1/n^{3/2}\ge0.47274+0.22944|\tau|-o(1)$ on bounded-score
+sequences. [Two arithmetic certificates](evidence/ternary_activation_20261229/)
+cover the fixed rule and the constants in upper estimates. In this
+method the triangle-independent payoff per active vertex is at most
+$0.49125$ for ternary rules and less than $0.46832$ for Boolean rules,
+including arbitrary disjoint terminal rules using common predictors.
+A candidate obtained by freely maximizing over cuts was rejected
+because it need not satisfy the prefix variance constraint. Reopen
+only with a new term, a method outside the centered predictor class,
+or a Boolean benchmark the existing rule can cross. Further threshold
+optimization does not settle the comparison.
+
+**Duplicate check.** Searched the same branch and archive index as
+the width entry for terminal masks, ternary rules, activation after
+sampling, field-dependent inclusion, prefix variance bounds and
+joint Gaussian clipping. Prior field calculations are reused above.
+A separate
+relaxation of the actual site remainder by all PSD matrices spending
+the unspent second moments reproduces the diagonal charge already in
+[affine allocations §6](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#6-the-open-comparison)
+if that charge covers the full quadratic form. It gives no bound on
+the extra dependencies. Park that version.
+
 ## 29 December 2026 — Can increasing allocation width hide a fixed gain?
 
 **Starting point.** Main at `405b067` asks whether $W_*/\Phi\to1$
