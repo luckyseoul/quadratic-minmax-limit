@@ -4,7 +4,18 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, centered Gaussian path.**
+[Draft](evidence/NOTE_2026-12-29_CENTERED_PATH.md) and
+[finite checks](tests/test_centered_path.py). Four CPU workers on
+Soulkiller passed 16 checks of conditional budgets, quantile mixing,
+grids, predictors and the variance perturbation.
+
+* [Staged inputs](evidence/centered_path_20261229/inputs.sha256) `e00f1f410c4454be2268558f2672d31394d7a23dcb3121a5e1be05cd285cc038`
+* [Run log](evidence/centered_path_20261229/run.log) `9e0b262a48849501a9241737c5c272bd85a93c47ac35f74d9453bcf7b0c8360d`
+* [Result](evidence/centered_path_20261229/result.json) `363880dcac6166adf55e730e72bcbf64ac101a8b518b3c50c758fcfd57447221`
+
 **29 December 2026, uniform field information.**
+Published to `origin/main` at `4ef4b97d5a418fb3eac3c8fca4ffacef46b9465a`.
 [Draft](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md) and
 [finite checks](tests/test_uniform_field_channel.py). Four CPU workers
 on Soulkiller passed 13 checks of the radius, clipping, remainder and

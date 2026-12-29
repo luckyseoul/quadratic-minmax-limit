@@ -2,6 +2,24 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — All centered field tests on a common Gaussian path
+
+[Proof](evidence/NOTE_2026-12-29_CENTERED_PATH.md),
+[record](RESEARCH_LOG.md#29-december-2026--what-is-the-best-quadratic-end-slope-of-a-centered-test)
+and [16 checks](evidence/centered_path_20261229/result.json).
+A change of clock from Gaussian correlations to predictor
+correlations gives a single convex optimization. At $k$ rounds
+equal predictor correlations lose at most the factor $(1+1/k)^{3/2}$
+for every moment exponent. The exact loss coefficient of the method
+at the quadratic end is the entropy minimum (9). Using a partial
+observation strictly improves on the best one-round test there.
+At infinity (7)–(8) bracket the best centered coefficient. Try
+conditional rank multipliers to avoid enumerating all bin paths.
+An equality with the signing minimum has not been proved.
+The [attempt log](RESEARCH_LOG.md) also notes an endpoint sign
+correction in separate unfinished work and why the latest internal
+edge and overlap tests stopped.
+
 ## 2026-12-29 — The moment game near its Boolean endpoint
 
 [Uniform formula](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md),

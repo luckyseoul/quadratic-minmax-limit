@@ -13,6 +13,13 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, centered Gaussian path.** A
+[new draft](evidence/NOTE_2026-12-29_CENTERED_PATH.md) reduces the
+supremum of all finite centered tests to one path optimization,
+gives a uniform approximation in the number of rounds, and an
+entropy formula for its quadratic-end slope. This gives a one-sided
+constraint on both order envelopes. Independent review is pending.
+
 **29 December, uniform endpoint formula.** The
 [field information draft](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md)
 gives a dimension-independent first-order approximation for the log

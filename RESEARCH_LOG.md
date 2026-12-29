@@ -21,6 +21,162 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — What is the best quadratic-end slope of a centered test?
+
+**Target.** In the [per-coordinate moment game](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)
+give a universal lower comparison tight to first order within the
+entire [centered field class](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
+as $t\downarrow0$. This would constrain the slope of the actual
+minimum in every growing order. Reuse the signed expansion and the
+nested projection budget. The separate fixed-board derivative does
+not allow orders to tend to infinity first. Checked for the moment
+version of adaptive centered tests, martingale terminal entropy,
+prefix variance, Gaussian shifts and quadratic endpoint estimates in
+the audit, code, working texts and archived branches. Test whether
+a seed plus one Gaussian is extremal or whether adapting the seed
+variance can strictly reduce the entropy cost of a full quadratic
+score. This concerns the endpoint where convergence is known, not
+the Boolean-end method ceiling.
+
+**New comparison.** Use the predictor correlations $a_j$, not the
+field correlations $b_j$, to set the clock. The linear part of the
+reward then uses just the total normal increment. Allow a conditional
+terminal distribution on the Gaussian path. A shared quantile couples
+continuations after every prefix simultaneously, making the prefix
+inequalities convex in the conditional distributions. At a uniform
+grid, move independent bridges into the seed. Test a seed mixture
+to pay for the one-step lag in all prefixes at once. Searched for
+uniform numbers of rounds, these prefix inequalities, clock changes,
+quantile and path couplings in the earlier audit, worktrees,
+branches and archives. The December 14 convex test held the direction
+fixed and did not bound the number of directions or rounds.
+
+**Computational implication.** The path inequality applies to all
+finite tests at once. Check (5)–(8) on finite conditional
+distributions, and the quadratic-end perturbation. Before searching
+for a Boolean rule, check for conditional rank prices at several
+prefixes. The earlier two-coordinate change tests one terminal
+decision. The new target is a lower certificate by a convex
+optimization with a certificate for the *gap to the whole class*,
+not another search over the threshold list. A numerical optimizer
+alone will not enter a bound.
+
+**Result.** [Path proof](evidence/NOTE_2026-12-29_CENTERED_PATH.md)
+and [16 checks](evidence/centered_path_20261229/result.json).
+Equal predictor correlations at $k$ rounds achieve a fraction
+$(1+1/k)^{-3/2}$ of the class supremum for every $2\le p\le\infty$.
+A finite convex program with a bin error works at infinity. The
+slope of the class optimum at the quadratic end is the attained
+minimum (9), strictly below the single-round entropy loss.
+The discrete tests check the construction. The class gives a
+one-sided estimate on the actual minima. For high precision,
+the bin path count in (7) is prohibitive. Next exploit the nested
+absolute differences in the dual **before** enumerating paths.
+
+## 29 December 2026 — Can all internal edges share the orthogonal routing?
+
+**Target.** A sequence with normalized spectral norm tending to one
+and a uniform **relative** loss on ternary inputs would settle the
+width supremum by [the first-level conversion](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#5-a-bound-uniform-in-the-number-of-arguments).
+Rechecked the audit, repository, branch, worktree and archival texts
+on tournaments, streams, internal blocks, sparse fields, orthogonal
+completion and group splits. The [interval proof](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md)
+uses random signs within each group. Splitting according to near-unit
+Fourier coordinates does not by itself cure this. Some very small
+coefficients can follow an internal field at many sites, despite
+their low expense in squared amplitude. Test a different routing
+with an even number of groups. Couple opposite groups to carry
+their missing within-group edges on the same orthogonal map, while
+retaining a mixing bound on sparse inputs. The previous two-layer
+proof does not use these intervals.
+
+**Reserved channels parked.** Orthogonality on a stream reserved for
+the missing edges alone cannot force separation. A split tree admits
+the inverse image of one leaf with constant absolute entries and
+hence ternary inputs after scaling. The behavior on that stream
+would need an additional estimate. Do not count a completion by
+itself as a loss.
+
+**Follow-up for the two-layer construction.** Check if random
+signed permutations of the transformed coordinates at each site
+rule out a near match. Use the column sample bound in the earlier
+[entry](#29-december-2026--can-an-involution-give-a-uniform-gap)
+on all magnitude scales, comparing the description length of
+**attainable** arrays against the cost on the independent orbits.
+A density tending to zero on physical sites and a density tending
+to zero on transformed coordinates are distinct cases. Checked
+the worktree and archived texts for the orbit, sampling, entropy
+and sparse-reconstruction statements. A single scale or the entropy
+of the unconditioned input list alone is insufficient.
+
+**Sampling test.** For a conference basis with columns scaled to
+signs, apply a polynomial $P$ with $P(x)=x$ at $x\in\{-1,0,1\}$
+and $P^{(j)}(x)=0$ for $1\le j\le3$ there. A multilinear
+unbiased estimate from masked coordinates would need to control
+terms with repeated indices. Compare these with the tilted
+characteristic function and the low-order moment test of
+[the transpose note](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md).
+A Taylor cancellation alone gives no list bound before controlling
+these repeated indices and all coefficients beneath the cutoff.
+
+**Stopped for the moment.** The polynomial estimator has a repeated
+index issue and still needs a simultaneous list bound in the presence
+of small coefficients. Poisson superposition of packets restores
+unit second moments, but the rare integer jumps are compatible with
+branchwise independence as recorded below. A new test should address
+that compatibility directly.
+
+**Internal cancellation test.** Use two layers and pair coordinates
+as in [interval shuffles](evidence/NOTE_2026-12-29_INTERVAL_SHUFFLES.md).
+Take internal signing $J$ on a further tensor factor. Put it on a
+layer diagonal on the sending side and the negative off-diagonal
+layer swap on the receiving side. The normalized two-layer sum and
+difference interchanges these forms. Keeping the extra tensor factor
+fixed under the remaining shuffles makes the mixed terms in the
+square vanish. Checked archival and working texts for conjugate
+blocks, signed routes, internal edge cancellation and symmetric
+completion. Need to exclude sparse ternary eigenvectors after this
+change. A spectral bound alone cannot do this.
+
+**Stop rule.** The conjugation identity for the layer matrices
+does not supply a complete signing. Leaving a tensor factor
+literally fixed in the other shuffles leaves zero entries there.
+Even a flat realization would still need the sparse separation.
+For a pair of integer inputs, their sum and difference have a
+common parity. Independent outputs would force constant parity,
+which does not preclude marked Poisson jumps each following one
+branch. This is the earlier obstruction. Park the additional
+wiring until a condition excludes such routing.
+
+**Separate review correction.** In the working draft on fixed-order
+endpoint capacities, the last formula in Theorem 2(3) uses a minimum
+over boards tied at the quadratic endpoint. For a finite minimum of
+functions $b-tK_A+o(t)$ tied there, the negative right derivative
+is $\max_A K_A$ over the ties. A minimum would require a separate
+equality of all those slopes. The sign at the Boolean end is
+different, as in the [uniform formula (8)](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md).
+The separate unfinished files have been left intact.
+
+## 29 December 2026 — Can the signed law alone remove the width hypothesis?
+
+**Stopped at a missing implication.** Rechecked
+[unsigned overlap, §§3–5](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md)
+against the field channel, the audit, the stable subspace test,
+Gibbs covariance results and the working and archived texts on
+conditional means. If $M=A/\sqrt n$ has bounded operator norm,
+$\Gamma=\mathbb E sxx^T$ has $\|\Gamma\|_F=o(n)$ and
+$h_i=s x_i(Mx)_i$, then
+$\mathbb E (h\odot x)x^T=M\Gamma$ has the same Frobenius estimate.
+Replacing $h$ by a deterministic positive diagonal here would give
+the unsigned bound. Neither positivity nor a lower cutoff justifies
+it. Even for a scalar sign $X$ with probabilities $2/3,1/3$, giving
+the two signs weights $1,2$ makes $\mathbb E hX=0$ and
+$\mathbb E X=1/3$. This is a warning about that inference, not a
+signing counterexample. The new formula bounds the cost of field
+variation but supplies no vanishing bound on the variation itself.
+Resume this step only with control of that dependence or a way of
+using the weighted correlations directly.
+
 ## 29 December 2026 — Can the Boolean endpoint be taken uniformly over orders?
 
 **Target.** Estimate the moment optimum of
