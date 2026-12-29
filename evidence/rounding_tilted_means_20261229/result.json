@@ -1,0 +1,38 @@
+{
+  "scope": "Quadrature, full restricted Hessians by separate tilt optimization, projection and covariance traces including singular spin laws, variable-power entropy and clipping. No asymptotic checks.",
+  "base": "7089d3bdb016513a7f15a7015acd65928ea08c87",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_rounding_tilted_means.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "71fa2e6e130db2feb86299b6e429c24094583bf2f8ec8876f6e9998a4fae110d",
+  "run_log_sha256": "e4e30c16de5b7b0bb60e8dfa323d33508119f7026b1c478533c9251496bf5fdb",
+  "exit_code": 0,
+  "passed": 17,
+  "failed": 0
+}

@@ -4,7 +4,26 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, covariance rounding.**
+[Negative moments](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md)
+and [mean-constrained rounding](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md).
+Soulkiller passed [17 finite checks](tests/test_rounding_tilted_means.py)
+on four CPU workers, including two-dimensional quadrature with
+the tilt reoptimized for the difference quotients.
+
+* [Inputs](evidence/rounding_tilted_means_20261229/inputs.sha256) `71fa2e6e130db2feb86299b6e429c24094583bf2f8ec8876f6e9998a4fae110d`
+* [Log](evidence/rounding_tilted_means_20261229/run.log) `e4e30c16de5b7b0bb60e8dfa323d33508119f7026b1c478533c9251496bf5fdb`
+* [Receipt](evidence/rounding_tilted_means_20261229/result.json) `37f3295f90e71bb0ac9cb8d08e811151004b18a1d43a802e0916ffd962351b04`
+
 **29 December 2026, random pressure and maximum.**
+Published to `origin/main` at `7089d3bdb016513a7f15a7015acd65928ea08c87`.
+The verified large-drive snapshot covers this commit and includes
+the two untracked endpoint files.
+
+* `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T152437Z-7089d3bdb016-stopped-spin-pressure.dyCriX`
+* SHA256SUMS digest `5a3ad30b003f657d4d7b4d18977ef1d377c3511c7d43fdc92bbafa932cd02c2e`
+* Receipt digest `332b44b4fcc81586be9743b11c85dbf0d547dffbeb12fea24ff70f5b4733cfca`
+
 [Scalar test](evidence/NOTE_2026-12-29_STOPPED_SPINS.md) and
 [weighted proof](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md).
 Soulkiller passed [19 checks](tests/test_stopped_spins.py) with

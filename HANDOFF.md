@@ -2,6 +2,25 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — A Gaussian rounding bound with prescribed means
+
+[Variation and entropy](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md),
+[rounding theorem](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md)
+and [17 finite checks](evidence/rounding_tilted_means_20261229/result.json).
+A fractional signing with centers $x_e$ and corner amplitudes $a_e$
+can be perturbed by an arbitrary mean-zero law, paying its relative
+entropy from the independent Gaussian with variances $a_e^2-x_e^2$
+divided by $p$. The resulting expected log partition plus this cost
+upper bounds the true signing minimum up to
+$O(\sqrt{1+p}\max a_e)\sum_e(a_e^2-x_e^2)$. At $a_e=b/\sqrt n$
+and $p=o(n)$ this is $o(n)$, or $o(1)$ on one free row. There is
+no assumption on the other coefficients or the spin prior. Use
+the tilted **covariance** for the second derivative test. A trace
+bound from its diagonal alone would be invalid. To use this across
+orders one still needs a low-cost law at the new order.
+[Trial history](RESEARCH_LOG.md#29-december-2026--gaussian-variation-before-the-signing-choice).
+Independent review is pending.
+
 ## 2026-12-29 — Where the random value stops being forced
 
 [Scalar construction](evidence/NOTE_2026-12-29_STOPPED_SPINS.md),

@@ -13,6 +13,15 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.455319<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, rounding Gaussian changes of law.** A
+[variation argument](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md)
+and [a covariance trace test](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md)
+give a comparison to the minimum over actual signing corners for
+any specified edge means and a correlated noise law with an entropy
+cost. The error per spin vanishes for negative powers $p=o(n)$
+at fixed spin coupling. It need not vanish at order $n$. This
+draft concerns rounding at a single order and awaits review.
+
 **29 December, random edge laws.** The [stopped-spin draft](evidence/NOTE_2026-12-29_STOPPED_SPINS.md)
 and [weighted lower tail](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md)
 reach any fixed gap below the ordinary random value for the

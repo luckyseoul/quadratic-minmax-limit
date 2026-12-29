@@ -141,6 +141,89 @@ of the mean in the heat derivative. Bound its sum using group
 positivity and a cap on the excess *relative to* the signed
 amplitude.
 
+**Compensating the mean.** Hold the product of the variance
+fraction and the negative power fixed. Differentiating the power
+adds relative entropy. The mean under the Gaussian tilt is given
+by integration by parts and its squared displacement is paid for
+in full by this entropy. The zero-variance endpoint is the
+unrestricted quadratic edit at a specific scale. Check both
+directions of the endpoint comparison. Reviewed the earlier
+perturbation bounds and checked for the product schedule, quadratic
+enlargements, Moreau envelopes, clipping and entropy compensation
+also outside the main checkout.
+
+**A different endpoint.** Constrain the tilted edge law to keep
+its original means. This removes the enlargement issue without
+introducing a clipping cap. Reuse the single-edge convexity and
+the September sign symmetry, and check separately which curvature
+appears in the variance and flip derivatives. Searched also for
+Gaussian mean constraints, conditional refills and Legendre
+transforms before developing this alternative.
+
+**New rounding test.** In the constrained law first fix all
+coordinates except one and then compare the constrained values on
+the other coordinates as functions of that one mean. The Gaussian
+conditional law on the other coordinates no longer has the required
+means. Can the comparison be made in the *reverse* direction by using
+an ordinary Gaussian tilt on the remaining coordinates? Checked also
+for sequential rounding, projection errors, low-rank Hessian modes
+and conditional predictions, including archived drafts. The older
+[adaptive Gaussian rounding](evidence/NOTE_2026-12-13_ADAPTIVE_GAUSSIAN_FLOOR.md)
+rounds **spins**.
+
+**Sequential route parked.** With a constraint only on unconditional
+means the later means can move after the first replacement.
+Requiring zero conditional mean at every step discards most of the
+freedom. In that case Taylor comparison from last coordinate to
+first compares to the ordinary Gaussian with a cost for changing
+the conditional variances. This is different from the conditional
+row law of [star fourth](evidence/NOTE_2026-12-20_STAR_FOURTH.md).
+
+**New comparison.** Use the dimension argument from [constrained
+edge rounding](evidence/NOTE_2026-12-14_CONSTRAINED_EDGE_ROUNDING.md#1-a-finite-rounding-lemma)
+on the *optimized negative Gaussian moment with fixed means*.
+Optimize a continuous cube of centers, giving each edge variance
+equal to its missing squared amplitude. Retain only the small
+eigenvalues of the mean Hessian, and compare their trace to the
+heat derivative. Need the second derivatives when the variances
+also change with the center, including the effects of the mean
+constraint. Checked partial coloring, integral cross covariance,
+adaptive and constrained rounding, covariance of the errors,
+edge-wise martingales and Hessian projection in the prior record.
+The September input is about rounding one quadratic model.
+Here the target is simultaneous control of the actual log partition.
+
+**Trace test found.** Use the covariance $C$ of the tilted
+Gaussian itself on the unsaturated coordinates as a weight for
+the positive second derivative test. With $K$ the mean Hessian
+and $H$ that of the unconstrained power at the shifted mean,
+$CK=VH$. This pays the entire off-diagonal correction. Control
+the mixed derivatives as spin covariance and covariance of
+projection residuals. Need a proof uniform down to zero remaining
+variance, including for a single row. This uses the same dimension
+principle as 14 December but does not discard any directions.
+
+**Result.** [Design before noise](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md)
+gives (1), (9)–(13) and the projection formula (15).
+[Covariance rounding (1)](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md)
+gets a true signing to error per unit variance
+$O(\min(1,\sqrt{1+p}\max a_e))$. The proof uses domination of the
+tilted covariance by the diagonal matrix of original variances.
+A proposed trace estimate against an arbitrary positive matrix
+using only its trace fails on the all-ones example in §2.
+Seventeen [Soulkiller checks](evidence/rounding_tilted_means_20261229/result.json)
+verify quadrature identities and derivatives, including changes
+of both means and variances and a rank-one spin law. The analytic
+proofs are drafts for independent review.
+
+**Stop rule.** The entropy correction at the varying power
+starts with unrestricted quadratic editing. Do not use that
+endpoint as the signing minimum without (12) or a further
+argument. For $p=o(n)$ at bounded coupling use the covariance
+rounding bound directly. At the critical scale the target is a
+different estimate retaining dispersion under the tilted law,
+or an explicit low-cost interpolation across orders.
+
 ## 29 December 2026 — Exact signing minima at weak coupling
 
 **Target.** For $M=A/\sqrt{n-1}$ study
