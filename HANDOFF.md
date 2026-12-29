@@ -2,6 +2,20 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — What the centered method can deliver
+
+[Proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md),
+[integer certificate and trial history](evidence/centered_prices_20261229/README.md)
+and [16 checks](evidence/centered_prices_20261229/checks/result.json).
+Draft bounds $0.455319<G_\infty<0.463265$ use the full prefix test
+on a fixed two-block table for the lower bound, and price one
+predictor time plus the terminal time for the upper. The lower
+bound transfers to $L$, and to the coefficient $g$ in the
+[across-order inequality (6)](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md#4-consequences-across-orders).
+The upper bound applies only to this method. Leave optimization
+of the same tests parked. The missing comparison concerns actual
+minima at different orders.
+
 ## 2026-12-29 — All centered field tests on a common Gaussian path
 
 [Proof](evidence/NOTE_2026-12-29_CENTERED_PATH.md),

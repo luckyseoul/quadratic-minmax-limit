@@ -4,7 +4,19 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, centered Boolean prices.**
+[Proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md) and
+[record of scouts, failures and checker](evidence/centered_prices_20261229/README.md).
+The 65,536-step test and the two-price upper calculation used one
+CPU worker on Soulkiller. Four CPU workers passed 16 separate checks.
+
+* [Decimal witness](evidence/centered_prices_20261229/table.txt) `7ab203bf54d9558146dc62d46b1582a680fbec3b9b53147d8d09cd8729c6218a`
+* [Staged inputs](evidence/centered_prices_20261229/inputs.sha256) `19134e184aa6aa2a86e87b3621e89c1029e6553b5c8e35ccf694f53d5983ebc0`
+* [Integer result](evidence/centered_prices_20261229/result.json) `105bbd30984f3a8228a23a553a784cfac15b2a7a4a73a2654f96af825dc36e3a`
+* [Check receipt](evidence/centered_prices_20261229/checks/result.json) `d4080e4006089eb56db0e824c6956eaff2b0fefeed4bdb151e1363053a1a9db2`
+
 **29 December 2026, centered Gaussian path.**
+Published to `origin/main` at `2a6671248557f405b1cf8f939fbc78ce52b8908a`.
 [Draft](evidence/NOTE_2026-12-29_CENTERED_PATH.md) and
 [finite checks](tests/test_centered_path.py). Four CPU workers on
 Soulkiller passed 16 checks of conditional budgets, quantile mixing,

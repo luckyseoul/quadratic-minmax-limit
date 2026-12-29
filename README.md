@@ -82,7 +82,7 @@ Let $L=\liminf_n\alpha_n$ and $H=\limsup_n\alpha_n$. Convergence means
 row shows where both would lie if the December drafts pass review.
 A hollow circle excludes the endpoint and a filled circle includes it.
 
-![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.4552 and 0.49978.](docs/figures/bounds.svg)
+![On the same scale, the reviewed outer interval extends from above 0.325853… through 0.5. The proposed interval is strictly between 0.455319 and 0.49978.](docs/figures/bounds.svg)
 
 **Reviewed.** [CORE §§4–6](CORE.md#4-a-uniform-gaussian-lower-bound)
 gives $B_\infty\le L\le H\le1/2$. The plot uses the explicit, slightly
@@ -91,9 +91,9 @@ The [infinite hierarchy](evidence/NOTE_2026-09-24_TIE_RESOLVED_INFINITE_LADDER.m
 defines $B_\infty$ as a supremum. It gives $B_2\approx 0.3258669876$
 at two steps, and $B_\infty\gt B_2$.
 
-**Pending independent review.** The [two-coordinate lower bound](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
+**Pending independent review.** The [two-block lower bound](evidence/centered_prices_20261229/README.md)
 and [first split upper bound](evidence/NOTE_2026-12-15_FIRST_SPLIT.md)
-give $0.4552\lt L\le H\lt 0.49978$. The finite checks verify parts of
+give $0.455319\lt L\le H\lt 0.49978$. The finite checks verify parts of
 each argument. The passages to arbitrarily large orders still need review.
 
 ## What would prove convergence
@@ -351,6 +351,14 @@ puts the resulting score above $0.4552$. The
 [graph argument](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
 explains how that score gives a bound at large orders and how signed
 triangles affect the two possible orientations.
+
+The [newer calculation](evidence/NOTE_2026-12-29_CENTERED_PRICES.md)
+uses a separate threshold in each cell of a 56 by 56 table. It also
+changes how the player uses the information available before each
+decision. [Integer bounds](evidence/centered_prices_20261229/result.json)
+give a score above $0.455319$ and show that this whole class of
+centered tests scores below $0.463265$ before the triangle correction.
+The latter number limits the method. Other plays can score higher.
 
 ### Earlier lower bound · from real values to signs
 

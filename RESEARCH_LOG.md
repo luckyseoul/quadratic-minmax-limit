@@ -21,6 +21,56 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — A price at one time and the terminal price
+
+**Target.** Bracket the supremum in [the path formula (3)](evidence/NOTE_2026-12-29_CENTERED_PATH.md#2-the-path-problem)
+at infinity. The earlier [Boolean ceiling (10)](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md#4-a-strict-separation-from-centered-boolean-plays)
+prices two prefixes in the Gaussian correlation clock. Here use
+the *predictor* clock. A conditional uniform rank prices the absolute
+difference and a function of the prefix prices the square of its
+conditional mean. Optimize the clipped response exactly when the
+modified Gaussian suffix is increasing. Compare its cost on all
+remaining prefixes with its two-price upper bound. Checked the
+predecessors, audit, branch and working texts, including the
+archived drafts, for conditional rank prices, suffix rearrangements,
+clipped duals and nested prefix optimization. Any numerical trials
+are scouting only.
+
+**Initial scout.** With one cut near $r=0.790$, the two-price
+relaxation gave about $0.46326$ in floating point. The suffix
+rank subtraction is slightly nonmonotone there. Its expression
+for the absolute difference is a one-sided estimate. Do not
+treat that candidate as feasible. The first parameter box also
+limited a multiplier to $0.24$ and the next run removed that cap.
+For the lower test split the path into two normal increments and
+compute the full prefix projection over each using a separate
+Hermite expansion. The convex hull in [the December 14 test](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md#3-optimizing-the-tests-exactly-at-fixed-mean)
+then prices the cumulative budgets on both intervals. Searched
+for prior two-interval projection tests and conditional Hermite
+budgets. The earlier [terminal perturbation](evidence/NOTE_2026-12-14_TERMINAL_REGION.md)
+retained the old predictors unchanged.
+
+The clipped rank rules all fell below the old Boolean benchmark with
+prefixes restored. Best of those three was about $0.4527$. Leave
+that parameter sweep parked. Next differentiate the active segments
+of the cumulative budget hull with respect to the entire table of
+conditional means. Check the new proposal against the Hermite test at
+higher resolution. The index search included hull sensitivities,
+conditional threshold gradients and two-interval optimization. An
+increase in a discretized objective needs a separate lower certificate
+to say anything about $L$.
+
+**Result.** The [finite witness and two-price bound](evidence/centered_prices_20261229/README.md)
+give $0.455319<G_\infty<0.463265$ pending review of the
+[proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md). The lower
+calculation uses the original table with integer enclosures and
+65,536 actual prefix constraints. No numerical optimum is assumed.
+The table improves the draft signing bound and the coefficient
+in the December 14 comparison (6). **Park** grid refinement and
+extra prices as a route to convergence. Even an exact value of
+$G_\infty$ leaves the missing upper comparison for the original
+minima. Return only with such a link or a rule outside this class.
+
 ## 29 December 2026 — What is the best quadratic-end slope of a centered test?
 
 **Target.** In the [per-coordinate moment game](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md)

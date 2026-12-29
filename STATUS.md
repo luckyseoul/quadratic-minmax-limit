@@ -10,8 +10,15 @@ collect the main findings and the proposed deletion test.
 
 **Current comparison.** For $L=\liminf\alpha_n$ and $H=\limsup\alpha_n$,
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
-December drafts would narrow this to $0.4552<L\le H<0.49978$.
+December drafts would narrow this to $0.455319<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**29 December, centered Boolean prices.** The
+[new witness and estimate](evidence/centered_prices_20261229/README.md)
+place the best centered triangle-independent coefficient strictly
+between $0.455319$ and $0.463265$. Only the lower bound transfers
+to the original minimax problem. The [proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md)
+awaits independent review.
 
 **29 December, centered Gaussian path.** A
 [new draft](evidence/NOTE_2026-12-29_CENTERED_PATH.md) reduces the

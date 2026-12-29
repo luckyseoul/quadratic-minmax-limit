@@ -1,0 +1,15 @@
+rule, q1, q2, T1 (partial), T2 (partial), T2, hull, hull plus last point
+Traceback (most recent call last):
+  File "/run/media/nick/Seagate2T/qml-affine-20261229.nZg9OiDz/herm-check-20261229.V6ox4XcP/scripts/centered_two_interval_scout.py", line 97, in <module>
+    evaluate(opts.n, opts.depth, opts.levels, opts.count)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run/media/nick/Seagate2T/qml-affine-20261229.nZg9OiDz/herm-check-20261229.V6ox4XcP/scripts/centered_two_interval_scout.py", line 82, in evaluate
+    solve(m, f"price({r0},{l},{bet})")
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/run/media/nick/Seagate2T/qml-affine-20261229.nZg9OiDz/herm-check-20261229.V6ox4XcP/scripts/centered_two_interval_scout.py", line 70, in solve
+    q1, q2, a, b, t = calc(m, p, u, d, levels)
+                      ~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/run/media/nick/Seagate2T/qml-affine-20261229.nZg9OiDz/herm-check-20261229.V6ox4XcP/scripts/centered_two_interval_scout.py", line 38, in calc
+    assert np.all(np.diff(actual, axis=1) >= 0)
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
