@@ -21,6 +21,114 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Exact signing minima at weak coupling
+
+**Target.** For $M=A/\sqrt{n-1}$ study
+$\min_A\log\mathbb E_x\cosh(bQ_M(x))/n$ and the corresponding
+half-product at *fixed* $b>0$, with no entropy term on signings.
+Is their limit $r(b)$ from the [unit-variance problem](evidence/NOTE_2026-12-15_UNIT_VARIANCE.md)
+on a positive interval? Aim also for the balanced profile in
+[the September comparison](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md#5-uniform-control-on-the-balanced-two-block-path).
+The [December 17 limit](evidence/small_c_pressure_20261217/) fixes
+the outer inverse temperature and its hypothesis prevents sending
+that parameter to infinity at fixed $b$. The conditional row in
+[the spin calculation (7)](evidence/NOTE_2026-12-16_SPIN_CAVITY.md#2-a-covariance-identity-and-a-scalar-diagonal)
+uses random signs from that law. A deterministic lower estimate
+must replace this averaging. Checked for deterministic cavity
+bounds, variance profiles, exact minima at weak coupling, unit
+variance, spectral cost and block relabeling in notes, audit, code,
+worktrees, branch tips and archived drafts.
+
+**Discarded label swap.** For opposite groups exchange the two
+vertex labels in the magnitudes at an optimum with signs held
+fixed. By optimality the change in log partition is nonnegative.
+It equals the mean change in the exponent under the original
+Gibbs law plus relative entropy from that law to the new one.
+Averaging over transpositions leaves row-sized entropy in the
+one-pair comparison and also compares the derivatives in magnitudes
+instead of their squares. The first variation alone has no useful
+sign. No scouting runs on permutations.
+
+**New estimate to try.** Interpolate in an external Gaussian field,
+subtracting its covariance from the coupling, so the final spins
+are independent. Test the resulting evolution equation by the
+unit-variance Gaussian functional with the variances now equal
+to $1-m_i^2$ and with the exact binary cost of the means. Its
+Hessian error involves *entrywise squares* of the fitted off-diagonal
+matrix. Control their concentrated part by the old spectral loss
+and their diffuse part by a truncated fourth moment along the
+field evolution. Use convexity and the December 16 linear response
+estimate to handle high spectral outliers before interpolation.
+Searched for stochastic localization, entropy with prescribed
+covariance, inverse susceptibility and deterministic field
+interpolation. The random-row and fixed-order power expansions
+do not provide this estimate.
+
+**Entropy version.** Work at raw first and pair moments, with
+$V_{ii}=1-m_i^2$ and covariance $V+VBV$. For small hollow $B$
+one can realize the moments exactly by shifting each mean by
+$\pm V_{ii}/2$ with signs of correlation $4B$ off diagonal.
+The Gaussian benchmark plus the independent binary cost has
+a tractable Hessian. Choose martingale increments of the pair
+moments minimizing its quadratic form given the increments of
+the means. Then the *off-diagonal inverse covariance* has zero
+martingale part. A choice of variance for the mean increments can
+simultaneously force $B$ to have drift $-B$ and the inverse
+covariance off diagonal to decay in operator norm. This tests a
+uniform entropy estimate independent of the objective signing.
+
+**Correction to try.** A covariance $I\pm tM$ alone loses by
+concavity of $\log(1-t^2x)$ in $x$ at a nonflat spectrum. The
+inverse-covariance correction has to be retained. For a signing
+with large outliers, try building the outlier part first with
+conditionally independent signs of small means and charging the
+*mutual information* of the hidden Gaussian along with their
+conditional binary entropy. A bound on the conditional entropy
+alone loses at first order in the size of the spike.
+
+**Updated comparison.** In the pressure variables $h,J$, let $F$
+be the Legendre transform of the trial entropy. The exact pressure
+$p$ and $F$ have gradients given by actual and trial moments
+respectively. Under a simultaneous field and coupling perturbation
+$dh=\Lambda m\,dt+\Lambda^{1/2}dW,\ dJ=-\Lambda\,dt$, with
+$m=F_h$, the drift of $p-F$ is the difference of the covariance
+and the inverse effective Hessian, contracted against $\Lambda/2$,
+less $\|\Lambda^{1/2}(p_h-m)\|^2/2$. Exponentiation cancels the
+latter term. Seek a decaying bound on the drift and quadratic
+variation of the entrywise absolute-cube sum at *this* evolution.
+
+**Decision.** A finite variation at a maximum suffices. It avoids
+a pathwise tail bound. [Moment variations](evidence/NOTE_2026-12-29_MOMENT_VARIATIONS.md)
+give the cubic comparison (3). For the lower bound with negative
+eigenvalues of order one, try the entropy variation only, with
+fixed diagonal $3/2$ in (7). Bound the row norm of the off-diagonal
+precision by its inward derivative. Prove realizability directly by
+the same argument on linear separating functionals. Handle large
+positive eigenvalues by a latent Gaussian and the log likelihood of
+a linear decoder. This permits a scalar comparison that uses both
+orientations on the same eigenvalue. The earlier idea of simply
+capping the operator norm and using the tangent to the pressure
+loses at the outliers.
+
+**Result.** [Theorem 1](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
+gives the hard signing minimum of the finite-temperature spin
+pressure to leading order at all sufficiently small positive
+couplings. [The asymmetric entropy bound](evidence/NOTE_2026-12-29_NEGATIVE_INTERACTIONS.md)
+and an information estimate for a clipped Gaussian cover the
+spectral outliers using the December 15 edge test at an exact
+half-product minimizer. The two-sided estimate on a conference
+matrix supplies the upper comparison. This proves the integrated
+September estimate in this regime. The [17 moment checks](evidence/moment_variations_20261229/result.json)
+and [22 pressure checks](evidence/hard_pressure_20261229/result.json)
+cover finite formulas only. The drafts await independent review.
+
+**Stop rule.** Do not tune the smallness constant or try to
+continue $r(b)$ unchanged. Its limiting slope conflicts with the
+December strict upper construction. The missing information is
+the *order dependence* of the correction when the spin distribution
+departs from the Gaussian prediction. Any continuation using this
+principle has to retain that correction.
+
 ## 29 December 2026 — A price at one time and the terminal price
 
 **Target.** Bracket the supremum in [the path formula (3)](evidence/NOTE_2026-12-29_CENTERED_PATH.md#2-the-path-problem)

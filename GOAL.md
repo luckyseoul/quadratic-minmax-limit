@@ -12,6 +12,17 @@ and [what has already been tried](docs/audit/routes.md).
 
 ## A second sufficient comparison
 
+Keep the minimum over signings and replace only the spin maximum by
+$$
+ P_n(c)=\frac1n\min_A\log\mathbb E_x\cosh(cQ_A(x)/\sqrt n).
+$$
+For $c>0$, $0\le\alpha_n-P_n(c)/c\le(\log2)/c$ by keeping a
+maximizing antipodal pair. Thus a common order limit at unbounded
+fixed $c$ would suffice. The [December 29 draft](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
+gives a limit on an interval starting at zero. Its formula has
+limiting slope $1/2$ and would conflict with the [strict upper
+draft](evidence/NOTE_2026-12-15_FIRST_SPLIT.md) at large $c$.
+
 The [real pressure](evidence/small_c_pressure_20261217/) uses two
 exponential averages over the same signings and spins as the game.
 Its value divided by $c$ differs from $\alpha_n$ by at most

@@ -1,0 +1,38 @@
+{
+  "scope": "Finite checks of the negative interaction extension, determinant inequality, linear Gaussian trial, remainder and balanced construction. The interval of positive couplings in Theorem 1 is analytic, not certified by these examples.",
+  "base": "8104254d99966a3790f032507fe6fc96e88a0af3",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_hard_pressure.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "e3b063792d981e66ee590e43577f0305c3936bac02d1df8d9d5fc8e0228752b5",
+  "run_log_sha256": "5fefff2723dff0e70329a58787f0e324ef0edc3fad95c7d816363a593e1b6f37",
+  "exit_code": 0,
+  "passed": 22,
+  "failed": 0
+}

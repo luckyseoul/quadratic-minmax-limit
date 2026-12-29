@@ -1,0 +1,38 @@
+{
+  "scope": "Taylor and finite entropy checks for the two variations, maximum argument and deterministic-spin boundaries in the draft. No check of the dimension-uniform analytic constants.",
+  "base": "8104254d99966a3790f032507fe6fc96e88a0af3",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_moment_variations.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "02a110e5de22e45a78f8a553b6f62fdb848e0e5622304e99ba4926f7c6ade185",
+  "run_log_sha256": "76c809287a766908b5e2ef7d497d2659fb4ace0df9d9e6f0b50b39e168c36dda",
+  "exit_code": 0,
+  "passed": 17,
+  "failed": 0
+}

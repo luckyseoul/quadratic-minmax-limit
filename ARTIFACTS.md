@@ -4,7 +4,30 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, pressure at exact signing minima.**
+[Moment variations](evidence/NOTE_2026-12-29_MOMENT_VARIATIONS.md),
+[negative interactions](evidence/NOTE_2026-12-29_NEGATIVE_INTERACTIONS.md)
+and [main proof](evidence/NOTE_2026-12-29_HARD_PRESSURE.md).
+Soulkiller passed [17 finite checks](tests/test_moment_variations.py)
+and [22 further checks](tests/test_hard_pressure.py), each on four
+CPU workers. The asymptotic arguments are drafts.
+
+* [Moment inputs](evidence/moment_variations_20261229/inputs.sha256) `02a110e5de22e45a78f8a553b6f62fdb848e0e5622304e99ba4926f7c6ade185`
+* [Moment log](evidence/moment_variations_20261229/run.log) `76c809287a766908b5e2ef7d497d2659fb4ace0df9d9e6f0b50b39e168c36dda`
+* [Moment receipt](evidence/moment_variations_20261229/result.json) `ed397b86524cfc27b67c463853e7d1fa6af47556a33d94833f70c7c83982e620`
+* [Pressure inputs](evidence/hard_pressure_20261229/inputs.sha256) `e3b063792d981e66ee590e43577f0305c3936bac02d1df8d9d5fc8e0228752b5`
+* [Pressure log](evidence/hard_pressure_20261229/run.log) `5fefff2723dff0e70329a58787f0e324ef0edc3fad95c7d816363a593e1b6f37`
+* [Pressure receipt](evidence/hard_pressure_20261229/result.json) `fe255569df6de8328a1a8fc2bf15a4c009d3146610688fce0dfa2a9400582923`
+
 **29 December 2026, centered Boolean prices.**
+Published to `origin/main` at `8104254d99966a3790f032507fe6fc96e88a0af3`.
+The verified large-drive snapshot covers that HEAD and preserves the
+two untracked endpoint files outside the commit.
+
+* `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T115508Z-8104254d9996-centered-path-boolean-witness.VJXXEk`
+* SHA256SUMS digest `08bb7b0e627e38ba5423e7fd3dca00b403a20cb363d79c671312eff959fbcd37`
+* Receipt digest `bbf20c522f3301635367a883109ad89e3ebf72a13d5d48e8105cc454363d3b76`
+
 [Proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md) and
 [record of scouts, failures and checker](evidence/centered_prices_20261229/README.md).
 The 65,536-step test and the two-price upper calculation used one

@@ -2,6 +2,23 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Exact signing pressure at weak coupling
+
+[Main proof](evidence/NOTE_2026-12-29_HARD_PRESSURE.md),
+[entropy variations](evidence/NOTE_2026-12-29_MOMENT_VARIATIONS.md),
+[negative interactions](evidence/NOTE_2026-12-29_NEGATIVE_INTERACTIONS.md)
+and [trial history](RESEARCH_LOG.md#29-december-2026--exact-signing-minima-at-weak-coupling).
+The normalized minimum of the log mean of the two spin partition
+sums tends to $(d-1)/2-\log(d)/4$, $d=(1+\sqrt{1+4b^2})/2$, for
+all sufficiently small $b\ge0$. This also holds for the mean of
+the two logs, and uniformly across the balanced two-block profile.
+The September signed imbalance is therefore sublinear on every
+subinterval at these couplings. The [17 checks](evidence/moment_variations_20261229/result.json)
+and [22 checks](evidence/hard_pressure_20261229/result.json)
+do not fix the value of the universal radius. The next comparison
+must let the limiting formula change. The old strict upper would
+preclude a uniform Gaussian approximation at arbitrarily large $b$.
+
 ## 2026-12-29 — What the centered method can deliver
 
 [Proof](evidence/NOTE_2026-12-29_CENTERED_PRICES.md),

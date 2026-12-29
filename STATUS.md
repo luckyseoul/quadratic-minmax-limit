@@ -13,6 +13,16 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.455319<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, pressure minimized over signings.** The
+[exact-minimum draft](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
+gives a common order limit for sufficiently small spin couplings
+uniformly in the balanced interpolation, with no averaging over
+signings. It uses a [deterministic entropy bound](evidence/NOTE_2026-12-29_MOMENT_VARIATIONS.md)
+and [its extension](evidence/NOTE_2026-12-29_NEGATIVE_INTERACTIONS.md).
+The estimate is local in coupling. The high-coupling comparison
+needed for the hard maximum remains unproved. Independent review
+is pending.
+
 **29 December, centered Boolean prices.** The
 [new witness and estimate](evidence/centered_prices_20261229/README.md)
 place the best centered triangle-independent coefficient strictly

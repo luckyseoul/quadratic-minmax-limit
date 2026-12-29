@@ -49,6 +49,14 @@ or [read the precise test and its limits](GOAL.md#one-deletion-that-would-suffic
 
 [Reviewed results](CORE.md) · [Current status](STATUS.md) · [Research log](RESEARCH_LOG.md) · [Research archive](ARTIFACTS.md)
 
+**December 29 research draft.** Keep the designer's exact minimum.
+Give the player's spin assignments more weight when they score
+well, using an exponential average. A [new comparison](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
+gives a common limiting curve for this game for all sufficiently
+small weights. It also compares equal blocks as the edges between
+them are turned on. The original game needs very large weights,
+where this curve cannot stay correct if the draft upper bound holds.
+
 **December 17 research draft.** Replace the player's maximum and
 the designer's minimum by exponential averages. For a small fixed
 weight on the spin score, [the resulting pressure has an explicit
