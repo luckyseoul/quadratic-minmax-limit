@@ -1,0 +1,38 @@
+{
+  "scope": "Finite integer checks of the path identities and sign averages plus floating-point checks of covariance padding, worst-case filling for the computed correlations and paired trace factors. No global bound certified.",
+  "base": "1ed26074e1f0645282cb87fcbd51a36217a2f034",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "Eight CPU workers for small matrix products and row-sign sums. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "8",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_incidence_gram.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "e8cd90b95010958879c69bbcf6fd0a1b2f6f35e13741011dc57f97cd6ba6775f",
+  "run_log_sha256": "22fd3aa0ca4d1121c635bcfcf11856d17f97737fc9cc05dcf829e8e3d3acf5d5",
+  "exit_code": 0,
+  "passed": 31,
+  "failed": 0,
+  "numpy": "2.4.4"
+}

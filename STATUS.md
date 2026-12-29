@@ -13,6 +13,12 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, independent site arrays.** The [path expansion](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md)
+separates a construction for sparse masks from the full objective.
+Independent arrays give at least $\sqrt3/\pi-o(1)$ with high probability
+for sources fixed first. The calculation is specific to those arrays
+and awaits independent review.
+
 **29 December, varying source signings.** For $n\to\infty$ with
 $n=o(\log q)$ the [transversal design draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md)
 bounds the full score on $nq^2$ spins below by

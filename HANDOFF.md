@@ -2,6 +2,18 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Independent arrays lose at full density
+
+[Path calculation](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md) and
+[31 checks](evidence/incidence_gram_20261229/result.json). The arrays
+used to prove the sparse-mask upper estimate below yield a full
+Boolean score at least $\sqrt3/\pi-o(1)$ with high probability when
+sampled independently. Sources must be fixed before the arrays.
+Fillings can depend on them. See [the attempt record](RESEARCH_LOG.md#29-december-2026--can-the-array-for-sparse-supports-work-at-full-density).
+For near-isometric sites the off-diagonal row correlations used
+here cannot give the same gain. There is no general lower bound
+above one half.
+
 ## 2026-12-29 — Every line may have a different source
 
 [Transversal draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md),

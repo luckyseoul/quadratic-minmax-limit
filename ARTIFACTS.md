@@ -4,7 +4,25 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, independent site arrays.**
+[Path expansion](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md) and
+[integer and numerical checks](tests/test_incidence_gram.py).
+All 31 checks passed on Soulkiller. The checks are separate from
+the analytic estimates.
+
+* [Staged inputs](evidence/incidence_gram_20261229/inputs.sha256) `e8cd90b95010958879c69bbcf6fd0a1b2f6f35e13741011dc57f97cd6ba6775f`
+* [Run log](evidence/incidence_gram_20261229/run.log) `22fd3aa0ca4d1121c635bcfcf11856d17f97737fc9cc05dcf829e8e3d3acf5d5`
+* [Result](evidence/incidence_gram_20261229/result.json) `cb18718a2424f19724e89553d63c792a3a3bc3f8df1905d1d430ec07d2d94f54`
+
 **29 December 2026, allocation with varying source signings.**
+Published to `origin/main` at `1ed26074e1f0645282cb87fcbd51a36217a2f034`.
+The verified large-drive checkpoint covers that HEAD and preserves
+both untracked endpoint files outside the commit.
+
+* Directory `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T080047Z-1ed26074e1f0-transversal-masked-optimum.YEFvZz`
+* SHA256SUMS digest `e88fed23b48a44faa15fb276791ce256269e6eaca10fa096045113c66206ab41`
+* Receipt digest `8f2c2aa5bcd4a99560bd5fac713b7dec8276cede32df537c52e988cac29c99cd`
+
 [Proof draft](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md)
 and [tests](tests/test_transversal_allocations.py). Six CPU workers
 on Soulkiller passed all 36 checks in a fresh stage. The receipts

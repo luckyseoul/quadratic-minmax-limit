@@ -21,6 +21,33 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can the array for sparse supports work at full density?
+
+**Implication.** The empirical arrays in
+[the transversal draft, (12)](evidence/NOTE_2026-12-29_TRANSVERSAL_ALLOCATIONS.md#6-the-game-keeping-any-vanishing-fraction-of-coefficients)
+work for masks of width $o(q)$. For the full score test whether
+random row signs at sites with nonorthogonal rows create a strict
+gap above $1/2$, uniformly in the choice of sources fixed first.
+Reuse the paired Gaussian sign identity and the separate source
+on each line. The proposed extra field goes through an intermediate
+site using two **different** lines and the row Gram matrix there.
+Checked the archived and working trees for such fields, random
+site and incidence signs, Gram defects, polynomial rounding and
+arcsine linearization. The older one-line Gaussian test and tilt
+by the whole board omit the restriction on the intermediate site.
+
+**Result and stop rule.** [The new draft](evidence/NOTE_2026-12-29_INCIDENCE_GRAM.md)
+gives $\sqrt3/\pi-o(1)>0.551$ for the full objective with high
+probability at $n\to\infty$, $n=o(\log q)$, for every prescribed
+choice of sources and simultaneously for all fillings. The very
+same independent arrays with a common width-$k$ minimizing source
+work for $k=o(q)$ in (10) of the preceding proof.
+[31 checks](evidence/incidence_gram_20261229/result.json) passed.
+Do not extrapolate sparse support approximation to the full game,
+or test more independent row samples. Near-isometric arrays have
+different row correlations. A deliberate selection depending on
+the realized arrays is also outside this argument.
+
 ## 29 December 2026 — Can changing the source on each line prevent allocation?
 
 **Implication.** Replace the specially placed
