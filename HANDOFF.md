@@ -2,6 +2,18 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — From signed to unsigned overlap
+
+[Draft](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md) and
+[duplicate check](RESEARCH_LOG.md#29-december-2026--can-the-two-signs-hide-large-overlaps).
+If $W-m_n=o(n^{3/2})$, a single distribution on Boolean near-winners
+has vanishing mean squared normalized overlap. The condition can be
+replaced on near-minimizers by small same-sign field variation on
+the caps in §5. A macroscopic obstruction to all such distributions
+would rule out tight allocation. Neither direction proves tightness
+or an upper bound on extension. Do not rederive the weaker unconditional
+weak-site estimate, or assume the law is a Gibbs law.
+
 ## 2026-12-29 — Fractional packing versus centered Boolean rules
 
 The [activation draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md)

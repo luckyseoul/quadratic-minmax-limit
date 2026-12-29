@@ -13,6 +13,12 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, overlap.** The [conditional estimate](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md)
+gives a near-winning law with $\|\mathbb E xx^T\|_F=o(n)$ when
+$W-m_n=o(n^{3/2})$. Its weighted estimate for $\mathbb E sxx^T$
+uses no such hypothesis. This draft concerns a law chosen at one
+order. Independent review is pending.
+
 **29 December, field-dependent activation.** The [draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md)
 gives a lower bound $0.47274+0.22944|\tau|-o(1)$ for the normalized
 fractional packing $W_1$ on bounded-score sequences, with

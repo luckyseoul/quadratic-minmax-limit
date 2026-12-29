@@ -4,7 +4,15 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, unsigned overlap.**
+[Analytic proof draft](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md),
+SHA-256 `b896262cc257b545e107ddad292ad4d50fcef579f584fb814266baa8cdfb6476`.
+No finite runs were needed for these inequalities. See
+[the attempt record](RESEARCH_LOG.md#29-december-2026--can-the-two-signs-hide-large-overlaps)
+for the qualifications and the prior estimates reused.
+
 **29 December 2026, field-dependent activation.**
+Published to `origin/main` at `f1817766b1ef8d75b9901e507dc9d40d936a5cc3`.
 [Proof draft](evidence/NOTE_2026-12-29_TERNARY_ACTIVATION.md) and [reproduction instructions](evidence/ternary_activation_20261229/README.md)
 distinguish the rejected cut, floating-point proposals and two
 integer-interval certificates. The shared interval module is pinned

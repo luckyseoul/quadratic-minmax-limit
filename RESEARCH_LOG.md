@@ -21,6 +21,40 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can the two signs hide large overlaps?
+
+**Implication.** For complete signings within
+$o(n^{3/2})$ of $m_n$ with $W-\Phi=o(n^{3/2})$, find a probability
+law of near-winning plays with $\|\mathbb E xx^T\|_F=o(n)$.
+The [September variational argument](evidence/NOTE_2026-09-05_GLOBAL_OPTIMIZER_VARIATIONAL_CONTROL.md#2-one-common-near-maximizing-ensemble-for-a-norm-minimizer)
+gives the **signed** version. [Field comparison (6)](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md#3-how-far-can-the-fields-of-two-plays-differ)
+applies to the same orientation only. The new steps are
+sparse flips on weak sites, weighting opposite-sign overlaps by the
+two maximizing fields, and damping each coordinate before rounding
+to handle large weights. The Gibbs covariance **lower** estimates
+concern a different law and direction. Checked the audit, code,
+notes, separate worktrees, branch tips and archived text for these
+distinctions.
+
+**Result.** [Draft (1)](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md)
+gives mean squared normalized overlap
+$O_C((W-m_n)/n^{3/2}+n^{-1/8})$ and a support deficit governed by
+$\Phi-m_n$ and rounding alone. Weighted signed bound (2) works
+unconditionally. [Section 5](evidence/NOTE_2026-12-29_UNSIGNED_OVERLAP.md#5-a-weaker-hypothesis-involving-only-boolean-plays)
+isolates a weaker sufficient assumption on the Boolean caps.
+
+**Parked.** A proposed proof that a vanishing cutoff leaves few
+weak fields repeated [December 13, §6](evidence/NOTE_2026-12-13_ENTROPY_AND_EXTENSION.md#6-local-fields-of-individual-witnesses).
+Use that estimate directly in §5. The new §2 needs a *fixed positive*
+cutoff. The [Gibbs trace counterfamily](evidence/NOTE_2026-09-05_NEAR_MINIMIZER_OPPOSITE_PHASE_COUNTERFAMILY.md)
+does not address the law here. A bound on mean squared overlap
+$\epsilon$ controls mass on $k$ directions only by
+$\sqrt{k\epsilon}$ via Cauchy–Schwarz. Extending this to larger
+subspaces would need extra control on field errors or a different
+variational estimate. The [old subspace test](evidence/NOTE_2026-12-13_STABLE_PACKING_AND_ROUNDING.md)
+may change witnesses with the subspace. No change to the order
+comparison follows from this law alone.
+
 ## 29 December 2026 — Field-dependent activation in a fractional packet
 
 **Implication.** A centered field test with a ternary terminal
