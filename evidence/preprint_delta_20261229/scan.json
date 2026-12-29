@@ -1,0 +1,143 @@
+{
+  "repository": "openai/math",
+  "base": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "head": "0364b3e06d1c3b91010358658966a9ae79491f15",
+  "pull_request": 11,
+  "merged_at_utc": "2026-12-27T07:10:00Z",
+  "preprints": {
+    "before": "3eaddf079c7afb4d5823d773b055f341427e646d",
+    "after": "7418e30a3c5706a09f1c6f5027809c28d8ff41f8",
+    "entries_before": 787,
+    "entries_after": 795,
+    "unchanged": 786,
+    "removed": [],
+    "added": [
+      {
+        "file": "preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/build/main.tex",
+        "blob": "150187d2bddedcc400914f9dac387408685ea3b3",
+        "bytes": 131875,
+        "lines": 2840,
+        "sha256": "f4d02dab3453c2117a96893d53a7611135639bfeb517d52cd08cc77df62c273f",
+        "tree": "046109d356af88726019e0a967ee70b587e99411"
+      },
+      {
+        "file": "preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/build/main.tex",
+        "blob": "d6233cb0052760910fae4065ac45b66799f2b460",
+        "bytes": 877649,
+        "lines": 18051,
+        "sha256": "889a1afc9872aa783b6d3a0b364709e44f27f34dfe6f414ed85879bacedcd347",
+        "tree": "616750cd7cab96e7539620a81f9defdf226cfb36"
+      },
+      {
+        "file": "preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex",
+        "blob": "baa17b301af694e34f6e3032f66b90453b97f398",
+        "bytes": 1781985,
+        "lines": 37905,
+        "sha256": "4451ae992822dce548aab3df5862002a4883bafec0f4478838a4e368aac8f36f",
+        "tree": "d711b354c25c5da191fa3e22862ac9661f67641d"
+      },
+      {
+        "file": "preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex",
+        "blob": "bdfac3df54f55721de97467202f0b5dab6b65a49",
+        "bytes": 2184474,
+        "lines": 45983,
+        "sha256": "1365ce044c69c6e21c1a6bf1f04b5b98850cac75a5b281a5fb5262a23d38b27a",
+        "tree": "dfd991d17f0d454d966da99ef0742b89e9ff5dfa"
+      },
+      {
+        "file": "preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex",
+        "blob": "2bc8c0d47f29281f403e5f0e48dc1db8e278096f",
+        "bytes": 2638060,
+        "lines": 54150,
+        "sha256": "48befb921e0e809fb6eb6ee05bafb896bf20847ce1a5fceab903a799ed10f9b3",
+        "tree": "9ffaadc70dcc33b5e5e55b5c48fd3615f5369d08"
+      },
+      {
+        "file": "preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex",
+        "blob": "e5ba830c4f0ee7cac46b789e0b441135cdc68199",
+        "bytes": 1257120,
+        "lines": 27104,
+        "sha256": "b16e68addb25aa6f264e064f3fcb8b9ae0110fb1ffc1ad444e615012be8e8d88",
+        "tree": "eac3051c2f86886d83e671664903d57df7dbaddb"
+      },
+      {
+        "file": "preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex",
+        "blob": "4f3fe301e3ea1b321aff947c9361c4feff58fe99",
+        "bytes": 405285,
+        "lines": 8790,
+        "sha256": "a662cbbd56ad64324d16bd596c1aefd145dbedad208b189cec1fde0b36736ee4",
+        "tree": "971c94ae22b39fa25d196712b90e31cc04d84545"
+      },
+      {
+        "file": "preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/build/main.tex",
+        "blob": "c2e7f91dee94b879909ed21b8987f74675427d92",
+        "bytes": 792292,
+        "lines": 16442,
+        "sha256": "aed04b659489a61b29f60468dd783f064006a3be8a8d4d2bfd4723ada09a34dd",
+        "tree": "105aca51fb318ea42e9d7a17913ee48784f49af4"
+      }
+    ],
+    "modified": [
+      {
+        "old": {
+          "file": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+          "blob": "3b3f90d44fd6e929c9b0eba93b8d7a18e15f6c52",
+          "bytes": 2450879,
+          "lines": 51043,
+          "sha256": "214b3e25ee3dc8a41ee104ddaf2df62ea3df59bf48789fcce0d62b93640d99f1"
+        },
+        "new": {
+          "file": "preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/build/main.tex",
+          "blob": "b0c0cd90f6a5ee366cd983c100a212f8a868ac50",
+          "bytes": 2450902,
+          "lines": 51043,
+          "sha256": "967198eb8db8fb800745d8d26c255756c6c6dc9e2b500753aba9bf1a8891552e"
+        }
+      }
+    ]
+  },
+  "catalog_files": [
+    {
+      "file": "CONTENTS.md",
+      "blob": "c9e389cdccda7b8a6dac719f2edbff4dfd4e989e",
+      "bytes": 675875,
+      "lines": 9540,
+      "sha256": "3f1bd0532238a6732ef78dde671d10ceca8688c3948df4cbb7c1c7c1e7311581"
+    },
+    {
+      "file": "CONTENTS.md",
+      "blob": "4a17f5a546ac56194236ec1f8c0c47b37da9f375",
+      "bytes": 684153,
+      "lines": 9621,
+      "sha256": "331a1f4e5a0c06d7cac2cc796b1f9ff95c9f1876ba3459ce0645b7eb99de4813"
+    },
+    {
+      "file": "overview.tex",
+      "blob": "6cef3822bcb2e66091e5c95489aa4dbfde352f05",
+      "bytes": 335784,
+      "lines": 878,
+      "sha256": "069805d7e9b97fc10e72f0ae712313e793c8c994f948d0f67eea1f0b76b861e0"
+    },
+    {
+      "file": "overview.tex",
+      "blob": "4b7253c2ea47d164cab584b558721f5210a019ad",
+      "bytes": 338357,
+      "lines": 880,
+      "sha256": "71d4ae861035d09b30794862510de432fb7f9c97143b7485cc359108755a28ef"
+    },
+    {
+      "file": "README.md",
+      "blob": "8b07b1a1981f16eb9d4ef67cf0585e5c79b72183",
+      "bytes": 4417,
+      "lines": 53,
+      "sha256": "7296c50d7b653684200c25866b8d92c70468e0e1fa06aacbcdf13744139b2550"
+    },
+    {
+      "file": "README.md",
+      "blob": "a562c93476883e92700b4d5c0f9a5c9dd153ed23",
+      "bytes": 4417,
+      "lines": 53,
+      "sha256": "d763003967986d50d0f6af36789d989b538d5bf50aa54d50c0696c9a6037ebdb"
+    }
+  ]
+}

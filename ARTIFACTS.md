@@ -4,6 +4,21 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, uniform affine width and field prices.**
+[Uniform approximation](evidence/NOTE_2026-12-29_AFFINE_COMPRESSION.md),
+[exact-width counterexample](evidence/NOTE_2026-12-29_AFFINE_WIDTH.md),
+[fields and moment laws](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md),
+[method review](evidence/NOTE_2026-12-29_PREPRINT_DELTA.md) and
+[tests](tests/test_affine_width_and_prices.py). The [input manifest](evidence/affine_width_20261229/inputs.sha256)
+lists the six source and test hashes. The [receipt](evidence/affine_width_20261229/result.json)
+records 43 checks, including a labeled floating-point calculation.
+These checks cannot establish the uniform claims or convergence.
+
+* Input manifest `87dce56b333434ab3facf7584c03f4b1a60fbaf51ec13dc335738df4c2c3f268`
+* [Run log](evidence/affine_width_20261229/run.log) `4dc872eab10f6244047b54194d7777a261c6db339d3f0c53e8b66d41eda97f29`
+* Receipt `d08eef8047c0a06e69f95a016586b05b6206ae703988e96989a8b6fbb092408a`
+* [OpenAI source manifest](evidence/preprint_delta_20261229/scan.json) `b70dc5ed592cc40630970eeccf19565d19e25fc5355ccfff1690020afe606ec4`
+
 **25 December 2026, affine-line residuals, cores and blow-up obstructions.**
 [Analytic draft](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md),
 [verification tests](tests/test_affine_residual_obstructions.py),

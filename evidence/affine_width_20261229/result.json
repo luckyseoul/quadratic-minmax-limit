@@ -1,0 +1,38 @@
+{
+  "scope": "Finite checks of new arithmetic and packing identities, with a floating-point check of the majority asymptotic. No optimizer census or proof of a limit.",
+  "base": "405b067849a1cb0ef383f5e4fefef37ea0643457",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "Five CPU workers for independent rational checks and small exhaustive products. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "5",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_affine_width_and_prices.py"
+  ],
+  "staged_manifest": "inputs.sha256",
+  "input_manifest_sha256": "87dce56b333434ab3facf7584c03f4b1a60fbaf51ec13dc335738df4c2c3f268",
+  "inputs_verified_before_and_after": true,
+  "log_sha256": "4dc872eab10f6244047b54194d7777a261c6db339d3f0c53e8b66d41eda97f29",
+  "exit_code": 0,
+  "passed": 43,
+  "convergence_proved": false
+}

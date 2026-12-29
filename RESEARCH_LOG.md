@@ -8,7 +8,7 @@ and [STATUS](STATUS.md) distinguish reviewed claims from drafts.
 indexes earlier propositions. This page covers the current attempts.
 It is not an exhaustive history.
 The [21 December audit](AUDIT.md) consolidates the earlier work and
-the [verification record](docs/audit/README.md). Research remains paused.
+the [verification record](docs/audit/README.md). Work resumed on 29 December.
 
 ## How to avoid a repeat
 
@@ -20,6 +20,47 @@ larger sample does not change it. Record the new ingredient or the
 reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
+
+## 29 December 2026 — Can increasing allocation width hide a fixed gain?
+
+**Starting point.** Main at `405b067` asks whether $W_*/\Phi\to1$
+on actual minimizers along orders tending to $L$. The
+[December 14 program](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md)
+takes the width limit at a fixed board. The
+[December 25 obstruction](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md)
+uses a fixed excess over $L$ or finitely many orders. Neither settles
+the exchange of the width and order limits. The following entries
+track distinct quantifiers. All are drafts pending review.
+
+| Question | New argument and status | What would move it forward |
+|---|---|---|
+| Can bounded width detect every **strict** gain? | [Balanced extra vertex](evidence/NOTE_2026-12-29_AFFINE_WIDTH.md). The first strict gain can require width $m-1$ at order $m+1$. Its ultimate excess tends to $1/\pi$ in raw units. | Park this example. The relative gap vanishes and the score is of order $m^2$. Do not extend the width census. |
+| Can unbounded width alone hide a **fixed relative** gain? | [Compression](evidence/NOTE_2026-12-29_AFFINE_COMPRESSION.md). Redistribute small coefficients by support functions, then group packets using common random signs. The uniform error is $O(k^{-1/8})\Phi$. | Prove the fixed-width statements on the same sequence of exact minimizers, or exhibit a fixed-width gap there. |
+| What must hold if there is no relative gain? | [Field prices](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md). Shared prices for all majority widths control same-sign field differences. At large moment exponent, one play per orientation captures the first-order response if $W_*/\Phi\to1$. | Need evidence at actual limiting orders. Distinct signs need separate plays. Mere nonuniqueness of near-winners does not give field separation. |
+| Which outside material changed? | [New methods and pinned sources](evidence/NOTE_2026-12-29_PREPRINT_DELTA.md) from `25d68c0` to `0364b3e`. Eight additions and one correction. | Compare only later changes from the new head. No arithmetic theorem assumed here. |
+
+**Duplicate check.** Searched current texts, all local and fetched ref
+tips, detached or preserved heads `e6ab7bd`, `ad8c692`, `c2e1321`,
+the order-16 worktree, neighboring drafts and archived texts under
+`evidence/`. Queries paired the allocation or packet invariant
+with uniform width approximation, redistribution, majority costs,
+near-winner field profiles and moment budgets. The closest results
+are the fixed-board placement theorem, the first-level deficit bound
+and the width-one core test linked above. The vector lower bound
+$2V_s/\pi$ was already known on the lift. Recovering it *inside*
+$W_{*,s}$ is a different statement. Do not add the two contributions.
+No old search or certificate was rerun. The search index deduplicated
+4,396 texts by content, with a 16 MB per-text cutoff. Negative keyword
+hits are a routing check, not a proof of novelty.
+
+**Review.** [43 new checks](evidence/affine_width_20261229/result.json)
+passed. The first packing estimate omitted the interaction of the
+collision rate and the number of available slots. The draft retains
+only the exponent $1/8$ after both are charged. The mixture argument
+uses two-sided clipping and charges the moment added by the lower
+cutoff. A bare conditional Jensen step after applying a floor would
+be invalid. Further progress needs a property of actual minimizers
+or a bound on the dependent coefficients of real sites.
 
 ## 25 December affine-line small-coefficient residuals, Bondareva–Shapley cores and near-minimizer obstructions
 

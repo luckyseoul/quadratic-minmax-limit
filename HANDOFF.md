@@ -2,6 +2,31 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Uniform width versus exact width
+
+Read the [attempt register](RESEARCH_LOG.md#29-december-2026--can-increasing-allocation-width-hide-a-fixed-gain)
+before running anything. Three different statements are in play.
+
+1. [Exact stabilization](evidence/NOTE_2026-12-29_AFFINE_WIDTH.md)
+   can fail arbitrarily late. The example is outside the minimizing
+   scale. A longer run of equal finite widths cannot establish equality.
+2. [Uniform approximation](evidence/NOTE_2026-12-29_AFFINE_COMPRESSION.md)
+   gives $0\le W_*-W_k\le Ck^{-1/8}\Phi$ uniformly in order. Any
+   fixed relative gain must appear at some fixed width along a subsequence.
+3. [Field prices](evidence/NOTE_2026-12-29_AFFINE_FIELD_PRICES.md)
+   give quantitative necessary conditions on the actual near-winners if
+   there is no gap. Compare fields **within** one orientation.
+
+The live implication concerns actual minimizers with $\alpha_n\to L$.
+It now suffices for allocation tightness to prove the fixed-width
+claims along one sequence. This does not control the unmasked lines
+in [the old comparison (8)](evidence/NOTE_2026-12-14_AFFINE_ALLOCATIONS.md#6-the-open-comparison).
+Do not reopen fixed-excess planting, family scans or the small-order LP
+census. The [source scan](evidence/NOTE_2026-12-29_PREPRINT_DELTA.md)
+pins the next comparison base. [43 new checks](evidence/affine_width_20261229/result.json)
+passed. These are draft proofs pending independent review. Nothing
+here changes a global claim.
+
 ## 2026-12-25 — Small-coefficient residuals, Bondareva–Shapley cores and obstructions to affine-line blow-ups
 
 The original MO limit is OPEN. Nothing below was entered in

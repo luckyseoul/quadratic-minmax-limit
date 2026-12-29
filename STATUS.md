@@ -1,6 +1,6 @@
 # Current mathematical status
 
-Audited 2026-12-21. The original MO limit is OPEN. Research is paused.
+Audited 2026-12-21. The original MO limit is OPEN. Research resumed on 2026-12-29.
 The [audit](AUDIT.md) separates completed results, [quantitative proof
 benchmarks](docs/audit/benchmarks.md) and [unresolved work](docs/audit/routes.md).
 The [one-page proof map](GOAL.md) explains the active question.
@@ -12,6 +12,16 @@ collect the main findings and the proposed deletion test.
 the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.4552<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
+
+**29 December, width and field comparisons.** The
+[attempt register](RESEARCH_LOG.md#29-december-2026--can-increasing-allocation-width-hide-a-fixed-gain)
+separates exact finite-width detection, uniform relative approximation
+and field restrictions on near-winners. These drafts do not change the
+bounds above. The [uniform estimate](evidence/NOTE_2026-12-29_AFFINE_COMPRESSION.md)
+is $0\le W_*-W_k\le C k^{-1/8}\Phi$, so a positive limiting relative
+gain must already appear at some fixed width along a subsequence.
+[43 checks](evidence/affine_width_20261229/result.json) cover finite
+identities. The proofs await independent review.
 
 **25 December, affine residuals and core obstructions draft.** The
 [affine-residual obstructions draft](evidence/NOTE_2026-12-25_AFFINE_RESIDUAL_OBSTRUCTIONS.md)
