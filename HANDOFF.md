@@ -2,6 +2,66 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Paused after the small-entry comparison
+
+**Start here on an explicit resume.** The question remains whether
+$H=L$ for complete signings. The [review status](STATUS.md) and
+[attempt log](RESEARCH_LOG.md#29-december-2026--can-small-entries-replace-constant-magnitude)
+separate the actual game from the weighted reference below. This
+checkpoint is analytic. No new experiment is running. The three
+notes below need independent review. The [17 earlier checks](evidence/rounding_tilted_means_20261229/result.json)
+cover the preceding Gaussian calculation only.
+
+* [Small entries](evidence/NOTE_2026-12-29_CAPPED_WEIGHTS.md).
+  At fixed entry cap $\delta$, allow arbitrary real symmetric hollow
+  boards with every row of squared norm one. Disjoint copies give a
+  common order limit. Letting the cap go to zero **afterwards** gives
+  $G_\infty\le R\le L\le H$. At weak coupling its pressure agrees
+  with that of complete signings. The entrywise fourth-power penalty
+  recovers the weighted pressure in a second iterated limit.
+* [Centered fields](evidence/NOTE_2026-12-29_WEIGHTED_CENTERED_FIELDS.md)
+  extend the same lower bound $G_\infty>0.455319$ to every growing
+  regular degree, even on disconnected supports. The new part is
+  the graph estimate averaged over the root. It does not move the
+  numerical bound for complete signings.
+* [Variance obstructions](evidence/NOTE_2026-12-29_VARIANCE_OBSTRUCTIONS.md).
+  At $p$ proportional to the order, preserving even the entire edge
+  covariance can fail in the actual game. The example allows rare
+  large entries. The example preserving individual Gaussian marginal
+  laws uses a different spin prior.
+
+**Missing comparison.** Producing complete signings at *all* large
+orders with normalized cost at most $R+o(1)$ would suffice for
+convergence. The weighted argument by itself allows unequal entries
+and zero cross blocks. It gives no such construction. One cannot
+insert $\delta=1/\sqrt{n-1}$ into a fixed-cap limit. A strict gap
+between $R$ and $L$ would defeat this proposed comparison and leave
+the original question undecided.
+
+**Unproved idea left at the stop.** The [copy inequalities (7) and
+(10)](evidence/NOTE_2026-12-29_CAPPED_WEIGHTS.md#3-a-second-variation-using-copies)
+require a finite board attaining the infimum over every order.
+A sequence of nearly optimal boards does not justify differentiating
+a comparison with a fixed error. For a block of size $k$, try many
+copies and rotate a positive fraction of pairs at each matching site
+between copies. Keep the counts of magnitudes $\cos\theta\pm\sin\theta$
+fixed at each rotated site, then optimize the joint spin law subject
+to those counts. The target is a bound with error per site controlled
+by the gap to the infimum uniformly in $k$. Check the entropy cost
+and the effect of coincident pairs on the fourth powers. Do not
+substitute the old Gibbs law or assume that such a bound recovers
+equal magnitudes. A further suggestion about splitting weak links
+has no calculation behind it. Neither proposal is a result.
+
+**Avoid repeating work.** Use the [log](RESEARCH_LOG.md) and the
+[branch and archive instructions](AGENTS.md) before a new attack.
+Leave fixed-width allocation searches, tuning the centered witness,
+and the $p=o(n)$ random threshold parked. The [preprint review](evidence/NOTE_2026-12-29_PREPRINT_DELTA.md)
+records all eight additions and one correction. Use its pinned tree
+as the next baseline. Preserve the unrelated untracked drafts
+in the endpoint capacities note and its test. The [artifact record](ARTIFACTS.md)
+identifies the published checkpoint and the supporting evidence.
+
 ## 2026-12-29 — A Gaussian rounding bound with prescribed means
 
 [Variation and entropy](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md),

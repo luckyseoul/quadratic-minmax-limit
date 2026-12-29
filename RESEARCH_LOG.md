@@ -21,6 +21,94 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can small entries replace constant magnitude?
+
+**Critical scale.** For $p$ proportional to the order, even
+preserving edge means and variances under the tilt cannot give
+the previous rounding result for every spin law. Use identical
+triples for one free row and a correlated Gaussian on
+each triple. For the actual complete game at zero centers,
+permute and switch disjoint copies of the [five-vertex example](README.md#a-game-on-five-vertices)
+and add a small Gaussian. Check which comparison fails after
+including the entropy fee. Both obstructions point to a need
+for genuinely small entries and more than arbitrary spin laws.
+
+**New question.** Keep rows of squared norm one, bound entries
+by $\delta$, and take a disjoint-copy infimum at fixed $\delta$
+before letting $\delta$ decrease. Can the constraint of **equal**
+magnitudes be recovered as $\delta\to0$? The
+[signed regular estimate](evidence/NOTE_2026-09-02_SIGNED_REGULAR_ARCSINE_RIGIDITY.md)
+is a lower bound on a discrete subclass. Reuse the
+[weak-coupling proof](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
+and the [September cross covariance](evidence/NOTE_2026-09-05_INTEGRAL_CROSS_BLOCK_COVARIANCE_ROUNDING.md)
+without assuming that a real cross direction is an integral
+signing. For the new game, exact repetition permits varying real
+directions within and between any copies. Seek necessary conditions
+on the least attainable pressure per spin, strong enough to
+recover a flat signing. Checked the audit, code, notes, worktrees,
+branch tips and archive for prescribed second moments, equal
+row norms, entry caps, sparse copies, weighted matrices, continuous
+cross variations, row spheres and regular supports.
+
+**Which price?** The archived 17 December draft on equality
+in a thermal edge test imposes separate scalar penalties at a
+prescribed sign cell. The [diagonal price](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
+uses a semidefinite majorizer. A sharp entry cap here would charge
+only a weighted sum of the errors at the saturated edges. Instead
+take a penalty proportional to $\sum_{i<j} M_{ij}^4$ **entrywise**,
+with row squared norms one, and use exchanges of squared masses.
+The [September quartic](evidence/NOTE_2026-09-05_QUARTIC_FORCE_KERNEL_BOUNDS.md)
+is the trace of a matrix power. Checked the archive for scalar
+fourth penalties, cap multipliers, zero edges, sign-and-amplitude
+stationarity and common cross prices. Target a size-independent
+upper bound on the prices, including negative edge derivatives,
+and an operator bound for the signed correlation matrix.
+
+**Weighted field calculation.** The old [centered fields](evidence/NOTE_2026-12-14_CENTERED_FIELDS.md)
+proof counts unrestricted labels using equal magnitudes and a
+global scalar norm. Here the order may be arbitrarily large
+relative to the inverse entry cap. Use the [two-spin argument](evidence/NOTE_2026-12-15_FLIP_SCORES.md)
+at a fixed half-product minimum of each magnitude profile for an
+operator bound.
+In the seed diagram it is important to **average over the root**.
+Do not replace an arbitrary internal edge by its largest entry
+in an operator estimate. Re-root at an endpoint of an edge outside
+a sparse spanning subgraph, then freeze that label. Count edges
+inside blocks with no cut vertex. For the unsigned bound one can
+also use parity of the orientation coin. Checked traffic
+moments, Euler tours, graph contractions, cut vertices, tree
+packing, weighted fields, simple sign diagrams and real rotations
+against the prior record. This is a new uniform estimate for
+weighted arrays, with no change of the centered test or constant.
+
+**Test for large blocks.** The second variation on two copies at
+a finite attainer need not be uniform in the block order. Compare
+a positive fraction of paired rotations across many copies instead.
+Keep the marginal counts of the two output magnitudes at each site
+and let the entire joint spin law respond. The
+[directed shuffle](evidence/NOTE_2026-12-14_DIRECTED_SHUFFLES.md),
+[scalar replication](evidence/NOTE_2026-12-14_SCALAR_REPLICATION.md)
+and [orthogonal lift obstruction](evidence/NOTE_2026-12-13_ORTHOGONAL_LIFT_GAP.md)
+concern complete signings and a different loss on rounding. Here
+the target is a necessary inequality, with error only the gap per
+site to the weighted infimum, valid at all orders for arbitrary
+symmetric paired changes of a site's amplitude. Checked paired
+rotations, orthogonal mixing, marginal pressure and field variance
+in the prior record. No claim of Boolean amplification.
+
+**At the pause.** The [weighted graph estimate](evidence/NOTE_2026-12-29_WEIGHTED_CENTERED_FIELDS.md)
+and [capped problem](evidence/NOTE_2026-12-29_CAPPED_WEIGHTS.md)
+give $G_\infty\le R\le L$ and a variational test conditional on
+finite attainment over all orders. The [counterexamples](evidence/NOTE_2026-12-29_VARIANCE_OBSTRUCTIONS.md)
+close the indicated unrestricted covariance comparisons. The test
+for large blocks above is unproved. The price estimate for the
+signed correlation has a constant growing with the penalty.
+A box constraint alone and independent sign rounding charge the
+missing squared mass at the coordinate variance upper bound, with
+no saving shown. None of these steps implies $H\le R$. Require
+a quantitative route to the complete signing comparison before
+expanding the weighted problem further.
+
 ## 29 December 2026 — Free edges up to the random optimum
 
 **Target.** Does the $n^2$ lower-tail estimate survive at *every*

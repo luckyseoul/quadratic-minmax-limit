@@ -4,7 +4,18 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, small entries and prescribed row norms.**
+The three analytic drafts were checked for internal consistency.
+No new finite verification was run for these notes. Independent
+review is pending. The [handoff](HANDOFF.md) records the limits
+of the comparison and the unproved ideas at the pause.
+
+* [Variance obstructions](evidence/NOTE_2026-12-29_VARIANCE_OBSTRUCTIONS.md) `9fa58ce415c504d8a5a5fac4d11fe4a0207c490725c2fdaa4a5b9d1a694cf0c7`
+* [Weighted centered tests](evidence/NOTE_2026-12-29_WEIGHTED_CENTERED_FIELDS.md) `65bd81d02c666e4e5d52c88d48ecdd6570ad20c62b3efbf0d1ae851bde60d335`
+* [Capped weights](evidence/NOTE_2026-12-29_CAPPED_WEIGHTS.md) `613cffc613067186c169de4f10fc611ddb7518c1fa2d51668905279d0826a5d3`
+
 **29 December 2026, covariance rounding.**
+Published to `origin/main` at `34389e94fcbb3ea2bbdc546ff433d0698fd507c3`.
 [Negative moments](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md)
 and [mean-constrained rounding](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md).
 Soulkiller passed [17 finite checks](tests/test_rounding_tilted_means.py)

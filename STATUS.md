@@ -13,6 +13,17 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.455319<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, pause.** The [weighted reference](evidence/NOTE_2026-12-29_CAPPED_WEIGHTS.md)
+has an iterated limit $G_\infty\le R\le L$ in the new drafts.
+The [centered estimate](evidence/NOTE_2026-12-29_WEIGHTED_CENTERED_FIELDS.md)
+also covers arbitrary signed regular graphs of growing degree.
+An upper bound $H\le R$ for complete signings would suffice for
+convergence. No transfer to equal magnitudes is known
+here. The [two obstructions](evidence/NOTE_2026-12-29_VARIANCE_OBSTRUCTIONS.md)
+exclude moment preservation alone in the indicated regimes.
+Independent review is pending. See the [handoff](HANDOFF.md) for
+the next comparison and the finite-attainment restriction.
+
 **29 December, rounding Gaussian changes of law.** A
 [variation argument](evidence/NOTE_2026-12-29_DESIGN_BEFORE_NOISE.md)
 and [a covariance trace test](evidence/NOTE_2026-12-29_ROUNDING_TILTED_MEANS.md)
