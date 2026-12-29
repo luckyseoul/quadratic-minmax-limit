@@ -5,6 +5,14 @@ ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
 **29 December 2026, small entries and prescribed row norms.**
+Published to `origin/main` at `f62c9cf07d5077bba53d26eec5a8fe1aa3671915`.
+The verified large-drive snapshot covers this commit and includes
+the two untracked endpoint files.
+
+* `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T162559Z-f62c9cf07d50-small-entry-reference.nKxSgd`
+* SHA256SUMS digest `58fdc3b77235aba318f7ec8582eca3869bedb0ac444257497d4aba10ec05b539`
+* Receipt digest `e0f699e659ac89ce3d842f6cb87547bdae25f4e918b129b633f2acc031869157`
+
 The three analytic drafts were checked for internal consistency.
 No new finite verification was run for these notes. Independent
 review is pending. The [handoff](HANDOFF.md) records the limits
