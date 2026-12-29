@@ -21,6 +21,126 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Free edges up to the random optimum
+
+**Target.** Does the $n^2$ lower-tail estimate survive at *every*
+fixed threshold below the mean of the corresponding random spin
+problem, for both a maximum and the full pressure? This would
+identify the fully random end of the Gaussian variation even for
+growing negative powers. The [15 December proof (2)–(5)](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)
+used one sequence of updates, reaching $K$ on the complete graph.
+A polynomial expansion using the switching symmetry would require
+bounds summable over degrees. The symmetry constraint alone is
+standard in [disorder chaos](https://arxiv.org/abs/0907.3381).
+[The older SK fluctuation paper](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-low-temperature-Sherrington-Kirkpatrick-free-energy-limiting-law-September-24-2026/build/sections/01-introduction.tex)
+compares two Gaussian disorders. Its displayed variance estimate for
+the overlap does not give the $O(1/n)$ needed by the transfer here.
+Dropped this path before implementing a count.
+
+**Reusable input found.** The shifted product in the September
+[full-support paper](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Full-support-of-the-zero-temperature-Sherrington-Kirkpatrick-order-parameter-September-27-2026/build/consequences.tex)
+is exactly (3) of the December proof, up to indexing and smoothing.
+This is an older preprint in the checked tree, separate from the eight
+new papers. Checked the audit, notes, scripts, archived work and
+drafts for the full-support transfer, message passing, temperature
+terms, pressure lower tails, entropy and Gaussian projections. For
+positive temperature the missing contribution is the free energy
+of the spins **after** generating the random means. Seek a trial
+law with the prescribed means, high enough entropy and squared
+correlation sum $O(n)$. The weak-coupling entropy proof does not
+cover the whole positive-temperature range directly.
+
+**New construction.** Use the positive-temperature diffusion in
+[the September QAOA appendix](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/QAOA-attains-the-SK-ground-state-energy-in-the-thermodynamic-first-limit-September-25-2026/build/sections/07-positive-temperature.tex)
+and [Lopatto v4](https://arxiv.org/pdf/2607.11756v4). Keep the
+binary entropy term instead of bounding it by $\log 2$. Above the
+last support point, stop at an independent time of survival
+$(1-t)/\mathbb E[1-m_t^2]$ and round the mean using a fresh uniform
+seed. The stopped martingale has second moment $t$ throughout.
+Prove monotonicity via the density divided by $\cosh$ and preserve
+the entropy by withholding the rounding seed at each vertex until
+its own batch. Smooth the terminal spin for the derivative bound
+and compare entropies by integrating only the withheld seed. The
+weighted version should apply along the entire September profile.
+Use tree summation in the squared coefficients, then charge every
+extra edge to the largest coefficient. This allows comparing any
+Gaussian, fair sign or mixed independent input with a fixed
+deterministic shift. For a matching upper bound use the Gaussian
+comparison only on profiles with the required quadratic-form sign.
+
+**Outcome and stop rule.** [Scalar proof](evidence/NOTE_2026-12-29_STOPPED_SPINS.md)
+and [transfer proof](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md).
+The draft gets $P(b)$ for each fixed $b>0$ and $P_*$ for maxima.
+The cost on the normalized value is at most
+$\epsilon+C_\epsilon d\sqrt{D_{\rm KL}/n}$ for largest edge weight
+$d$, with constants also depending on $b$ for pressure. Arbitrary
+**fixed** offsets, a random cross block with adaptive interiors
+for the absolute objective, and all sublinear negative powers
+on the balanced path are covered. Independent review of the proofs
+and the stated use of the external scalar inputs is pending.
+[Soulkiller](evidence/stopped_spins_20261229/result.json) passed
+19 finite checks including quadrature at $q=0$, enumeration of
+batch entropy, weighted linear histories and the change of law.
+Stop optimizing the random threshold on complete profiles. It is
+already the mean limit. For the minimum the remaining issue is
+law changes with cost proportional to $n^2$, including possible
+empty support. See §6 of the transfer proof.
+
+## 29 December 2026 — Gaussian variation before the signing choice
+
+**Implication to test.** Starting with the symmetric spin pressure
+at fixed coupling $b$, vary the edge variances in a Gaussian integral
+of a **negative power** of the partition function. Minimize its
+negative log over signings *after* integration. Seek control of
+the resulting squared correlations when the unperturbed signing
+changes. In particular, can one take a small noise limit uniformly
+and keep the variance derivative under control at large $b$?
+
+**Prior work.** The [switch measure](evidence/NOTE_2026-09-05_OPTIMIZED_GAUSSIAN_SWITCH_MEASURE.md)
+is for choosing signs after seeing the Gaussian. Its equation
+(19) still includes both the mean change and the switch measure.
+The [Gaussian smoothing in December](evidence/NOTE_2026-12-16_SMALL_C_ORIENTATION.md)
+is a mean of a continuously extended oriented pressure at weak
+coupling. The [unrestricted quadratic edit](evidence/NOTE_2026-12-16_UNIQUE_CORRELATIONS.md)
+works at fixed scale and has an enlargement cap at variable scale.
+The [outer signing law](evidence/NOTE_2026-12-15_SIGNING_PRICES.md)
+takes a negative power with respect to the fair signing itself.
+Checked the record including soft minima, negative powers, heat
+averages, unlimited enlargements, Stein kernels, variance profiles,
+clipping and optimizer switches in notes, audit, scripts, branches,
+worktrees and archived drafts.
+
+**Scaling warning.** A small Frobenius error alone does not permit
+entrywise clipping. In a partition into $\sqrt n$ groups of
+$\sqrt n$ vertices each, an extra unit on all within-group edges
+has Frobenius norm $O(n^{3/4})$ and score of order $n^{3/2}$.
+Here the gradient formula for the conditional Gaussian mean puts
+an *entrywise* cap on the shifts when the negative exponent is
+$o(\sqrt n)$. This still allows a diverging exponent and an
+increasing variance. The comparison needs a joint choice of scales.
+
+**First estimate.** For $F=-p^{-1}\log\mathbb E_g Z(J+g)^{-p}$,
+a Gaussian of any fixed diagonal covariance, write $\Gamma_e$
+for the conditional signed spin correlation and average under the
+tilt. The Hessian diagonal is
+$1-(p+1)\mathbb E\Gamma_e^2+p(\mathbb E\Gamma_e)^2\ge0$ by
+log concavity. The ordinary flip test on $F$ controls the mean
+correlations at an exact minimum. It leaves the variance term
+multiplied by $p+1$. Compare a change of deterministic amplitude
+with the same change of variance in the Gaussian *using the
+curvature of $F$ itself* in the flip test. The September
+switch-measure formula does not do this.
+
+**Uniform route.** The [quenched biased refill](evidence/NOTE_2026-09-05_QUENCHED_BIASED_COEFFICIENT_REFILL.md)
+uses third derivatives of $\log Z$. The negative power needs
+moments under the law tilted by $Z^{-p}$. The Hessian identity
+above gives sub-Gaussian concentration about the tilted mean
+on the $1/\sqrt p$ scale by shifting that coefficient. Thus
+$\partial^3 F=O(\sqrt p)$ uniformly. Keep the $p$ times square
+of the mean in the heat derivative. Bound its sum using group
+positivity and a cap on the excess *relative to* the signed
+amplitude.
+
 ## 29 December 2026 — Exact signing minima at weak coupling
 
 **Target.** For $M=A/\sqrt{n-1}$ study

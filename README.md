@@ -302,11 +302,18 @@ $C=x^TBy$. The player can reverse the second half.
 
 The player can always get at least $\max_{x,y}x^TBy$. To meet the
 target, this maximum must be at most $\sqrt{2}\,m^{3/2}$. The
-[new proof draft](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)
+[December 15 proof draft](evidence/NOTE_2026-12-15_ITERATED_LOWER_TAIL.md)
 bounds the probability of that event by $\exp(-c m^2)$ for some
 $c\gt0$ and all sufficiently large $m$. It even works with any fixed
-coefficient below $2K$, where $K\gt0.76275$. This is a statement about
-random blocks. A designer is free to choose a very unusual $B$.
+coefficient below $2K$, where $K\gt0.76275$.
+
+The [December 29 draft](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md#6-implications-and-boundaries)
+reaches every coefficient below $2P_*$, where $P_*$ is the limiting
+normalized maximum on a random complete graph. It uses a
+[rule for revealing spins](evidence/NOTE_2026-12-29_STOPPED_SPINS.md)
+and a theorem about the ordinary Gaussian spin glass. This is a
+statement about random blocks. A designer is free to choose a very
+unusual $B$.
 
 ### When we can give an explicit exponent
 

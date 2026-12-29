@@ -2,6 +2,24 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — Where the random value stops being forced
+
+[Scalar construction](evidence/NOTE_2026-12-29_STOPPED_SPINS.md),
+[weighted transfer](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md),
+[trial history](RESEARCH_LOG.md#29-december-2026--free-edges-up-to-the-random-optimum)
+and [19 finite checks](evidence/stopped_spins_20261229/result.json).
+For uniform random signings scaled by $1/\sqrt n$, the negative
+power $-p^{-1}\log\mathbb E e^{-pF}$ per spin stays at the
+ordinary random value for every $p=o(n)$, for both the maximum
+and the spin pressure at fixed coupling. The same holds along the
+entire balanced profile. Use this as an endpoint in comparisons.
+A larger fixed number of message rounds or increasing $p$ more
+slowly than $n$ cannot determine the minimum. The required new
+information is uniform control across orders at $p$ comparable
+to $n$ with arbitrarily large constant, or at the minimum itself.
+The proof uses the cited full-support theorem at positive temperature
+and awaits independent review.
+
 ## 2026-12-29 — Exact signing pressure at weak coupling
 
 [Main proof](evidence/NOTE_2026-12-29_HARD_PRESSURE.md),

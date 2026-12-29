@@ -13,6 +13,15 @@ the [author-reviewed bounds](CORE.md) are $B_\infty\le L\le H\le1/2$.
 December drafts would narrow this to $0.455319<L\le H<0.49978$.
 No argument here establishes either $H=L$ or $H>L$.
 
+**29 December, random edge laws.** The [stopped-spin draft](evidence/NOTE_2026-12-29_STOPPED_SPINS.md)
+and [weighted lower tail](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md)
+reach any fixed gap below the ordinary random value for the
+pressure or maximum. For flat complete profiles, changing the edge
+law at relative entropy $o(n^2)$ cannot reduce the leading value.
+The result uses external input on the scalar Parisi minimizer and
+awaits independent review. A lower-tail upper bound cannot show that
+a single signing exists below a specified threshold.
+
 **29 December, pressure minimized over signings.** The
 [exact-minimum draft](evidence/NOTE_2026-12-29_HARD_PRESSURE.md)
 gives a common order limit for sufficiently small spin couplings

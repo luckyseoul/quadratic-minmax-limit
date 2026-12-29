@@ -1,0 +1,38 @@
+{
+  "scope": "Stopped-spin quadrature at q=0, finite reveal entropy, weighted linear messages, profile variances and negative powers. No test of the external Parisi theorem or uniform passage to limits.",
+  "base": "16ba892b09bedf08da809f3515f5d4796f5eaba3",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_stopped_spins.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "6d39d0bdd7385bff4f240abc8484a76e24a02aacacc94d6bb6ca118406f610d0",
+  "run_log_sha256": "ec0d5fa36cc88b811b0697cca29d9ad93ce58b0339c77c5ff9951320db63575e",
+  "exit_code": 0,
+  "passed": 19,
+  "failed": 0
+}

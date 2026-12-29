@@ -4,7 +4,27 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, random pressure and maximum.**
+[Scalar test](evidence/NOTE_2026-12-29_STOPPED_SPINS.md) and
+[weighted proof](evidence/NOTE_2026-12-29_RANDOM_PRESSURE.md).
+Soulkiller passed [19 checks](tests/test_stopped_spins.py) with
+four CPU workers. These include the scalar law for zero last
+support point and finite batch entropy. The uniform estimates
+and the input on the scalar minimizer require separate review.
+
+* [Inputs](evidence/stopped_spins_20261229/inputs.sha256) `6d39d0bdd7385bff4f240abc8484a76e24a02aacacc94d6bb6ca118406f610d0`
+* [Log](evidence/stopped_spins_20261229/run.log) `ec0d5fa36cc88b811b0697cca29d9ad93ce58b0339c77c5ff9951320db63575e`
+* [Receipt](evidence/stopped_spins_20261229/result.json) `783b6290ad16347a46d956c4504ddb100d46c991f1c4d0237da62f31470347bc`
+
 **29 December 2026, pressure at exact signing minima.**
+Published to `origin/main` at `16ba892b09bedf08da809f3515f5d4796f5eaba3`.
+The verified large-drive snapshot covers this commit and includes
+the two untracked endpoint files.
+
+* `/mnt/storage/backups/codex/quadratic-minmax-limit-2212b99a4c24/20261229T134351Z-16ba892b09be-exact-weak-pressure.ZofYvu`
+* SHA256SUMS digest `0ca82f29174d12883f4bf5a504df0bb5ae9e7d3d97a38c78e8e29c86e90de1ae`
+* Receipt digest `1c1002a8b19f445667f131f1f9628aae5168530cade038305867972a3404ff11`
+
 [Moment variations](evidence/NOTE_2026-12-29_MOMENT_VARIATIONS.md),
 [negative interactions](evidence/NOTE_2026-12-29_NEGATIVE_INTERACTIONS.md)
 and [main proof](evidence/NOTE_2026-12-29_HARD_PRESSURE.md).
