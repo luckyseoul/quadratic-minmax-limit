@@ -21,6 +21,39 @@ reason to put it aside. For a run, link the inputs and outcome and
 retain failures that affect the conclusion. The same entry can be
 updated in place as evidence changes.
 
+## 29 December 2026 — Can the Boolean endpoint be taken uniformly over orders?
+
+**Target.** Estimate the moment optimum of
+[contact spread](evidence/NOTE_2026-12-21_CONTACT_SPREAD.md) at
+$t=1-2/p$ with error $o(\Phi/p)$ uniform in **all** orders and
+signings, using only the Boolean field profiles and their score
+deficits. This would pass through a changing minimum and through
+order-limit envelopes. The separate working draft on endpoint
+capacities gives the fixed-order derivative via exact winners.
+A shrinking interval of validity at each fixed board is insufficient.
+Checked the audit, working draft, archived and current texts for
+field channels, information radii, deficit penalties, capacity,
+moment linearization, near-winner and price estimates. Reuse
+[September's pointwise disagreement](evidence/NOTE_2026-09-23_POINTWISE_DEFICIT_DISAGREEMENT.md)
+for the negative field mass and [diagonal prices](evidence/NOTE_2026-12-15_DIAGONAL_PRICES.md)
+for dimension-independent tails and quadratic remainders. The
+new term to test is the information in a mixture of normalized
+positive fields *minus* the expected deficit at the moment scale.
+
+**Outcome.** [Uniform formula, (1)–(9)](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md)
+and [13 checks](evidence/uniform_field_channel_20261229/result.json).
+Keeping positive fields **without** normalizing and choosing best
+signs at each vector of clipped magnitudes removes the need for the
+September estimate. At $h=2/p$, the error in log score is
+$O(h^2\log^2(1/h))$ uniformly. On fixed sequences, near-winner
+information gives the terminal slope. On minimizing, two different
+orders of the board and play cutoffs bound the possible slopes.
+The five-class example in §4 disproves uniform interchange with exact
+winners even below half. It makes no claim of minimizing. Do not
+repeat exact-winner censuses for this purpose. The missing step is
+control of the board choice at the same scale as the play deficit,
+or a direct comparison of the penalized quantities on different orders.
+
 ## 29 December 2026 — Can an involution give a uniform gap?
 
 **Implication under test.** Construct a signing with operator norm

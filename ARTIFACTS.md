@@ -4,7 +4,18 @@ The [21 December audit](docs/audit/README.md) records coverage, branch
 ancestry, manifest checks, failed runs and corrections. Its [filterable
 index](docs/audit/work-index.xlsx) covers the paused research snapshot.
 
+**29 December 2026, uniform field information.**
+[Draft](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md) and
+[finite checks](tests/test_uniform_field_channel.py). Four CPU workers
+on Soulkiller passed 13 checks of the radius, clipping, remainder and
+two-vertex selection calculations and the five-cycle profiles.
+
+* [Staged inputs](evidence/uniform_field_channel_20261229/inputs.sha256) `0fdf634696cf24183e47bbb787809b2cadae0edee0c6decf2480ab3a80c6a2cf`
+* [Run log](evidence/uniform_field_channel_20261229/run.log) `65136ec6e60653c040bcb206cf5f5bf12f6b853a866e827d6445bd58cc432b17`
+* [Result](evidence/uniform_field_channel_20261229/result.json) `c486c1806e08572413f05cfa599868cfb7c0b654a7b1b8a8699cb268b1e651e8`
+
 **29 December 2026, two-layer transpose.**
+Published to `origin/main` at `e651299e22ced02fe935d4897037856cec8b5746`.
 [Draft](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md) and
 [finite checks](tests/test_transpose_lattice.py). Four CPU workers
 on Soulkiller passed 18 checks of the edge identities, lattice

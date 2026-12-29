@@ -2,6 +2,22 @@ Start with the [one-page proof map](GOAL.md). The entries below are
 dated handoffs. For paused attempts, evidence and criteria for
 reopening a line of work, see the [research log](RESEARCH_LOG.md).
 
+## 2026-12-29 — The moment game near its Boolean endpoint
+
+[Uniform formula](evidence/NOTE_2026-12-29_UNIFORM_FIELD_CHANNEL.md),
+[record](RESEARCH_LOG.md#29-december-2026--can-the-boolean-endpoint-be-taken-uniformly-over-orders)
+and [13 checks](evidence/uniform_field_channel_20261229/result.json).
+At $h=2/p$ the first-order gain is the best information of a mixture
+of Boolean positive fields, charging each play its relative score
+deficit divided by $h$. The log error is $O(h^2\log^2(1/h))$ at
+all orders. Use (8) when the optimizing signing varies. In §4 a
+strictly sub-half family has zero slope at every fixed order and
+strictly positive slope after the order limit. Exact winners are
+insufficient in general. A comparison at minimizing boards must
+control the simultaneous choice of board and near-winner spread.
+The two separate working files on fixed-order endpoint capacities
+are preserved outside this commit.
+
 ## 2026-12-29 — A different construction for the unrestricted width question
 
 [Proof](evidence/NOTE_2026-12-29_TRANSPOSE_LATTICE.md),

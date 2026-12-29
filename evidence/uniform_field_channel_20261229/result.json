@@ -1,0 +1,38 @@
+{
+  "scope": "Boolean information radius and grouping, truncation, score remainders, two new vertices and five-cycle patterns. Finite checks only.",
+  "base": "e651299e22ced02fe935d4897037856cec8b5746",
+  "host": "soulkiller",
+  "date_utc": "2026-12-29",
+  "python": "3.14.4",
+  "numpy": "2.4.4",
+  "pytest": "9.0.3",
+  "cpu_count": 88,
+  "allocation": "4 CPU workers, single-threaded BLAS. No GPU needed.",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-p",
+    "xdist.plugin",
+    "-n",
+    "4",
+    "-q",
+    "-ra",
+    "--tb=short",
+    "tests/test_uniform_field_channel.py"
+  ],
+  "staged_sha256_verified_before_and_after": true,
+  "manifest_sha256": "0fdf634696cf24183e47bbb787809b2cadae0edee0c6decf2480ab3a80c6a2cf",
+  "run_log_sha256": "65136ec6e60653c040bcb206cf5f5bf12f6b853a866e827d6445bd58cc432b17",
+  "exit_code": 0,
+  "passed": 13,
+  "failed": 0
+}
